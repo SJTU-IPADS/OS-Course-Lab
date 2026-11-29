@@ -271,6 +271,16 @@ section :where(.lk-main, .lk-side) > table {
 .lk-content > :last-child {
   margin-bottom: 0;
 }
+/* A figure keeps 0.6em below it, which the rule above does not take away
+   (`.lk-content > figure.lk-figure` is more specific). In a row child at
+   valign="middle" that space would be centred with the figure and leave the
+   drawing 0.3em above the middle, so there it is split, half above and half
+   below: the child keeps its height, the row and what follows it keep their
+   places, and only the figure moves, to the middle of its box. */
+.lk-flex-row > .lk-box[style*="justify-content:center"] > .lk-content > figure:last-child {
+  margin-top: 0.3em;
+  margin-bottom: 0.3em;
+}
 
 section .lk-gap-block > .lk-float {
   display: flow-root;

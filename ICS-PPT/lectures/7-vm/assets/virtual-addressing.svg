@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 0 850 196" width="850" height="196">
+<defs><marker id="ah-156082" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#156082"/></marker><marker id="ah-e97132" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e97132"/></marker><marker id="ah-0e2841" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0e2841"/></marker><marker id="ah-2e7d4f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d4f"/></marker><marker id="ah-c0392b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker><marker id="ah-5a6b78" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a6b78"/></marker><marker id="ah-9fb5c3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9fb5c3"/></marker><marker id="ah-6c5a9c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6c5a9c"/></marker></defs>
+<rect x="20.0" y="44.0" width="112.0" height="48.0" rx="6" fill="#eaf3f7" stroke="#156082" stroke-width="1.6"/>
+<text x="76.0" y="73.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#0e2841" text-anchor="middle">进程 A</text>
+<rect x="20.0" y="120.0" width="112.0" height="48.0" rx="6" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="1.6"/>
+<text x="76.0" y="149.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#0e2841" text-anchor="middle">进程 B</text>
+<rect x="338.0" y="28.0" width="204.0" height="160.0" rx="6" fill="#eeebf6" stroke="#6c5a9c" stroke-width="1.6"/>
+<text x="440.0" y="111.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#0e2841" text-anchor="middle">MMU</text>
+<rect x="358.0" y="49.0" width="164.0" height="38.0" rx="4" fill="#eaf3f7" stroke="#156082" stroke-width="1.4"/>
+<text x="440.0" y="73.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="normal" fill="#0e2841" text-anchor="middle">进程 A 的映射</text>
+<rect x="358.0" y="125.0" width="164.0" height="38.0" rx="4" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="1.4"/>
+<text x="440.0" y="149.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="normal" fill="#0e2841" text-anchor="middle">进程 B 的映射</text>
+<line x1="132.0" y1="68.0" x2="356.0" y2="68.0" stroke="#156082" stroke-width="2" marker-end="url(#ah-156082)"/>
+<text x="244.0" y="60.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#156082" text-anchor="middle">0x404038</text>
+<text x="244.0" y="42.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#156082" text-anchor="middle">虚拟地址</text>
+<line x1="132.0" y1="144.0" x2="356.0" y2="144.0" stroke="#2e7d4f" stroke-width="2" marker-end="url(#ah-2e7d4f)"/>
+<text x="244.0" y="136.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#2e7d4f" text-anchor="middle">0x404038</text>
+<text x="244.0" y="118.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#2e7d4f" text-anchor="middle">虚拟地址</text>
+<text x="790.0" y="17.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#0e2841" text-anchor="middle">物理内存</text>
+<rect x="730.0" y="28.0" width="120.0" height="22.0" rx="0" fill="#ffffff" stroke="#9fb5c3" stroke-width="1.4"/>
+<rect x="730.0" y="50.0" width="120.0" height="36.0" rx="0" fill="#eaf3f7" stroke="#156082" stroke-width="1.4"/>
+<text x="790.0" y="73.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="normal" fill="#0e2841" text-anchor="middle">100</text>
+<rect x="730.0" y="86.0" width="120.0" height="40.0" rx="0" fill="#ffffff" stroke="#9fb5c3" stroke-width="1.4"/>
+<text x="790.0" y="111.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="normal" fill="#0e2841" text-anchor="middle">⋮</text>
+<rect x="730.0" y="126.0" width="120.0" height="36.0" rx="0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="1.4"/>
+<text x="790.0" y="149.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="normal" fill="#0e2841" text-anchor="middle">200</text>
+<rect x="730.0" y="162.0" width="120.0" height="22.0" rx="0" fill="#ffffff" stroke="#9fb5c3" stroke-width="1.4"/>
+<line x1="522.0" y1="68.0" x2="728.0" y2="68.0" stroke="#156082" stroke-width="2" marker-end="url(#ah-156082)"/>
+<text x="625.0" y="60.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#156082" text-anchor="middle">0x1F4038</text>
+<text x="625.0" y="42.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#156082" text-anchor="middle">物理地址</text>
+<line x1="522.0" y1="144.0" x2="728.0" y2="144.0" stroke="#2e7d4f" stroke-width="2" marker-end="url(#ah-2e7d4f)"/>
+<text x="625.0" y="136.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#2e7d4f" text-anchor="middle">0x7A2038</text>
+<text x="625.0" y="118.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#2e7d4f" text-anchor="middle">物理地址</text>
+</svg>

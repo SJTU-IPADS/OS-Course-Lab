@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 324" width="470" height="324">
+<defs><marker id="ah-156082" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#156082"/></marker><marker id="ah-e97132" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e97132"/></marker><marker id="ah-0e2841" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0e2841"/></marker><marker id="ah-2e7d4f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d4f"/></marker><marker id="ah-c0392b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker><marker id="ah-5a6b78" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a6b78"/></marker><marker id="ah-9fb5c3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9fb5c3"/></marker><marker id="ah-6c5a9c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6c5a9c"/></marker></defs>
+<rect x="8.0" y="8.0" width="454.0" height="208.0" rx="8" fill="#ffffff" stroke="#9fb5c3" stroke-width="1.6"/>
+<text x="24.0" y="35.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#5a6b78" text-anchor="start">池</text>
+<rect x="288.0" y="21.0" width="18.0" height="18.0" rx="2" fill="#eef2f4" stroke="#5a6b78" stroke-width="1.4"/>
+<text x="314.0" y="35.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#0e2841" text-anchor="start">已分配</text>
+<rect x="387.0" y="21.0" width="18.0" height="18.0" rx="2" fill="#ffffff" stroke="#9fb5c3" stroke-width="1.4"/>
+<text x="413.0" y="35.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#0e2841" text-anchor="start">空闲</text>
+<text x="24.0" y="83.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="bold" fill="#0e2841" text-anchor="start">current</text>
+<rect x="150.0" y="64.0" width="36.0" height="28.0" rx="0" fill="#eef2f4" stroke="#5a6b78" stroke-width="1.4"/>
+<rect x="186.0" y="64.0" width="36.0" height="28.0" rx="0" fill="#eef2f4" stroke="#5a6b78" stroke-width="1.4"/>
+<rect x="222.0" y="64.0" width="36.0" height="28.0" rx="0" fill="#eef2f4" stroke="#5a6b78" stroke-width="1.4"/>
+<rect x="258.0" y="64.0" width="36.0" height="28.0" rx="0" fill="#ffffff" stroke="#9fb5c3" stroke-width="1.4"/>
+<rect x="294.0" y="64.0" width="36.0" height="28.0" rx="0" fill="#eef2f4" stroke="#5a6b78" stroke-width="1.4"/>
+<rect x="330.0" y="64.0" width="36.0" height="28.0" rx="0" fill="#eef2f4" stroke="#5a6b78" stroke-width="1.4"/>
+<rect x="366.0" y="64.0" width="36.0" height="28.0" rx="0" fill="#ffffff" stroke="#9fb5c3" stroke-width="1.4"/>
+<rect x="402.0" y="64.0" width="36.0" height="28.0" rx="0" fill="#eef2f4" stroke="#5a6b78" stroke-width="1.4"/>
+<line x1="104.0" y1="78.0" x2="145.0" y2="78.0" stroke="#0e2841" stroke-width="2" marker-end="url(#ah-0e2841)"/>
+<rect x="147.0" y="61.0" width="294.0" height="34.0" rx="4" fill="none" stroke="#0e2841" stroke-width="2.4"/>
+<text x="24.0" y="137.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="bold" fill="#0e2841" text-anchor="start">partial</text>
+<rect x="150.0" y="118.0" width="36.0" height="28.0" rx="0" fill="#eef2f4" stroke="#5a6b78" stroke-width="1.4"/>
+<rect x="186.0" y="118.0" width="36.0" height="28.0" rx="0" fill="#eef2f4" stroke="#5a6b78" stroke-width="1.4"/>
+<rect x="222.0" y="118.0" width="36.0" height="28.0" rx="0" fill="#ffffff" stroke="#9fb5c3" stroke-width="1.4"/>
+<rect x="258.0" y="118.0" width="36.0" height="28.0" rx="0" fill="#eef2f4" stroke="#5a6b78" stroke-width="1.4"/>
+<rect x="294.0" y="118.0" width="36.0" height="28.0" rx="0" fill="#eef2f4" stroke="#5a6b78" stroke-width="1.4"/>
+<rect x="330.0" y="118.0" width="36.0" height="28.0" rx="0" fill="#eef2f4" stroke="#5a6b78" stroke-width="1.4"/>
+<rect x="366.0" y="118.0" width="36.0" height="28.0" rx="0" fill="#eef2f4" stroke="#5a6b78" stroke-width="1.4"/>
+<rect x="402.0" y="118.0" width="36.0" height="28.0" rx="0" fill="#eef2f4" stroke="#5a6b78" stroke-width="1.4"/>
+<rect x="150.0" y="170.0" width="36.0" height="28.0" rx="0" fill="#eef2f4" stroke="#5a6b78" stroke-width="1.4"/>
+<rect x="186.0" y="170.0" width="36.0" height="28.0" rx="0" fill="#eef2f4" stroke="#5a6b78" stroke-width="1.4"/>
+<rect x="222.0" y="170.0" width="36.0" height="28.0" rx="0" fill="#eef2f4" stroke="#5a6b78" stroke-width="1.4"/>
+<rect x="258.0" y="170.0" width="36.0" height="28.0" rx="0" fill="#eef2f4" stroke="#5a6b78" stroke-width="1.4"/>
+<rect x="294.0" y="170.0" width="36.0" height="28.0" rx="0" fill="#eef2f4" stroke="#5a6b78" stroke-width="1.4"/>
+<rect x="330.0" y="170.0" width="36.0" height="28.0" rx="0" fill="#eef2f4" stroke="#5a6b78" stroke-width="1.4"/>
+<rect x="366.0" y="170.0" width="36.0" height="28.0" rx="0" fill="#eef2f4" stroke="#5a6b78" stroke-width="1.4"/>
+<rect x="402.0" y="170.0" width="36.0" height="28.0" rx="0" fill="#ffffff" stroke="#9fb5c3" stroke-width="1.4"/>
+<line x1="104.0" y1="132.0" x2="148.0" y2="132.0" stroke="#0e2841" stroke-width="2" marker-end="url(#ah-0e2841)"/>
+<line x1="168.0" y1="146.0" x2="168.0" y2="168.0" stroke="#0e2841" stroke-width="2" marker-end="url(#ah-0e2841)"/>
+<rect x="135.0" y="272.0" width="200.0" height="44.0" rx="6" fill="#fce9df" stroke="#e97132" stroke-width="1.6"/>
+<text x="235.0" y="299.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#0e2841" text-anchor="middle">伙伴系统</text>
+<line x1="185.0" y1="270.0" x2="185.0" y2="218.0" stroke="#0e2841" stroke-width="2" marker-end="url(#ah-0e2841)"/>
+<text x="177.0" y="249.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#0e2841" text-anchor="end">新的 slab</text>
+<line x1="285.0" y1="218.0" x2="285.0" y2="270.0" stroke="#0e2841" stroke-width="2" marker-end="url(#ah-0e2841)"/>
+<text x="293.0" y="249.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#0e2841" text-anchor="start">空闲的 slab</text>
+</svg>

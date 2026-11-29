@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="3 0 900 148" width="900" height="148">
+<defs><marker id="ah-156082" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#156082"/></marker><marker id="ah-e97132" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e97132"/></marker><marker id="ah-0e2841" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0e2841"/></marker><marker id="ah-2e7d4f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d4f"/></marker><marker id="ah-c0392b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker><marker id="ah-5a6b78" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a6b78"/></marker><marker id="ah-9fb5c3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9fb5c3"/></marker><marker id="ah-6c5a9c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6c5a9c"/></marker></defs>
+<text x="100.0" y="17.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#0e2841" text-anchor="middle">进程 A 运行时</text>
+<rect x="20.0" y="30.0" width="160.0" height="110.0" rx="8" fill="#eeebf6" stroke="#6c5a9c" stroke-width="1.6"/>
+<text x="100.0" y="50.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#0e2841" text-anchor="middle">TLB</text>
+<rect x="38.0" y="60.0" width="72.0" height="32.0" rx="0" fill="#eaf3f7" stroke="#156082" stroke-width="1.4"/>
+<text x="74.0" y="81.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#0e2841" text-anchor="middle">栈</text>
+<rect x="110.0" y="60.0" width="52.0" height="32.0" rx="0" fill="#fce9df" stroke="#e97132" stroke-width="1.4"/>
+<text x="136.0" y="81.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="normal" fill="#0e2841" text-anchor="middle">5</text>
+<rect x="38.0" y="98.0" width="72.0" height="32.0" rx="0" fill="#eaf3f7" stroke="#156082" stroke-width="1.4"/>
+<text x="74.0" y="119.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#0e2841" text-anchor="middle">数据</text>
+<rect x="110.0" y="98.0" width="52.0" height="32.0" rx="0" fill="#fce9df" stroke="#e97132" stroke-width="1.4"/>
+<text x="136.0" y="119.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="normal" fill="#0e2841" text-anchor="middle">8</text>
+<text x="450.0" y="17.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#0e2841" text-anchor="middle">切换之后</text>
+<rect x="370.0" y="30.0" width="160.0" height="110.0" rx="8" fill="#eeebf6" stroke="#6c5a9c" stroke-width="1.6"/>
+<text x="450.0" y="50.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#0e2841" text-anchor="middle">TLB</text>
+<rect x="388.0" y="60.0" width="124.0" height="32.0" rx="0" fill="#ffffff" stroke="#9fb5c3" stroke-width="1.4"/>
+<rect x="388.0" y="98.0" width="124.0" height="32.0" rx="0" fill="#ffffff" stroke="#9fb5c3" stroke-width="1.4"/>
+<text x="800.0" y="17.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#0e2841" text-anchor="middle">进程 B 运行一段时间之后</text>
+<rect x="720.0" y="30.0" width="160.0" height="110.0" rx="8" fill="#eeebf6" stroke="#6c5a9c" stroke-width="1.6"/>
+<text x="800.0" y="50.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#0e2841" text-anchor="middle">TLB</text>
+<rect x="738.0" y="60.0" width="72.0" height="32.0" rx="0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="1.4"/>
+<text x="774.0" y="81.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#0e2841" text-anchor="middle">栈</text>
+<rect x="810.0" y="60.0" width="52.0" height="32.0" rx="0" fill="#fce9df" stroke="#e97132" stroke-width="1.4"/>
+<text x="836.0" y="81.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="normal" fill="#0e2841" text-anchor="middle">6</text>
+<rect x="738.0" y="98.0" width="72.0" height="32.0" rx="0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="1.4"/>
+<text x="774.0" y="119.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#0e2841" text-anchor="middle">数据</text>
+<rect x="810.0" y="98.0" width="52.0" height="32.0" rx="0" fill="#fce9df" stroke="#e97132" stroke-width="1.4"/>
+<text x="836.0" y="119.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="normal" fill="#0e2841" text-anchor="middle">9</text>
+<line x1="188.0" y1="95.0" x2="362.0" y2="95.0" stroke="#0e2841" stroke-width="2" marker-end="url(#ah-0e2841)"/>
+<text x="275.0" y="86.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#0e2841" text-anchor="middle">写入 CR3</text>
+<line x1="538.0" y1="95.0" x2="712.0" y2="95.0" stroke="#0e2841" stroke-width="2" marker-end="url(#ah-0e2841)"/>
+<text x="625.0" y="86.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#0e2841" text-anchor="middle">每页一次 TLB miss</text>
+</svg>

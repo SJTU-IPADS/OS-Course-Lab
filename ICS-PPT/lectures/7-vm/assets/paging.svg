@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 108" width="900" height="108">
+<defs><marker id="ah-156082" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#156082"/></marker><marker id="ah-e97132" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e97132"/></marker><marker id="ah-0e2841" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0e2841"/></marker><marker id="ah-2e7d4f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d4f"/></marker><marker id="ah-c0392b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker><marker id="ah-5a6b78" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a6b78"/></marker><marker id="ah-9fb5c3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9fb5c3"/></marker><marker id="ah-6c5a9c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6c5a9c"/></marker></defs>
+<text x="306.0" y="22.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#0e2841" text-anchor="end">进程 A 的虚拟地址空间</text>
+<rect x="320.0" y="2.0" width="50.0" height="30.0" rx="0" fill="#eaf3f7" stroke="#156082" stroke-width="1.4"/>
+<text x="345.0" y="22.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#0e2841" text-anchor="middle">VP 0</text>
+<rect x="370.0" y="2.0" width="50.0" height="30.0" rx="0" fill="#eaf3f7" stroke="#156082" stroke-width="1.4"/>
+<text x="395.0" y="22.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#0e2841" text-anchor="middle">VP 1</text>
+<rect x="420.0" y="2.0" width="50.0" height="30.0" rx="0" fill="#eaf3f7" stroke="#156082" stroke-width="1.4"/>
+<text x="445.0" y="22.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#0e2841" text-anchor="middle">VP 2</text>
+<rect x="470.0" y="2.0" width="50.0" height="30.0" rx="0" fill="#eaf3f7" stroke="#156082" stroke-width="1.4"/>
+<text x="495.0" y="22.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#0e2841" text-anchor="middle">VP 3</text>
+<rect x="520.0" y="2.0" width="50.0" height="30.0" rx="0" fill="#eaf3f7" stroke="#156082" stroke-width="1.4"/>
+<text x="545.0" y="22.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#0e2841" text-anchor="middle">VP 4</text>
+<rect x="570.0" y="2.0" width="50.0" height="30.0" rx="0" fill="#eaf3f7" stroke="#0e2841" stroke-width="2.4"/>
+<text x="595.0" y="22.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="bold" fill="#0e2841" text-anchor="middle">VP 5</text>
+<text x="50.0" y="48.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#0e2841" text-anchor="start">物理内存</text>
+<rect x="50.0" y="56.0" width="50.0" height="32.0" rx="0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="1.4"/>
+<text x="75.0" y="77.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="normal" fill="#0e2841" text-anchor="middle">B</text>
+<text x="75.0" y="105.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#5a6b78" text-anchor="middle">PP 0</text>
+<rect x="100.0" y="56.0" width="50.0" height="32.0" rx="0" fill="#ffffff" stroke="#9fb5c3" stroke-width="1.4"/>
+<text x="125.0" y="105.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#5a6b78" text-anchor="middle">PP 1</text>
+<rect x="150.0" y="56.0" width="50.0" height="32.0" rx="0" fill="#eaf3f7" stroke="#156082" stroke-width="1.4"/>
+<text x="175.0" y="77.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="normal" fill="#0e2841" text-anchor="middle">A</text>
+<text x="175.0" y="105.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#5a6b78" text-anchor="middle">PP 2</text>
+<rect x="200.0" y="56.0" width="50.0" height="32.0" rx="0" fill="#eaf3f7" stroke="#156082" stroke-width="1.4"/>
+<text x="225.0" y="77.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="normal" fill="#0e2841" text-anchor="middle">A</text>
+<text x="225.0" y="105.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#5a6b78" text-anchor="middle">PP 3</text>
+<rect x="250.0" y="56.0" width="50.0" height="32.0" rx="0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="1.4"/>
+<text x="275.0" y="77.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="normal" fill="#0e2841" text-anchor="middle">B</text>
+<text x="275.0" y="105.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#5a6b78" text-anchor="middle">PP 4</text>
+<rect x="300.0" y="56.0" width="50.0" height="32.0" rx="0" fill="#ffffff" stroke="#9fb5c3" stroke-width="1.4"/>
+<text x="325.0" y="105.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#5a6b78" text-anchor="middle">PP 5</text>
+<rect x="350.0" y="56.0" width="50.0" height="32.0" rx="0" fill="#eaf3f7" stroke="#156082" stroke-width="1.4"/>
+<text x="375.0" y="77.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="normal" fill="#0e2841" text-anchor="middle">A</text>
+<text x="375.0" y="105.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#5a6b78" text-anchor="middle">PP 6</text>
+<rect x="400.0" y="56.0" width="50.0" height="32.0" rx="0" fill="#ffffff" stroke="#9fb5c3" stroke-width="1.4"/>
+<text x="425.0" y="105.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#5a6b78" text-anchor="middle">PP 7</text>
+<rect x="450.0" y="56.0" width="50.0" height="32.0" rx="0" fill="#eaf3f7" stroke="#156082" stroke-width="1.4"/>
+<text x="475.0" y="77.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="normal" fill="#0e2841" text-anchor="middle">A</text>
+<text x="475.0" y="105.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#5a6b78" text-anchor="middle">PP 8</text>
+<rect x="500.0" y="56.0" width="50.0" height="32.0" rx="0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="1.4"/>
+<text x="525.0" y="77.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="normal" fill="#0e2841" text-anchor="middle">B</text>
+<text x="525.0" y="105.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#5a6b78" text-anchor="middle">PP 9</text>
+<rect x="550.0" y="56.0" width="50.0" height="32.0" rx="0" fill="#ffffff" stroke="#9fb5c3" stroke-width="1.4"/>
+<text x="575.0" y="105.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#5a6b78" text-anchor="middle">PP 10</text>
+<rect x="600.0" y="56.0" width="50.0" height="32.0" rx="0" fill="#eaf3f7" stroke="#156082" stroke-width="1.4"/>
+<text x="625.0" y="77.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="normal" fill="#0e2841" text-anchor="middle">A</text>
+<text x="625.0" y="105.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#5a6b78" text-anchor="middle">PP 11</text>
+<rect x="650.0" y="56.0" width="50.0" height="32.0" rx="0" fill="#ffffff" stroke="#9fb5c3" stroke-width="1.4"/>
+<text x="675.0" y="105.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#5a6b78" text-anchor="middle">PP 12</text>
+<rect x="700.0" y="56.0" width="50.0" height="32.0" rx="0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="1.4"/>
+<text x="725.0" y="77.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="normal" fill="#0e2841" text-anchor="middle">B</text>
+<text x="725.0" y="105.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#5a6b78" text-anchor="middle">PP 13</text>
+<rect x="750.0" y="56.0" width="50.0" height="32.0" rx="0" fill="#eaf3f7" stroke="#0e2841" stroke-width="2.4"/>
+<text x="775.0" y="77.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#0e2841" text-anchor="middle">A</text>
+<text x="775.0" y="105.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#5a6b78" text-anchor="middle">PP 14</text>
+<rect x="800.0" y="56.0" width="50.0" height="32.0" rx="0" fill="#ffffff" stroke="#9fb5c3" stroke-width="1.4"/>
+<text x="825.0" y="105.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#5a6b78" text-anchor="middle">PP 15</text>
+<line x1="345.0" y1="32.0" x2="175.0" y2="54.0" stroke="#156082" stroke-width="2" marker-end="url(#ah-156082)"/>
+<line x1="395.0" y1="32.0" x2="225.0" y2="54.0" stroke="#156082" stroke-width="2" marker-end="url(#ah-156082)"/>
+<line x1="445.0" y1="32.0" x2="375.0" y2="54.0" stroke="#156082" stroke-width="2" marker-end="url(#ah-156082)"/>
+<line x1="495.0" y1="32.0" x2="475.0" y2="54.0" stroke="#156082" stroke-width="2" marker-end="url(#ah-156082)"/>
+<line x1="545.0" y1="32.0" x2="625.0" y2="54.0" stroke="#156082" stroke-width="2" marker-end="url(#ah-156082)"/>
+<line x1="595.0" y1="32.0" x2="775.0" y2="54.0" stroke="#156082" stroke-width="2" marker-end="url(#ah-156082)"/>
+</svg>

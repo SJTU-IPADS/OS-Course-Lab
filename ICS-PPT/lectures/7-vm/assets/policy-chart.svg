@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 410" width="600" height="410">
+<defs><marker id="ah-156082" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#156082"/></marker><marker id="ah-e97132" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e97132"/></marker><marker id="ah-0e2841" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0e2841"/></marker><marker id="ah-2e7d4f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d4f"/></marker><marker id="ah-c0392b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker><marker id="ah-5a6b78" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a6b78"/></marker><marker id="ah-9fb5c3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9fb5c3"/></marker><marker id="ah-6c5a9c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6c5a9c"/></marker></defs>
+<text x="18.0" y="17.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#0e2841" text-anchor="start">命中率</text>
+<line x1="64.0" y1="38.0" x2="64.0" y2="354.0" stroke="#e3ebf0" stroke-width="1"/>
+<text x="64.0" y="377.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#5a6b78" text-anchor="middle">0</text>
+<line x1="168.0" y1="38.0" x2="168.0" y2="354.0" stroke="#e3ebf0" stroke-width="1"/>
+<text x="168.0" y="377.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#5a6b78" text-anchor="middle">20</text>
+<line x1="272.0" y1="38.0" x2="272.0" y2="354.0" stroke="#e3ebf0" stroke-width="1"/>
+<text x="272.0" y="377.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#5a6b78" text-anchor="middle">40</text>
+<line x1="376.0" y1="38.0" x2="376.0" y2="354.0" stroke="#e3ebf0" stroke-width="1"/>
+<text x="376.0" y="377.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#5a6b78" text-anchor="middle">60</text>
+<line x1="480.0" y1="38.0" x2="480.0" y2="354.0" stroke="#e3ebf0" stroke-width="1"/>
+<text x="480.0" y="377.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#5a6b78" text-anchor="middle">80</text>
+<line x1="584.0" y1="38.0" x2="584.0" y2="354.0" stroke="#e3ebf0" stroke-width="1"/>
+<text x="584.0" y="377.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#5a6b78" text-anchor="middle">100</text>
+<line x1="64.0" y1="354.0" x2="584.0" y2="354.0" stroke="#e3ebf0" stroke-width="1"/>
+<text x="56.0" y="359.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#5a6b78" text-anchor="end">0%</text>
+<line x1="64.0" y1="290.8" x2="584.0" y2="290.8" stroke="#e3ebf0" stroke-width="1"/>
+<text x="56.0" y="295.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#5a6b78" text-anchor="end">20%</text>
+<line x1="64.0" y1="227.6" x2="584.0" y2="227.6" stroke="#e3ebf0" stroke-width="1"/>
+<text x="56.0" y="232.6" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#5a6b78" text-anchor="end">40%</text>
+<line x1="64.0" y1="164.4" x2="584.0" y2="164.4" stroke="#e3ebf0" stroke-width="1"/>
+<text x="56.0" y="169.4" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#5a6b78" text-anchor="end">60%</text>
+<line x1="64.0" y1="101.2" x2="584.0" y2="101.2" stroke="#e3ebf0" stroke-width="1"/>
+<text x="56.0" y="106.2" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#5a6b78" text-anchor="end">80%</text>
+<line x1="64.0" y1="38.0" x2="584.0" y2="38.0" stroke="#e3ebf0" stroke-width="1"/>
+<text x="56.0" y="43.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#5a6b78" text-anchor="end">100%</text>
+<line x1="64.0" y1="354.0" x2="584.0" y2="354.0" stroke="#5a6b78" stroke-width="1.6"/>
+<line x1="64.0" y1="38.0" x2="64.0" y2="354.0" stroke="#5a6b78" stroke-width="1.6"/>
+<text x="324.0" y="403.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#0e2841" text-anchor="middle">物理页数</text>
+<line x1="168.0" y1="38.0" x2="168.0" y2="354.0" stroke="#9fb5c3" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="174.0" y="56.0" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="normal" fill="#5a6b78" text-anchor="start">频繁访问的页数</text>
+<polyline points="64.0,354.0 69.2,344.3 74.4,298.9 79.6,269.1 84.8,246.5 90.0,227.9 95.2,212.1 105.6,185.6 116.0,164.1 126.4,146.3 136.8,131.6 147.2,118.9 157.6,108.4 168.0,99.8 178.4,92.9 188.8,87.5 199.2,83.4 209.6,79.9 220.0,76.8 246.0,70.9 272.0,66.2 298.0,62.1 324.0,58.9 376.0,53.2 428.0,49.0 480.0,45.6 532.0,42.9 584.0,41.2" fill="none" stroke="#156082" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="64.0,354.0 69.2,344.3 74.4,335.0 79.6,325.0 84.8,314.7 90.0,305.8 95.2,296.1 105.6,277.6 116.0,258.4 126.4,237.7 136.8,220.6 147.2,202.5 157.6,184.6 168.0,168.3 178.4,154.0 188.8,141.3 199.2,130.3 209.6,119.8 220.0,111.9 246.0,96.5 272.0,88.0 298.0,82.6 324.0,78.9 376.0,71.5 428.0,63.4 480.0,55.5 532.0,48.1 584.0,41.2" fill="none" stroke="#e97132" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="64.0,354.0 69.2,344.3 74.4,335.0 79.6,325.0 84.8,315.1 90.0,305.9 95.2,296.8 105.6,278.2 116.0,259.8 126.4,241.7 136.8,224.6 147.2,207.1 157.6,191.2 168.0,177.7 178.4,164.7 188.8,152.7 199.2,140.7 209.6,131.3 220.0,122.6 246.0,105.4 272.0,93.7 298.0,85.2 324.0,80.8 376.0,71.4 428.0,62.9 480.0,55.9 532.0,48.2 584.0,41.2" fill="none" stroke="#2e7d4f" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polyline points="64.0,354.0 69.2,344.3 74.4,335.0 79.6,325.0 84.8,315.3 90.0,306.2 95.2,297.1 105.6,278.5 116.0,260.8 126.4,244.7 136.8,228.4 147.2,214.1 157.6,199.8 168.0,186.6 178.4,177.8 188.8,167.5 199.2,158.6 209.6,150.6 220.0,143.8 246.0,128.9 272.0,116.4 298.0,107.9 324.0,98.7 376.0,84.0 428.0,71.4 480.0,59.4 532.0,49.8 584.0,41.2" fill="none" stroke="#6c5a9c" stroke-width="2.6" stroke-linejoin="round"/>
+<rect x="318.0" y="236.0" width="262.0" height="112.0" rx="6" fill="#ffffff" stroke="#9fb5c3" stroke-width="1.2"/>
+<line x1="330.0" y1="258.0" x2="370.0" y2="258.0" stroke="#156082" stroke-width="2.6"/>
+<text x="378.0" y="263.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#0e2841" text-anchor="start">最优策略（OPT）</text>
+<line x1="330.0" y1="284.0" x2="370.0" y2="284.0" stroke="#e97132" stroke-width="2.6"/>
+<text x="378.0" y="289.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#0e2841" text-anchor="start">LRU</text>
+<line x1="330.0" y1="310.0" x2="370.0" y2="310.0" stroke="#2e7d4f" stroke-width="2.6" stroke-dasharray="5 4"/>
+<text x="378.0" y="315.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#0e2841" text-anchor="start">时钟算法</text>
+<line x1="330.0" y1="336.0" x2="370.0" y2="336.0" stroke="#6c5a9c" stroke-width="2.6"/>
+<text x="378.0" y="341.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#0e2841" text-anchor="start">FIFO</text>
+</svg>

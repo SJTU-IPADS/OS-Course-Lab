@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 362 388" width="362" height="388">
+<defs><marker id="ah-156082" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#68b4d4"/></marker><marker id="ah-e97132" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ee8a52"/></marker><marker id="ah-0e2841" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c6d8ea"/></marker><marker id="ah-2e7d4f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#78c07c"/></marker><marker id="ah-c0392b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f37b84"/></marker><marker id="ah-5a6b78" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#99a6b3"/></marker><marker id="ah-9fb5c3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#556067"/></marker><marker id="ah-6c5a9c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b3a2e0"/></marker></defs>
+<text x="92.0" y="21.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#c6d8ea" text-anchor="middle">虚拟地址空间</text>
+<rect x="4.0" y="40.0" width="176.0" height="40.0" rx="0" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="92.0" y="65.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">栈</text>
+<rect x="4.0" y="80.0" width="176.0" height="92.0" rx="0" fill="#1b1d1f" stroke="#556067" stroke-width="1.4"/>
+<rect x="4.0" y="212.0" width="176.0" height="52.0" rx="0" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="92.0" y="243.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">堆</text>
+<rect x="4.0" y="264.0" width="176.0" height="40.0" rx="0" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="92.0" y="289.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">未初始化的全局变量</text>
+<rect x="4.0" y="304.0" width="176.0" height="40.0" rx="0" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="92.0" y="329.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">已初始化的全局变量</text>
+<rect x="4.0" y="344.0" width="176.0" height="40.0" rx="0" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="92.0" y="369.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">代码</text>
+<rect x="4.0" y="172.0" width="176.0" height="40.0" rx="0" fill="#223842" stroke="#c6d8ea" stroke-width="2.4"/>
+<text x="49.2" y="197.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="start">新增 </text>
+<text x="87.5" y="197.4" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="start">n</text>
+<text x="96.5" y="197.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="start" xml:space="preserve"> 字节</text>
+<line x1="92.0" y1="82.0" x2="92.0" y2="108.0" stroke="#c6d8ea" stroke-width="2" marker-end="url(#ah-0e2841)"/>
+<line x1="92.0" y1="170.0" x2="92.0" y2="144.0" stroke="#c6d8ea" stroke-width="2" marker-end="url(#ah-0e2841)"/>
+<line x1="226.0" y1="172.0" x2="184.0" y2="172.0" stroke="#c6d8ea" stroke-width="2" marker-end="url(#ah-0e2841)"/>
+<text x="234.0" y="177.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="bold" fill="#c6d8ea" text-anchor="start">brk</text>
+<line x1="226.0" y1="212.0" x2="184.0" y2="212.0" stroke="#99a6b3" stroke-width="2" marker-end="url(#ah-5a6b78)"/>
+<text x="234.0" y="215.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#99a6b3" text-anchor="start">原来的 </text>
+<text x="287.2" y="215.4" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="15" font-weight="normal" fill="#99a6b3" text-anchor="start">brk</text>
+<text x="234.0" y="235.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#99a6b3" text-anchor="start">sbrk(n)</text>
+<text x="292.8" y="235.0" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="normal" fill="#99a6b3" text-anchor="start" xml:space="preserve"> 的返回值</text>
+<text x="190.0" y="65.0" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="normal" fill="#99a6b3" text-anchor="start">高地址</text>
+<text x="190.0" y="369.0" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="normal" fill="#99a6b3" text-anchor="start">低地址</text>
+</svg>

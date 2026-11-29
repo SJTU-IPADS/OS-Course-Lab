@@ -25,3 +25,7 @@ lectures/*/examples/*.s
 lectures/*/examples/*.o
 lectures/*/examples/mini_ollama
 lectures/*/examples/cpp_demo
+
+# Values injected into the environment of a demo (lecturekit/env.py): course
+# server tokens and the like. Never tracked; .env.example shows the names.
+.env

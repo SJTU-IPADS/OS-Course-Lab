@@ -132,7 +132,11 @@ holds a container, every element of the main column is drawn in a box
 (`.lk-box`, a flex column whose `align-items` / `justify-content` carry the
 alignment) around its content (`.lk-content`, laid out like a column); a
 container is a box of boxes. On any other page the blocks are set directly in
-the column.
+the column. A figure keeps 0.6em of space below it, which parts it from the
+next block. As the last block of a row child at `valign="middle"` it has that
+space half above and half below it: the child keeps its height, so the row and
+what follows it keep their places, and the drawing sits in the middle of its
+box.
 
 The box itself carries reveal and held-frame state, so changing either state
 keeps the same geometry. An annotation remains outside the boxes, in slide

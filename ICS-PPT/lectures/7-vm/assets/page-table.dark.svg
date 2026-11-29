@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 360" width="560" height="360">
+<defs><marker id="ah-156082" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#68b4d4"/></marker><marker id="ah-e97132" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ee8a52"/></marker><marker id="ah-0e2841" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c6d8ea"/></marker><marker id="ah-2e7d4f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#78c07c"/></marker><marker id="ah-c0392b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f37b84"/></marker><marker id="ah-5a6b78" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#99a6b3"/></marker><marker id="ah-9fb5c3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#556067"/></marker><marker id="ah-6c5a9c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b3a2e0"/></marker></defs>
+<text x="189.0" y="21.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#c6d8ea" text-anchor="middle">页表</text>
+<text x="92.0" y="72.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="bold" fill="#99a6b3" text-anchor="end">VPN</text>
+<rect x="104.0" y="50.0" width="80.0" height="34.0" rx="0" fill="#2b2f33" stroke="#556067" stroke-width="1.2"/>
+<text x="144.0" y="72.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#c6d8ea" text-anchor="middle">有效位</text>
+<rect x="184.0" y="50.0" width="90.0" height="34.0" rx="0" fill="#2b2f33" stroke="#556067" stroke-width="1.2"/>
+<text x="229.0" y="72.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#c6d8ea" text-anchor="middle">PPN</text>
+<rect x="104.0" y="84.0" width="80.0" height="34.0" rx="0" fill="#1b1d1f" stroke="#556067" stroke-width="1.2"/>
+<text x="144.0" y="106.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="normal" fill="#c6d8ea" text-anchor="middle">0</text>
+<rect x="184.0" y="84.0" width="90.0" height="34.0" rx="0" fill="#1b1d1f" stroke="#556067" stroke-width="1.2"/>
+<text x="229.0" y="106.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="normal" fill="#c6d8ea" text-anchor="middle">–</text>
+<rect x="104.0" y="118.0" width="80.0" height="34.0" rx="0" fill="#1b1d1f" stroke="#556067" stroke-width="1.2"/>
+<text x="144.0" y="140.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="normal" fill="#c6d8ea" text-anchor="middle">1</text>
+<rect x="184.0" y="118.0" width="90.0" height="34.0" rx="0" fill="#46301f" stroke="#556067" stroke-width="1.2"/>
+<rect x="185.5" y="119.5" width="87.0" height="31.0" rx="0" fill="none" stroke="#ee8a52" stroke-width="1.6"/>
+<text x="229.0" y="140.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="bold" fill="#c6d8ea" text-anchor="middle">3</text>
+<rect x="104.0" y="152.0" width="80.0" height="34.0" rx="0" fill="#1b1d1f" stroke="#556067" stroke-width="1.2"/>
+<text x="144.0" y="174.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="normal" fill="#c6d8ea" text-anchor="middle">1</text>
+<rect x="184.0" y="152.0" width="90.0" height="34.0" rx="0" fill="#46301f" stroke="#556067" stroke-width="1.2"/>
+<rect x="185.5" y="153.5" width="87.0" height="31.0" rx="0" fill="none" stroke="#ee8a52" stroke-width="1.6"/>
+<text x="229.0" y="174.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="bold" fill="#c6d8ea" text-anchor="middle">6</text>
+<rect x="104.0" y="186.0" width="80.0" height="34.0" rx="0" fill="#1b1d1f" stroke="#556067" stroke-width="1.2"/>
+<text x="144.0" y="208.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="normal" fill="#c6d8ea" text-anchor="middle">0</text>
+<rect x="184.0" y="186.0" width="90.0" height="34.0" rx="0" fill="#1b1d1f" stroke="#556067" stroke-width="1.2"/>
+<text x="229.0" y="208.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="normal" fill="#c6d8ea" text-anchor="middle">–</text>
+<rect x="104.0" y="220.0" width="80.0" height="34.0" rx="0" fill="#1b1d1f" stroke="#556067" stroke-width="1.2"/>
+<text x="144.0" y="242.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="normal" fill="#c6d8ea" text-anchor="middle">1</text>
+<rect x="184.0" y="220.0" width="90.0" height="34.0" rx="0" fill="#46301f" stroke="#556067" stroke-width="1.2"/>
+<rect x="185.5" y="221.5" width="87.0" height="31.0" rx="0" fill="none" stroke="#ee8a52" stroke-width="1.6"/>
+<text x="229.0" y="242.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="bold" fill="#c6d8ea" text-anchor="middle">1</text>
+<rect x="104.0" y="254.0" width="80.0" height="34.0" rx="0" fill="#1b1d1f" stroke="#556067" stroke-width="1.2"/>
+<text x="144.0" y="276.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="normal" fill="#c6d8ea" text-anchor="middle">0</text>
+<rect x="184.0" y="254.0" width="90.0" height="34.0" rx="0" fill="#1b1d1f" stroke="#556067" stroke-width="1.2"/>
+<text x="229.0" y="276.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="normal" fill="#c6d8ea" text-anchor="middle">–</text>
+<rect x="104.0" y="288.0" width="80.0" height="34.0" rx="0" fill="#1b1d1f" stroke="#556067" stroke-width="1.2"/>
+<text x="144.0" y="310.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="normal" fill="#c6d8ea" text-anchor="middle">0</text>
+<rect x="184.0" y="288.0" width="90.0" height="34.0" rx="0" fill="#1b1d1f" stroke="#556067" stroke-width="1.2"/>
+<text x="229.0" y="310.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="normal" fill="#c6d8ea" text-anchor="middle">–</text>
+<rect x="104.0" y="322.0" width="80.0" height="34.0" rx="0" fill="#1b1d1f" stroke="#556067" stroke-width="1.2"/>
+<text x="144.0" y="344.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="normal" fill="#c6d8ea" text-anchor="middle">1</text>
+<rect x="184.0" y="322.0" width="90.0" height="34.0" rx="0" fill="#46301f" stroke="#556067" stroke-width="1.2"/>
+<rect x="185.5" y="323.5" width="87.0" height="31.0" rx="0" fill="none" stroke="#ee8a52" stroke-width="1.6"/>
+<text x="229.0" y="344.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="bold" fill="#c6d8ea" text-anchor="middle">4</text>
+<text x="92.0" y="106.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="normal" fill="#c6d8ea" text-anchor="end">0</text>
+<text x="92.0" y="140.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="normal" fill="#c6d8ea" text-anchor="end">1</text>
+<text x="92.0" y="174.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="normal" fill="#c6d8ea" text-anchor="end">2</text>
+<text x="92.0" y="208.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="normal" fill="#c6d8ea" text-anchor="end">3</text>
+<text x="92.0" y="242.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="normal" fill="#c6d8ea" text-anchor="end">4</text>
+<text x="92.0" y="276.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="normal" fill="#c6d8ea" text-anchor="end">5</text>
+<text x="92.0" y="310.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="normal" fill="#c6d8ea" text-anchor="end">6</text>
+<text x="92.0" y="344.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="normal" fill="#c6d8ea" text-anchor="end">7</text>
+<rect x="16.5" y="11.0" width="47.0" height="26.0" rx="13.0" fill="#332f42" stroke="#b3a2e0" stroke-width="1.4"/>
+<text x="40.0" y="29.4" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="15" font-weight="bold" fill="#c6d8ea" text-anchor="middle">CR3</text>
+<line x1="64.0" y1="35.0" x2="102.0" y2="52.0" stroke="#b3a2e0" stroke-width="2" marker-end="url(#ah-6c5a9c)"/>
+<text x="442.0" y="21.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#c6d8ea" text-anchor="middle">物理内存</text>
+<rect x="392.0" y="84.0" width="100.0" height="34.0" rx="0" fill="#1b1d1f" stroke="#556067" stroke-width="1.4"/>
+<text x="500.0" y="106.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#99a6b3" text-anchor="start">PP 0</text>
+<rect x="392.0" y="118.0" width="100.0" height="34.0" rx="0" fill="#46301f" stroke="#ee8a52" stroke-width="1.4"/>
+<text x="442.0" y="140.4" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">VP 4</text>
+<text x="500.0" y="140.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#99a6b3" text-anchor="start">PP 1</text>
+<rect x="392.0" y="152.0" width="100.0" height="34.0" rx="0" fill="#1b1d1f" stroke="#556067" stroke-width="1.4"/>
+<text x="500.0" y="174.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#99a6b3" text-anchor="start">PP 2</text>
+<rect x="392.0" y="186.0" width="100.0" height="34.0" rx="0" fill="#46301f" stroke="#ee8a52" stroke-width="1.4"/>
+<text x="442.0" y="208.4" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">VP 1</text>
+<text x="500.0" y="208.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#99a6b3" text-anchor="start">PP 3</text>
+<rect x="392.0" y="220.0" width="100.0" height="34.0" rx="0" fill="#46301f" stroke="#ee8a52" stroke-width="1.4"/>
+<text x="442.0" y="242.4" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">VP 7</text>
+<text x="500.0" y="242.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#99a6b3" text-anchor="start">PP 4</text>
+<rect x="392.0" y="254.0" width="100.0" height="34.0" rx="0" fill="#1b1d1f" stroke="#556067" stroke-width="1.4"/>
+<text x="500.0" y="276.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#99a6b3" text-anchor="start">PP 5</text>
+<rect x="392.0" y="288.0" width="100.0" height="34.0" rx="0" fill="#46301f" stroke="#ee8a52" stroke-width="1.4"/>
+<text x="442.0" y="310.4" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">VP 2</text>
+<text x="500.0" y="310.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#99a6b3" text-anchor="start">PP 6</text>
+<rect x="392.0" y="322.0" width="100.0" height="34.0" rx="0" fill="#1b1d1f" stroke="#556067" stroke-width="1.4"/>
+<text x="500.0" y="344.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#99a6b3" text-anchor="start">PP 7</text>
+<line x1="274.0" y1="135.0" x2="390.0" y2="203.0" stroke="#ee8a52" stroke-width="2" marker-end="url(#ah-e97132)"/>
+<line x1="274.0" y1="169.0" x2="390.0" y2="305.0" stroke="#ee8a52" stroke-width="2" marker-end="url(#ah-e97132)"/>
+<line x1="274.0" y1="237.0" x2="390.0" y2="135.0" stroke="#ee8a52" stroke-width="2" marker-end="url(#ah-e97132)"/>
+<line x1="274.0" y1="339.0" x2="390.0" y2="237.0" stroke="#ee8a52" stroke-width="2" marker-end="url(#ah-e97132)"/>
+</svg>

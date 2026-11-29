@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 935 272" width="935" height="272">
+<defs><marker id="ah-156082" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#68b4d4"/></marker><marker id="ah-e97132" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ee8a52"/></marker><marker id="ah-0e2841" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c6d8ea"/></marker><marker id="ah-2e7d4f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#78c07c"/></marker><marker id="ah-c0392b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f37b84"/></marker><marker id="ah-5a6b78" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#99a6b3"/></marker><marker id="ah-9fb5c3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#556067"/></marker><marker id="ah-6c5a9c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b3a2e0"/></marker></defs>
+<text x="73.0" y="49.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#c6d8ea" text-anchor="end">虚拟地址</text>
+<rect x="85.0" y="26.0" width="170.0" height="36.0" rx="0" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="170.0" y="49.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="normal" fill="#c6d8ea" text-anchor="middle">VPN1</text>
+<text x="88.0" y="19.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#99a6b3" text-anchor="start">47</text>
+<rect x="255.0" y="26.0" width="170.0" height="36.0" rx="0" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="340.0" y="49.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="normal" fill="#c6d8ea" text-anchor="middle">VPN2</text>
+<text x="258.0" y="19.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#99a6b3" text-anchor="start">38</text>
+<rect x="425.0" y="26.0" width="170.0" height="36.0" rx="0" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="510.0" y="49.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="normal" fill="#c6d8ea" text-anchor="middle">VPN3</text>
+<text x="428.0" y="19.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#99a6b3" text-anchor="start">29</text>
+<rect x="595.0" y="26.0" width="330.0" height="36.0" rx="0" fill="#2b2f33" stroke="#99a6b3" stroke-width="1.4"/>
+<text x="760.0" y="49.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="normal" fill="#c6d8ea" text-anchor="middle">VPO：21 位</text>
+<text x="598.0" y="19.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#99a6b3" text-anchor="start">20</text>
+<text x="923.0" y="19.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#99a6b3" text-anchor="end">0</text>
+<rect x="120.0" y="98.0" width="100.0" height="22.0" rx="0" fill="#2b2f33" stroke="#99a6b3" stroke-width="1.2"/>
+<rect x="120.0" y="120.0" width="100.0" height="22.0" rx="0" fill="#46301f" stroke="#ee8a52" stroke-width="1.2"/>
+<rect x="120.0" y="142.0" width="100.0" height="22.0" rx="0" fill="#2b2f33" stroke="#99a6b3" stroke-width="1.2"/>
+<rect x="120.0" y="164.0" width="100.0" height="22.0" rx="0" fill="#2b2f33" stroke="#99a6b3" stroke-width="1.2"/>
+<text x="170.0" y="207.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">第 1 级页表</text>
+<line x1="170.0" y1="62.0" x2="170.0" y2="95.0" stroke="#68b4d4" stroke-width="2" marker-end="url(#ah-156082)"/>
+<line x1="222.0" y1="131.0" x2="287.0" y2="104.0" stroke="#c6d8ea" stroke-width="2" marker-end="url(#ah-0e2841)"/>
+<rect x="290.0" y="98.0" width="100.0" height="22.0" rx="0" fill="#2b2f33" stroke="#99a6b3" stroke-width="1.2"/>
+<rect x="290.0" y="120.0" width="100.0" height="22.0" rx="0" fill="#2b2f33" stroke="#99a6b3" stroke-width="1.2"/>
+<rect x="290.0" y="142.0" width="100.0" height="22.0" rx="0" fill="#46301f" stroke="#ee8a52" stroke-width="1.2"/>
+<rect x="290.0" y="164.0" width="100.0" height="22.0" rx="0" fill="#2b2f33" stroke="#99a6b3" stroke-width="1.2"/>
+<text x="340.0" y="207.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">第 2 级页表</text>
+<line x1="340.0" y1="62.0" x2="340.0" y2="95.0" stroke="#68b4d4" stroke-width="2" marker-end="url(#ah-156082)"/>
+<line x1="392.0" y1="153.0" x2="457.0" y2="104.0" stroke="#c6d8ea" stroke-width="2" marker-end="url(#ah-0e2841)"/>
+<rect x="460.0" y="98.0" width="100.0" height="22.0" rx="0" fill="#46301f" stroke="#ee8a52" stroke-width="1.2"/>
+<text x="510.0" y="114.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#c6d8ea" text-anchor="middle">PS = 1</text>
+<rect x="460.0" y="120.0" width="100.0" height="22.0" rx="0" fill="#2b2f33" stroke="#99a6b3" stroke-width="1.2"/>
+<rect x="460.0" y="142.0" width="100.0" height="22.0" rx="0" fill="#2b2f33" stroke="#99a6b3" stroke-width="1.2"/>
+<rect x="460.0" y="164.0" width="100.0" height="22.0" rx="0" fill="#2b2f33" stroke="#99a6b3" stroke-width="1.2"/>
+<text x="510.0" y="207.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">第 3 级页表</text>
+<line x1="510.0" y1="62.0" x2="510.0" y2="95.0" stroke="#68b4d4" stroke-width="2" marker-end="url(#ah-156082)"/>
+<path d="M 562.0 109.0 L 578.0 109.0 L 578.0 223.0" fill="none" stroke="#ee8a52" stroke-width="2" marker-end="url(#ah-e97132)"/>
+<rect x="34.5" y="91.0" width="47.0" height="26.0" rx="13.0" fill="#332f42" stroke="#b3a2e0" stroke-width="1.4"/>
+<text x="58.0" y="109.4" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="15" font-weight="bold" fill="#c6d8ea" text-anchor="middle">CR3</text>
+<line x1="84.0" y1="104.0" x2="117.0" y2="104.0" stroke="#b3a2e0" stroke-width="2" marker-end="url(#ah-6c5a9c)"/>
+<text x="283.0" y="249.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#c6d8ea" text-anchor="end">物理地址</text>
+<rect x="295.0" y="226.0" width="300.0" height="36.0" rx="0" fill="#46301f" stroke="#ee8a52" stroke-width="1.4"/>
+<text x="445.0" y="249.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="normal" fill="#c6d8ea" text-anchor="middle">PPN</text>
+<rect x="595.0" y="226.0" width="330.0" height="36.0" rx="0" fill="#2b2f33" stroke="#99a6b3" stroke-width="1.4"/>
+<text x="760.0" y="249.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="normal" fill="#c6d8ea" text-anchor="middle">PPO</text>
+<line x1="760.0" y1="62.0" x2="760.0" y2="223.0" stroke="#99a6b3" stroke-width="2" marker-end="url(#ah-5a6b78)"/>
+</svg>

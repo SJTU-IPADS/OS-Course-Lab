@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300" width="1000" height="300">
+<defs><marker id="ah-156082" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#68b4d4"/></marker><marker id="ah-e97132" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ee8a52"/></marker><marker id="ah-0e2841" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c6d8ea"/></marker><marker id="ah-2e7d4f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#78c07c"/></marker><marker id="ah-c0392b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f37b84"/></marker><marker id="ah-5a6b78" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#99a6b3"/></marker><marker id="ah-9fb5c3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#556067"/></marker><marker id="ah-6c5a9c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b3a2e0"/></marker></defs>
+<text x="4.0" y="87.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#c6d8ea" text-anchor="start">页错误时才换出</text>
+<rect x="407.5" y="27.0" width="65.0" height="26.0" rx="13.0" fill="#452726" stroke="#f37b84" stroke-width="1.4"/>
+<text x="440.0" y="45.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="bold" fill="#c6d8ea" text-anchor="middle">页错误</text>
+<line x1="440.0" y1="53.0" x2="440.0" y2="62.0" stroke="#f37b84" stroke-width="2"/>
+<rect x="440.0" y="62.0" width="220.0" height="40.0" rx="0" fill="#2b2f33" stroke="#99a6b3" stroke-width="1.4"/>
+<text x="550.0" y="87.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">写出牺牲页</text>
+<rect x="660.0" y="62.0" width="220.0" height="40.0" rx="0" fill="#2b2f33" stroke="#99a6b3" stroke-width="1.4"/>
+<text x="770.0" y="87.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">读入所需的页</text>
+<rect x="880.0" y="27.0" width="80.0" height="26.0" rx="13.0" fill="#24382a" stroke="#78c07c" stroke-width="1.4"/>
+<text x="920.0" y="45.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="bold" fill="#c6d8ea" text-anchor="middle">继续运行</text>
+<line x1="880.0" y1="53.0" x2="880.0" y2="62.0" stroke="#78c07c" stroke-width="2"/>
+<path d="M 440.0 108.0 L 440.0 116.0 L 880.0 116.0 L 880.0 108.0" fill="none" stroke="#c6d8ea" stroke-width="1.6"/>
+<text x="660.0" y="135.0" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="bold" fill="#c6d8ea" text-anchor="middle">进程等待</text>
+<text x="4.0" y="213.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#c6d8ea" text-anchor="start">提前换出</text>
+<rect x="407.5" y="153.0" width="65.0" height="26.0" rx="13.0" fill="#452726" stroke="#f37b84" stroke-width="1.4"/>
+<text x="440.0" y="171.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="bold" fill="#c6d8ea" text-anchor="middle">页错误</text>
+<line x1="440.0" y1="179.0" x2="440.0" y2="188.0" stroke="#f37b84" stroke-width="2"/>
+<rect x="200.0" y="188.0" width="220.0" height="40.0" rx="0" fill="#2b2f33" stroke="#99a6b3" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="310.0" y="213.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">提前写出</text>
+<rect x="440.0" y="188.0" width="220.0" height="40.0" rx="0" fill="#2b2f33" stroke="#99a6b3" stroke-width="1.4"/>
+<text x="550.0" y="213.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">读入所需的页</text>
+<rect x="660.0" y="153.0" width="80.0" height="26.0" rx="13.0" fill="#24382a" stroke="#78c07c" stroke-width="1.4"/>
+<text x="700.0" y="171.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="bold" fill="#c6d8ea" text-anchor="middle">继续运行</text>
+<line x1="660.0" y1="179.0" x2="660.0" y2="188.0" stroke="#78c07c" stroke-width="2"/>
+<path d="M 440.0 234.0 L 440.0 242.0 L 660.0 242.0 L 660.0 234.0" fill="none" stroke="#c6d8ea" stroke-width="1.6"/>
+<text x="550.0" y="261.0" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="bold" fill="#c6d8ea" text-anchor="middle">进程等待</text>
+<line x1="180.0" y1="282.0" x2="980.0" y2="282.0" stroke="#99a6b3" stroke-width="2" marker-end="url(#ah-5a6b78)"/>
+<text x="980.0" y="269.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#99a6b3" text-anchor="end">时间</text>
+</svg>

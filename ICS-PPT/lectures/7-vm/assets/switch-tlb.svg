@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="3 0 820 158" width="820" height="158">
+<defs><marker id="ah-156082" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#156082"/></marker><marker id="ah-e97132" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e97132"/></marker><marker id="ah-0e2841" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0e2841"/></marker><marker id="ah-2e7d4f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d4f"/></marker><marker id="ah-c0392b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker><marker id="ah-5a6b78" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a6b78"/></marker><marker id="ah-9fb5c3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9fb5c3"/></marker><marker id="ah-6c5a9c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6c5a9c"/></marker></defs>
+<rect x="200.0" y="10.0" width="290.0" height="86.0" rx="8" fill="#eeebf6" stroke="#6c5a9c" stroke-width="1.6"/>
+<text x="218.0" y="53.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#0e2841" text-anchor="start">TLB</text>
+<text x="438.0" y="25.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#5a6b78" text-anchor="middle">PPN</text>
+<rect x="340.0" y="30.0" width="72.0" height="36.0" rx="0" fill="#eaf3f7" stroke="#156082" stroke-width="1.4"/>
+<text x="376.0" y="53.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#0e2841" text-anchor="middle">数据</text>
+<rect x="412.0" y="30.0" width="52.0" height="36.0" rx="0" fill="#fce9df" stroke="#e97132" stroke-width="1.4"/>
+<text x="438.0" y="53.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="normal" fill="#0e2841" text-anchor="middle">8</text>
+<text x="402.0" y="86.0" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="normal" fill="#156082" text-anchor="middle">进程 A 留下的条目</text>
+<rect x="200.0" y="106.0" width="290.0" height="48.0" rx="8" fill="#eef2f4" stroke="#5a6b78" stroke-width="1.6"/>
+<text x="218.0" y="135.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#0e2841" text-anchor="start">进程 B 的页表</text>
+<rect x="340.0" y="112.0" width="72.0" height="36.0" rx="0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="1.4"/>
+<text x="376.0" y="135.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#0e2841" text-anchor="middle">数据</text>
+<rect x="412.0" y="112.0" width="52.0" height="36.0" rx="0" fill="#fce9df" stroke="#e97132" stroke-width="1.4"/>
+<text x="438.0" y="135.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="normal" fill="#0e2841" text-anchor="middle">9</text>
+<rect x="16.8" y="35.0" width="66.5" height="26.0" rx="13.0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="1.4"/>
+<text x="50.0" y="53.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="bold" fill="#0e2841" text-anchor="middle">进程 B</text>
+<line x1="90.0" y1="48.0" x2="198.0" y2="48.0" stroke="#2e7d4f" stroke-width="2" marker-end="url(#ah-2e7d4f)"/>
+<text x="108.0" y="39.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#2e7d4f" text-anchor="start">读 </text>
+<text x="131.2" y="39.4" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="15" font-weight="normal" fill="#2e7d4f" text-anchor="start">value</text>
+<rect x="110.5" y="117.0" width="47.0" height="26.0" rx="13.0" fill="#eeebf6" stroke="#6c5a9c" stroke-width="1.4"/>
+<text x="134.0" y="135.4" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="15" font-weight="bold" fill="#0e2841" text-anchor="middle">CR3</text>
+<line x1="158.0" y1="130.0" x2="198.0" y2="130.0" stroke="#6c5a9c" stroke-width="2" marker-end="url(#ah-6c5a9c)"/>
+<text x="745.0" y="19.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#0e2841" text-anchor="middle">物理内存</text>
+<rect x="680.0" y="30.0" width="130.0" height="36.0" rx="0" fill="#fce9df" stroke="#e97132" stroke-width="1.4"/>
+<text x="745.0" y="44.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="normal" fill="#0e2841" text-anchor="middle">PP 8</text>
+<text x="745.0" y="64.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#5a6b78" text-anchor="middle">value = 100</text>
+<rect x="680.0" y="112.0" width="130.0" height="36.0" rx="0" fill="#fce9df" stroke="#e97132" stroke-width="1.4"/>
+<text x="745.0" y="126.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="normal" fill="#0e2841" text-anchor="middle">PP 9</text>
+<text x="745.0" y="146.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#5a6b78" text-anchor="middle">value = 200</text>
+<line x1="466.0" y1="48.0" x2="678.0" y2="48.0" stroke="#c0392b" stroke-width="2" marker-end="url(#ah-c0392b)"/>
+<text x="585.0" y="39.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c0392b" text-anchor="middle">读到 100</text>
+<line x1="466.0" y1="130.0" x2="678.0" y2="130.0" stroke="#2e7d4f" stroke-width="2" marker-end="url(#ah-2e7d4f)"/>
+</svg>

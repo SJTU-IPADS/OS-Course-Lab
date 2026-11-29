@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 290" width="1040" height="290">
+<defs><marker id="ah-156082" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#68b4d4"/></marker><marker id="ah-e97132" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ee8a52"/></marker><marker id="ah-0e2841" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c6d8ea"/></marker><marker id="ah-2e7d4f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#78c07c"/></marker><marker id="ah-c0392b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f37b84"/></marker><marker id="ah-5a6b78" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#99a6b3"/></marker><marker id="ah-9fb5c3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#556067"/></marker><marker id="ah-6c5a9c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b3a2e0"/></marker></defs>
+<rect x="20.0" y="74.0" width="110.0" height="60.0" rx="6" fill="#1b1d1f" stroke="#c6d8ea" stroke-width="1.6"/>
+<text x="75.0" y="109.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#c6d8ea" text-anchor="middle">处理器</text>
+<rect x="290.0" y="44.0" width="160.0" height="232.0" rx="6" fill="#332f42" stroke="#b3a2e0" stroke-width="1.6"/>
+<text x="370.0" y="64.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#c6d8ea" text-anchor="middle">MMU</text>
+<rect x="310.0" y="74.0" width="120.0" height="60.0" rx="4" fill="#1b1d1f" stroke="#b3a2e0" stroke-width="1.6"/>
+<text x="370.0" y="109.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#c6d8ea" text-anchor="middle">TLB</text>
+<rect x="310.0" y="190.0" width="120.0" height="56.0" rx="4" fill="#1b1d1f" stroke="#b3a2e0" stroke-width="1.6"/>
+<text x="370.0" y="223.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="normal" fill="#c6d8ea" text-anchor="middle">逐级读页表</text>
+<line x1="130.0" y1="104.0" x2="308.0" y2="104.0" stroke="#68b4d4" stroke-width="2" marker-end="url(#ah-156082)"/>
+<text x="219.0" y="95.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#68b4d4" text-anchor="middle">虚拟地址</text>
+<line x1="345.0" y1="134.0" x2="345.0" y2="187.0" stroke="#f37b84" stroke-width="2" marker-end="url(#ah-c0392b)"/>
+<text x="339.0" y="167.0" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="normal" fill="#f37b84" text-anchor="end">miss</text>
+<line x1="395.0" y1="190.0" x2="395.0" y2="137.0" stroke="#c6d8ea" stroke-width="2" marker-end="url(#ah-0e2841)"/>
+<text x="401.0" y="167.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#c6d8ea" text-anchor="start">PTE</text>
+<rect x="620.0" y="74.0" width="120.0" height="60.0" rx="6" fill="#46301f" stroke="#ee8a52" stroke-width="1.6"/>
+<text x="680.0" y="109.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#c6d8ea" text-anchor="middle">缓存</text>
+<line x1="430.0" y1="104.0" x2="618.0" y2="104.0" stroke="#ee8a52" stroke-width="2" marker-end="url(#ah-e97132)"/>
+<text x="524.0" y="95.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#ee8a52" text-anchor="middle">物理地址</text>
+<text x="524.0" y="125.0" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="normal" fill="#78c07c" text-anchor="middle">TLB hit</text>
+<path d="M 430.0 218.0 L 680.0 218.0 L 680.0 137.0" fill="none" stroke="#c6d8ea" stroke-width="2" marker-end="url(#ah-0e2841)"/>
+<text x="555.0" y="209.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">PTE 的物理地址</text>
+<rect x="876.0" y="44.0" width="150.0" height="120.0" rx="8" fill="#1b1d1f" stroke="#556067" stroke-width="1.6"/>
+<text x="951.0" y="66.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#99a6b3" text-anchor="middle">内存</text>
+<rect x="886.0" y="78.0" width="62.0" height="60.0" rx="4" fill="#2b2f33" stroke="#99a6b3" stroke-width="1.4"/>
+<text x="917.0" y="113.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="normal" fill="#c6d8ea" text-anchor="middle">页表</text>
+<rect x="954.0" y="78.0" width="62.0" height="60.0" rx="4" fill="#46301f" stroke="#ee8a52" stroke-width="1.4"/>
+<text x="985.0" y="113.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="normal" fill="#c6d8ea" text-anchor="middle">数据</text>
+<line x1="740.0" y1="104.0" x2="874.0" y2="104.0" stroke="#f37b84" stroke-width="2" marker-end="url(#ah-c0392b)"/>
+<text x="807.0" y="95.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#f37b84" text-anchor="middle">缓存 miss</text>
+<path d="M 680.0 74.0 L 680.0 26.0 L 75.0 26.0 L 75.0 71.0" fill="none" stroke="#ee8a52" stroke-width="2" marker-end="url(#ah-e97132)"/>
+<text x="378.0" y="18.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#ee8a52" text-anchor="middle">数据</text>
+</svg>

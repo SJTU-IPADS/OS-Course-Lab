@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 306 392" width="306" height="392">
+<defs><marker id="ah-156082" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#68b4d4"/></marker><marker id="ah-e97132" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ee8a52"/></marker><marker id="ah-0e2841" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c6d8ea"/></marker><marker id="ah-2e7d4f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#78c07c"/></marker><marker id="ah-c0392b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f37b84"/></marker><marker id="ah-5a6b78" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#99a6b3"/></marker><marker id="ah-9fb5c3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#556067"/></marker><marker id="ah-6c5a9c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b3a2e0"/></marker></defs>
+<text x="92.0" y="21.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#c6d8ea" text-anchor="middle">虚拟地址空间</text>
+<text x="204.0" y="21.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#c6d8ea" text-anchor="start">页的初始内容</text>
+<rect x="4.0" y="40.0" width="176.0" height="36.0" rx="0" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="92.0" y="63.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">栈</text>
+<rect x="4.0" y="76.0" width="176.0" height="28.0" rx="0" fill="#1b1d1f" stroke="#556067" stroke-width="1.4"/>
+<text x="92.0" y="95.4" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">⋮</text>
+<rect x="4.0" y="104.0" width="176.0" height="48.0" rx="0" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="92.0" y="133.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">库的代码与数据</text>
+<rect x="4.0" y="152.0" width="176.0" height="28.0" rx="0" fill="#1b1d1f" stroke="#556067" stroke-width="1.4"/>
+<text x="92.0" y="171.4" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">⋮</text>
+<rect x="4.0" y="180.0" width="176.0" height="36.0" rx="0" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="92.0" y="203.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">堆</text>
+<rect x="4.0" y="216.0" width="176.0" height="36.0" rx="0" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="92.0" y="239.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">未初始化的全局变量</text>
+<rect x="4.0" y="252.0" width="176.0" height="36.0" rx="0" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="92.0" y="275.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">已初始化的全局变量</text>
+<rect x="4.0" y="288.0" width="176.0" height="36.0" rx="0" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="92.0" y="311.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">只读数据</text>
+<rect x="4.0" y="324.0" width="176.0" height="36.0" rx="0" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="92.0" y="347.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">代码</text>
+<rect x="4.0" y="360.0" width="176.0" height="28.0" rx="0" fill="#1b1d1f" stroke="#556067" stroke-width="1.4"/>
+<text x="92.0" y="379.4" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">⋮</text>
+<path d="M 188.0 43.0 L 196.0 43.0 L 196.0 73.0 L 188.0 73.0" fill="none" stroke="#c6d8ea" stroke-width="1.6"/>
+<text x="204.0" y="63.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="bold" fill="#c6d8ea" text-anchor="start">全为 0</text>
+<path d="M 188.0 107.0 L 196.0 107.0 L 196.0 149.0 L 188.0 149.0" fill="none" stroke="#c6d8ea" stroke-width="1.6"/>
+<text x="204.0" y="133.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="bold" fill="#c6d8ea" text-anchor="start">来自库文件</text>
+<path d="M 188.0 183.0 L 196.0 183.0 L 196.0 249.0 L 188.0 249.0" fill="none" stroke="#c6d8ea" stroke-width="1.6"/>
+<text x="204.0" y="221.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="bold" fill="#c6d8ea" text-anchor="start">全为 0</text>
+<path d="M 188.0 255.0 L 196.0 255.0 L 196.0 357.0 L 188.0 357.0" fill="none" stroke="#c6d8ea" stroke-width="1.6"/>
+<text x="204.0" y="311.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="bold" fill="#c6d8ea" text-anchor="start">来自程序文件</text>
+</svg>

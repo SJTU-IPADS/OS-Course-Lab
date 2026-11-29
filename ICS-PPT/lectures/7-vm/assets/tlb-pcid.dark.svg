@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="42 8 428 298" width="428" height="298">
+<defs><marker id="ah-156082" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#68b4d4"/></marker><marker id="ah-e97132" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ee8a52"/></marker><marker id="ah-0e2841" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c6d8ea"/></marker><marker id="ah-2e7d4f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#78c07c"/></marker><marker id="ah-c0392b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f37b84"/></marker><marker id="ah-5a6b78" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#99a6b3"/></marker><marker id="ah-9fb5c3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#556067"/></marker><marker id="ah-6c5a9c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b3a2e0"/></marker></defs>
+<text x="152.0" y="40.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#c6d8ea" text-anchor="end">进程 B 的访问</text>
+<rect x="166.0" y="18.0" width="64.0" height="34.0" rx="0" fill="#24382a" stroke="#78c07c" stroke-width="1.4"/>
+<text x="198.0" y="40.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="normal" fill="#c6d8ea" text-anchor="middle">2</text>
+<rect x="230.0" y="18.0" width="72.0" height="34.0" rx="0" fill="#24382a" stroke="#78c07c" stroke-width="1.4"/>
+<text x="266.0" y="40.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">数据</text>
+<text x="198.0" y="71.0" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="normal" fill="#99a6b3" text-anchor="middle">取自 CR3</text>
+<rect x="150.0" y="78.0" width="220.0" height="220.0" rx="8" fill="#332f42" stroke="#b3a2e0" stroke-width="1.6"/>
+<text x="260.0" y="99.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#c6d8ea" text-anchor="middle">TLB</text>
+<text x="198.0" y="123.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#99a6b3" text-anchor="middle">ASID</text>
+<text x="266.0" y="123.0" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="normal" fill="#99a6b3" text-anchor="middle">虚拟页</text>
+<text x="328.0" y="123.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#99a6b3" text-anchor="middle">PPN</text>
+<rect x="166.0" y="132.0" width="64.0" height="34.0" rx="0" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="198.0" y="154.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="normal" fill="#c6d8ea" text-anchor="middle">1</text>
+<rect x="230.0" y="132.0" width="72.0" height="34.0" rx="0" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="266.0" y="154.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">栈</text>
+<rect x="302.0" y="132.0" width="52.0" height="34.0" rx="0" fill="#46301f" stroke="#ee8a52" stroke-width="1.4"/>
+<text x="328.0" y="154.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="normal" fill="#c6d8ea" text-anchor="middle">5</text>
+<rect x="166.0" y="172.0" width="64.0" height="34.0" rx="0" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="198.0" y="194.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="normal" fill="#c6d8ea" text-anchor="middle">1</text>
+<rect x="230.0" y="172.0" width="72.0" height="34.0" rx="0" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="266.0" y="194.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">数据</text>
+<rect x="302.0" y="172.0" width="52.0" height="34.0" rx="0" fill="#46301f" stroke="#ee8a52" stroke-width="1.4"/>
+<text x="328.0" y="194.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="normal" fill="#c6d8ea" text-anchor="middle">8</text>
+<rect x="166.0" y="212.0" width="64.0" height="34.0" rx="0" fill="#24382a" stroke="#78c07c" stroke-width="1.4"/>
+<text x="198.0" y="234.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="normal" fill="#c6d8ea" text-anchor="middle">2</text>
+<rect x="230.0" y="212.0" width="72.0" height="34.0" rx="0" fill="#24382a" stroke="#78c07c" stroke-width="1.4"/>
+<text x="266.0" y="234.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">栈</text>
+<rect x="302.0" y="212.0" width="52.0" height="34.0" rx="0" fill="#46301f" stroke="#ee8a52" stroke-width="1.4"/>
+<text x="328.0" y="234.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="normal" fill="#c6d8ea" text-anchor="middle">6</text>
+<rect x="166.0" y="252.0" width="64.0" height="34.0" rx="0" fill="#24382a" stroke="#c6d8ea" stroke-width="2.4"/>
+<text x="198.0" y="274.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="bold" fill="#c6d8ea" text-anchor="middle">2</text>
+<rect x="230.0" y="252.0" width="72.0" height="34.0" rx="0" fill="#24382a" stroke="#c6d8ea" stroke-width="2.4"/>
+<text x="266.0" y="274.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="bold" fill="#c6d8ea" text-anchor="middle">数据</text>
+<rect x="302.0" y="252.0" width="52.0" height="34.0" rx="0" fill="#46301f" stroke="#c6d8ea" stroke-width="2.4"/>
+<text x="328.0" y="274.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="bold" fill="#c6d8ea" text-anchor="middle">9</text>
+<rect x="380.0" y="256.0" width="77.8" height="26.0" rx="13.0" fill="#24382a" stroke="#78c07c" stroke-width="1.4"/>
+<text x="418.9" y="274.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="bold" fill="#c6d8ea" text-anchor="middle">TLB hit</text>
+<path d="M 142.0 132.0 L 134.0 132.0 L 134.0 206.0 L 142.0 206.0" fill="none" stroke="#68b4d4" stroke-width="1.6"/>
+<text x="126.0" y="174.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="bold" fill="#68b4d4" text-anchor="end">进程 A</text>
+<path d="M 142.0 212.0 L 134.0 212.0 L 134.0 286.0 L 142.0 286.0" fill="none" stroke="#78c07c" stroke-width="1.6"/>
+<text x="126.0" y="254.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="bold" fill="#78c07c" text-anchor="end">进程 B</text>
+</svg>

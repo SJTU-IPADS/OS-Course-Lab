@@ -61,8 +61,24 @@ def _cover_left(p):
     p.slide("- beside the picture")
 
 
+def _row_text(p):
+    p.title("Row, middle, the text taller")
+    with p.flex("row", valign="middle"):
+        p.slide("- one\n- two\n- three\n- four\n- five\n- six\n- seven")
+        p.image("pic.svg", width_px=300)
+
+
+def _row_figure(p):
+    p.title("Row, middle, the figure taller")
+    with p.flex("row", valign="middle"):
+        p.slide("one line")
+        p.image("pic.svg", width_px=300)
+    p.slide("under the row")
+
+
 PAGES = {"plain": _plain, "three": _three, "five": _five, "side": _side,
-         "middle": _middle, "cover-left": _cover_left}
+         "middle": _middle, "cover-left": _cover_left,
+         "row-text": _row_text, "row-figure": _row_figure}
 
 
 def _lecture():
@@ -160,11 +176,17 @@ addEventListener('load', function () {
       return [top, bottom];
     }
     var side = s.querySelector('.lk-side'), main = s.querySelector('.lk-main');
+    var row = s.querySelector('.lk-flex-row');
+    var figure = row && row.querySelector('figure');
     out[id] = {body: box(s.querySelector('.lk-body')),
                band: box(s.querySelector('.lk-footnote-band')),
                main: box(main), side: box(side),
                mainContent: content(main), sideContent: content(side),
-               sideImg: box(side && side.querySelector('img'))};
+               sideImg: box(side && side.querySelector('img')),
+               row: box(row), rowText: box(row && row.querySelector('ul, p')),
+               rowImg: box(row && row.querySelector('img')),
+               rowFigureMargins: figure && [parseFloat(getComputedStyle(figure).marginTop),
+                                            parseFloat(getComputedStyle(figure).marginBottom)]};
   });
   var pre = document.createElement('pre');
   pre.id = 'lk-geometry';
@@ -293,3 +315,22 @@ def test_valign_middle_centres_both_columns(geometry):
                             (page["main"], page["mainContent"])):
         # the blocks, margins included, sit in the middle of the body
         assert _near((content[0] + content[1]) / 2, (column[1] + column[3]) / 2)
+
+
+def _middle_of(box):
+    return (box[1] + box[3]) / 2
+
+
+def test_a_row_at_valign_middle_centres_the_figure_on_the_text(geometry):
+    for name in ("row-text", "row-figure"):
+        page = geometry[name]
+        assert _near(_middle_of(page["rowImg"]), _middle_of(page["rowText"])), name
+
+
+def test_a_middle_row_keeps_the_space_under_its_figure(geometry):
+    # The figure's space below it is split above and below it, so a row the
+    # figure makes tall is as tall as the figure and that space together.
+    above, below = geometry["row-figure"]["rowFigureMargins"]
+    assert above > 0 and _near(above, below)
+    row, img = geometry["row-figure"]["row"], geometry["row-figure"]["rowImg"]
+    assert _near(row[3] - row[1], img[3] - img[1] + above + below)

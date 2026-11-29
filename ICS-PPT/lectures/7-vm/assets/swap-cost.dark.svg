@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 -4 871 155" width="871" height="155">
+<defs><marker id="ah-156082" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#68b4d4"/></marker><marker id="ah-e97132" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ee8a52"/></marker><marker id="ah-0e2841" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c6d8ea"/></marker><marker id="ah-2e7d4f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#78c07c"/></marker><marker id="ah-c0392b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f37b84"/></marker><marker id="ah-5a6b78" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#99a6b3"/></marker><marker id="ah-9fb5c3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#556067"/></marker><marker id="ah-6c5a9c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b3a2e0"/></marker></defs>
+<text x="222.0" y="15.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#c6d8ea" text-anchor="start">平均访存时间（µs）</text>
+<rect x="591.6" y="1.0" width="18.0" height="18.0" rx="2" fill="#46301f" stroke="#ee8a52" stroke-width="1.4"/>
+<text x="617.6" y="15.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="start">访问内存</text>
+<rect x="705.6" y="1.0" width="18.0" height="18.0" rx="2" fill="#2b2f33" stroke="#99a6b3" stroke-width="1.4"/>
+<text x="731.6" y="15.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="start">读磁盘</text>
+<line x1="222.0" y1="26.0" x2="222.0" y2="125.0" stroke="#30363b" stroke-width="1"/>
+<text x="222.0" y="145.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#99a6b3" text-anchor="middle">0</text>
+<line x1="334.0" y1="26.0" x2="334.0" y2="125.0" stroke="#30363b" stroke-width="1"/>
+<text x="334.0" y="145.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#99a6b3" text-anchor="middle">2</text>
+<line x1="446.0" y1="26.0" x2="446.0" y2="125.0" stroke="#30363b" stroke-width="1"/>
+<text x="446.0" y="145.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#99a6b3" text-anchor="middle">4</text>
+<line x1="558.0" y1="26.0" x2="558.0" y2="125.0" stroke="#30363b" stroke-width="1"/>
+<text x="558.0" y="145.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#99a6b3" text-anchor="middle">6</text>
+<line x1="670.0" y1="26.0" x2="670.0" y2="125.0" stroke="#30363b" stroke-width="1"/>
+<text x="670.0" y="145.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#99a6b3" text-anchor="middle">8</text>
+<line x1="782.0" y1="26.0" x2="782.0" y2="125.0" stroke="#30363b" stroke-width="1"/>
+<text x="782.0" y="145.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#99a6b3" text-anchor="middle">10</text>
+<line x1="222.0" y1="125.0" x2="795.6" y2="125.0" stroke="#99a6b3" stroke-width="1.6"/>
+<line x1="222.0" y1="26.0" x2="222.0" y2="125.0" stroke="#99a6b3" stroke-width="1.6"/>
+<text x="206.0" y="47.9" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="end">没有访存读磁盘</text>
+<rect x="222.0" y="31.0" width="5.6" height="23.0" rx="0" fill="#46301f" stroke="#ee8a52" stroke-width="1.4"/>
+<text x="237.6" y="47.9" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="start">约 0.1 µs</text>
+<text x="206.0" y="80.9" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="end">千分之一的访存读固态硬盘</text>
+<rect x="222.0" y="64.0" width="5.6" height="23.0" rx="0" fill="#46301f" stroke="#ee8a52" stroke-width="1.4"/>
+<rect x="227.6" y="64.0" width="5.6" height="23.0" rx="0" fill="#2b2f33" stroke="#99a6b3" stroke-width="1.4"/>
+<text x="243.2" y="80.9" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="start">约 0.2 µs</text>
+<text x="206.0" y="113.9" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="end">千分之一的访存读机械硬盘</text>
+<rect x="222.0" y="97.0" width="5.6" height="23.0" rx="0" fill="#46301f" stroke="#ee8a52" stroke-width="1.4"/>
+<rect x="227.6" y="97.0" width="560.0" height="23.0" rx="0" fill="#2b2f33" stroke="#99a6b3" stroke-width="1.4"/>
+<text x="797.6" y="113.9" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="start">约 10.1 µs</text>
+</svg>

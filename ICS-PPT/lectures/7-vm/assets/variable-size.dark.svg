@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 144" width="940" height="144">
+<defs><marker id="ah-156082" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#68b4d4"/></marker><marker id="ah-e97132" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ee8a52"/></marker><marker id="ah-0e2841" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c6d8ea"/></marker><marker id="ah-2e7d4f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#78c07c"/></marker><marker id="ah-c0392b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f37b84"/></marker><marker id="ah-5a6b78" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#99a6b3"/></marker><marker id="ah-9fb5c3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#556067"/></marker><marker id="ah-6c5a9c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b3a2e0"/></marker></defs>
+<rect x="86.0" y="62.0" width="120.0" height="46.0" rx="0" fill="#2b2f33" stroke="#99a6b3" stroke-width="1.4"/>
+<rect x="206.0" y="62.0" width="36.0" height="46.0" rx="0" fill="#1b1d1f" stroke="#556067" stroke-width="1.4"/>
+<rect x="242.0" y="62.0" width="96.0" height="46.0" rx="0" fill="#2b2f33" stroke="#99a6b3" stroke-width="1.4"/>
+<rect x="338.0" y="62.0" width="60.0" height="46.0" rx="0" fill="#1b1d1f" stroke="#556067" stroke-width="1.4"/>
+<rect x="398.0" y="62.0" width="48.0" height="46.0" rx="0" fill="#2b2f33" stroke="#99a6b3" stroke-width="1.4"/>
+<rect x="518.0" y="62.0" width="12.0" height="46.0" rx="0" fill="#1b1d1f" stroke="#556067" stroke-width="1.4"/>
+<rect x="530.0" y="62.0" width="180.0" height="46.0" rx="0" fill="#2b2f33" stroke="#99a6b3" stroke-width="1.4"/>
+<rect x="710.0" y="62.0" width="24.0" height="46.0" rx="0" fill="#1b1d1f" stroke="#556067" stroke-width="1.4"/>
+<rect x="734.0" y="62.0" width="84.0" height="46.0" rx="0" fill="#2b2f33" stroke="#99a6b3" stroke-width="1.4"/>
+<rect x="818.0" y="62.0" width="36.0" height="46.0" rx="0" fill="#1b1d1f" stroke="#556067" stroke-width="1.4"/>
+<text x="74.0" y="90.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="bold" fill="#99a6b3" text-anchor="end">物理内存</text>
+<rect x="446.0" y="62.0" width="72.0" height="46.0" rx="0" fill="#46301f" stroke="#c6d8ea" stroke-width="2.4"/>
+<text x="482.0" y="90.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="normal" fill="#c6d8ea" text-anchor="middle">6 KB</text>
+<text x="86.0" y="55.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#99a6b3" text-anchor="start">0</text>
+<text x="854.0" y="55.0" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="normal" fill="#99a6b3" text-anchor="end">64 KB</text>
+<path d="M 208.0 112.0 L 208.0 119.0 L 240.0 119.0 L 240.0 112.0" fill="none" stroke="#99a6b3" stroke-width="1.6"/>
+<text x="224.0" y="138.0" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="bold" fill="#99a6b3" text-anchor="middle">3 KB</text>
+<path d="M 340.0 112.0 L 340.0 119.0 L 396.0 119.0 L 396.0 112.0" fill="none" stroke="#99a6b3" stroke-width="1.6"/>
+<text x="368.0" y="138.0" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="bold" fill="#99a6b3" text-anchor="middle">5 KB</text>
+<path d="M 520.0 112.0 L 520.0 119.0 L 528.0 119.0 L 528.0 112.0" fill="none" stroke="#c6d8ea" stroke-width="1.6"/>
+<text x="524.0" y="138.0" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="bold" fill="#c6d8ea" text-anchor="middle">1 KB</text>
+<path d="M 712.0 112.0 L 712.0 119.0 L 732.0 119.0 L 732.0 112.0" fill="none" stroke="#99a6b3" stroke-width="1.6"/>
+<text x="722.0" y="138.0" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="bold" fill="#99a6b3" text-anchor="middle">2 KB</text>
+<path d="M 820.0 112.0 L 820.0 119.0 L 852.0 119.0 L 852.0 112.0" fill="none" stroke="#99a6b3" stroke-width="1.6"/>
+<text x="836.0" y="138.0" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="bold" fill="#99a6b3" text-anchor="middle">3 KB</text>
+<rect x="446.0" y="8.0" width="72.0" height="30.0" rx="4" fill="#46301f" stroke="#ee8a52" stroke-width="1.4"/>
+<text x="482.0" y="28.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="normal" fill="#c6d8ea" text-anchor="middle">6 KB</text>
+<text x="436.0" y="28.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="end">申请</text>
+<line x1="482.0" y1="40.0" x2="482.0" y2="59.0" stroke="#c6d8ea" stroke-width="2" marker-end="url(#ah-0e2841)"/>
+<line x1="216.0" y1="38.0" x2="232.0" y2="54.0" stroke="#f37b84" stroke-width="2.6"/>
+<line x1="216.0" y1="54.0" x2="232.0" y2="38.0" stroke="#f37b84" stroke-width="2.6"/>
+<line x1="360.0" y1="38.0" x2="376.0" y2="54.0" stroke="#f37b84" stroke-width="2.6"/>
+<line x1="360.0" y1="54.0" x2="376.0" y2="38.0" stroke="#f37b84" stroke-width="2.6"/>
+<rect x="585.0" y="7.0" width="18.0" height="18.0" rx="2" fill="#2b2f33" stroke="#99a6b3" stroke-width="1.4"/>
+<text x="611.0" y="21.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="start">已分配</text>
+<rect x="684.0" y="7.0" width="18.0" height="18.0" rx="2" fill="#1b1d1f" stroke="#556067" stroke-width="1.4"/>
+<text x="710.0" y="21.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="start">空闲</text>
+<rect x="768.0" y="7.0" width="18.0" height="18.0" rx="2" fill="#46301f" stroke="#c6d8ea" stroke-width="2.4"/>
+<text x="794.0" y="21.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="start">本次划出</text>
+</svg>

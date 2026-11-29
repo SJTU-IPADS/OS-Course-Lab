@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 192" width="960" height="192">
+<defs><marker id="ah-156082" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#68b4d4"/></marker><marker id="ah-e97132" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ee8a52"/></marker><marker id="ah-0e2841" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c6d8ea"/></marker><marker id="ah-2e7d4f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#78c07c"/></marker><marker id="ah-c0392b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f37b84"/></marker><marker id="ah-5a6b78" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#99a6b3"/></marker><marker id="ah-9fb5c3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#556067"/></marker><marker id="ah-6c5a9c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b3a2e0"/></marker></defs>
+<rect x="36.0" y="90.0" width="74.0" height="62.0" rx="0" fill="#2b2f33" stroke="#99a6b3" stroke-width="1.4"/>
+<text x="73.0" y="126.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="normal" fill="#c6d8ea" text-anchor="middle">对象</text>
+<rect x="110.0" y="90.0" width="74.0" height="62.0" rx="0" fill="#2b2f33" stroke="#99a6b3" stroke-width="1.4"/>
+<text x="147.0" y="126.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="normal" fill="#c6d8ea" text-anchor="middle">对象</text>
+<rect x="184.0" y="90.0" width="74.0" height="62.0" rx="0" fill="#1b1d1f" stroke="#556067" stroke-width="1.4"/>
+<text x="221.0" y="132.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#99a6b3" text-anchor="middle">next</text>
+<rect x="258.0" y="90.0" width="74.0" height="62.0" rx="0" fill="#1b1d1f" stroke="#556067" stroke-width="1.4"/>
+<text x="295.0" y="132.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#99a6b3" text-anchor="middle">next</text>
+<rect x="332.0" y="90.0" width="74.0" height="62.0" rx="0" fill="#2b2f33" stroke="#99a6b3" stroke-width="1.4"/>
+<text x="369.0" y="126.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="normal" fill="#c6d8ea" text-anchor="middle">对象</text>
+<rect x="406.0" y="90.0" width="74.0" height="62.0" rx="0" fill="#1b1d1f" stroke="#556067" stroke-width="1.4"/>
+<text x="443.0" y="132.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#99a6b3" text-anchor="middle">next</text>
+<rect x="480.0" y="90.0" width="74.0" height="62.0" rx="0" fill="#2b2f33" stroke="#99a6b3" stroke-width="1.4"/>
+<text x="517.0" y="126.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="normal" fill="#c6d8ea" text-anchor="middle">对象</text>
+<rect x="554.0" y="90.0" width="74.0" height="62.0" rx="0" fill="#1b1d1f" stroke="#556067" stroke-width="1.4"/>
+<text x="591.0" y="132.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#99a6b3" text-anchor="middle">next</text>
+<rect x="628.0" y="90.0" width="74.0" height="62.0" rx="0" fill="#2b2f33" stroke="#99a6b3" stroke-width="1.4"/>
+<text x="665.0" y="126.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="normal" fill="#c6d8ea" text-anchor="middle">对象</text>
+<rect x="702.0" y="90.0" width="74.0" height="62.0" rx="0" fill="#1b1d1f" stroke="#556067" stroke-width="1.4"/>
+<text x="739.0" y="132.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#99a6b3" text-anchor="middle">next</text>
+<rect x="776.0" y="90.0" width="74.0" height="62.0" rx="0" fill="#1b1d1f" stroke="#556067" stroke-width="1.4"/>
+<text x="813.0" y="132.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#99a6b3" text-anchor="middle">next</text>
+<rect x="850.0" y="90.0" width="74.0" height="62.0" rx="0" fill="#2b2f33" stroke="#99a6b3" stroke-width="1.4"/>
+<text x="887.0" y="126.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="normal" fill="#c6d8ea" text-anchor="middle">对象</text>
+<rect x="36.0" y="12.0" width="126.0" height="38.0" rx="6" fill="#2b2f33" stroke="#99a6b3" stroke-width="1.6"/>
+<text x="99.0" y="36.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#c6d8ea" text-anchor="middle">空闲链表头</text>
+<path d="M 162.0 31.0 L 213.0 31.0 L 213.0 88.0" fill="none" stroke="#c6d8ea" stroke-width="2" marker-end="url(#ah-0e2841)"/>
+<path d="M 229.0 90.0 C 229.0 59.3 287.0 59.3 287.0 88.0" fill="none" stroke="#c6d8ea" stroke-width="2" marker-end="url(#ah-0e2841)"/>
+<path d="M 303.0 90.0 C 303.0 47.3 435.0 47.3 435.0 88.0" fill="none" stroke="#c6d8ea" stroke-width="2" marker-end="url(#ah-0e2841)"/>
+<path d="M 451.0 90.0 C 451.0 47.3 583.0 47.3 583.0 88.0" fill="none" stroke="#c6d8ea" stroke-width="2" marker-end="url(#ah-0e2841)"/>
+<path d="M 599.0 90.0 C 599.0 47.3 731.0 47.3 731.0 88.0" fill="none" stroke="#c6d8ea" stroke-width="2" marker-end="url(#ah-0e2841)"/>
+<path d="M 747.0 90.0 C 747.0 59.3 805.0 59.3 805.0 88.0" fill="none" stroke="#c6d8ea" stroke-width="2" marker-end="url(#ah-0e2841)"/>
+<line x1="821.0" y1="90.0" x2="821.0" y2="66.0" stroke="#c6d8ea" stroke-width="2" marker-end="url(#ah-0e2841)"/>
+<text x="825.0" y="59.4" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">NULL</text>
+<path d="M 36.0 158.0 L 36.0 166.0 L 924.0 166.0 L 924.0 158.0" fill="none" stroke="#99a6b3" stroke-width="1.6"/>
+<text x="480.0" y="185.0" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="bold" fill="#99a6b3" text-anchor="middle">一个 slab</text>
+</svg>

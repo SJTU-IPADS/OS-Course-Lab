@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="103 0 712 176" width="712" height="176">
+<defs><marker id="ah-156082" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#68b4d4"/></marker><marker id="ah-e97132" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ee8a52"/></marker><marker id="ah-0e2841" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c6d8ea"/></marker><marker id="ah-2e7d4f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#78c07c"/></marker><marker id="ah-c0392b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f37b84"/></marker><marker id="ah-5a6b78" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#99a6b3"/></marker><marker id="ah-9fb5c3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#556067"/></marker><marker id="ah-6c5a9c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b3a2e0"/></marker></defs>
+<text x="178.0" y="51.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#c6d8ea" text-anchor="end">区域</text>
+<rect x="190.0" y="26.0" width="100.0" height="40.0" rx="0" fill="#223842" stroke="#223842" stroke-width="0"/>
+<line x1="196.2" y1="26.0" x2="196.2" y2="66.0" stroke="#556067" stroke-width="1"/>
+<line x1="202.5" y1="26.0" x2="202.5" y2="66.0" stroke="#556067" stroke-width="1"/>
+<line x1="208.8" y1="26.0" x2="208.8" y2="66.0" stroke="#556067" stroke-width="1"/>
+<line x1="215.0" y1="26.0" x2="215.0" y2="66.0" stroke="#556067" stroke-width="1"/>
+<line x1="221.2" y1="26.0" x2="221.2" y2="66.0" stroke="#556067" stroke-width="1"/>
+<line x1="227.5" y1="26.0" x2="227.5" y2="66.0" stroke="#556067" stroke-width="1"/>
+<line x1="233.8" y1="26.0" x2="233.8" y2="66.0" stroke="#556067" stroke-width="1"/>
+<line x1="240.0" y1="26.0" x2="240.0" y2="66.0" stroke="#556067" stroke-width="1"/>
+<line x1="246.2" y1="26.0" x2="246.2" y2="66.0" stroke="#556067" stroke-width="1"/>
+<line x1="252.5" y1="26.0" x2="252.5" y2="66.0" stroke="#556067" stroke-width="1"/>
+<line x1="258.8" y1="26.0" x2="258.8" y2="66.0" stroke="#556067" stroke-width="1"/>
+<line x1="265.0" y1="26.0" x2="265.0" y2="66.0" stroke="#556067" stroke-width="1"/>
+<line x1="271.2" y1="26.0" x2="271.2" y2="66.0" stroke="#556067" stroke-width="1"/>
+<line x1="277.5" y1="26.0" x2="277.5" y2="66.0" stroke="#556067" stroke-width="1"/>
+<line x1="283.8" y1="26.0" x2="283.8" y2="66.0" stroke="#556067" stroke-width="1"/>
+<rect x="190.0" y="26.0" width="100.0" height="40.0" rx="0" fill="none" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="240.0" y="89.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">4 KB 的页</text>
+<rect x="690.0" y="26.0" width="100.0" height="40.0" rx="0" fill="#223842" stroke="#223842" stroke-width="0"/>
+<line x1="696.2" y1="26.0" x2="696.2" y2="66.0" stroke="#556067" stroke-width="1"/>
+<line x1="702.5" y1="26.0" x2="702.5" y2="66.0" stroke="#556067" stroke-width="1"/>
+<line x1="708.8" y1="26.0" x2="708.8" y2="66.0" stroke="#556067" stroke-width="1"/>
+<line x1="715.0" y1="26.0" x2="715.0" y2="66.0" stroke="#556067" stroke-width="1"/>
+<line x1="721.2" y1="26.0" x2="721.2" y2="66.0" stroke="#556067" stroke-width="1"/>
+<line x1="727.5" y1="26.0" x2="727.5" y2="66.0" stroke="#556067" stroke-width="1"/>
+<line x1="733.8" y1="26.0" x2="733.8" y2="66.0" stroke="#556067" stroke-width="1"/>
+<line x1="740.0" y1="26.0" x2="740.0" y2="66.0" stroke="#556067" stroke-width="1"/>
+<line x1="746.2" y1="26.0" x2="746.2" y2="66.0" stroke="#556067" stroke-width="1"/>
+<line x1="752.5" y1="26.0" x2="752.5" y2="66.0" stroke="#556067" stroke-width="1"/>
+<line x1="758.8" y1="26.0" x2="758.8" y2="66.0" stroke="#556067" stroke-width="1"/>
+<line x1="765.0" y1="26.0" x2="765.0" y2="66.0" stroke="#556067" stroke-width="1"/>
+<line x1="771.2" y1="26.0" x2="771.2" y2="66.0" stroke="#556067" stroke-width="1"/>
+<line x1="777.5" y1="26.0" x2="777.5" y2="66.0" stroke="#556067" stroke-width="1"/>
+<line x1="783.8" y1="26.0" x2="783.8" y2="66.0" stroke="#556067" stroke-width="1"/>
+<rect x="690.0" y="26.0" width="100.0" height="40.0" rx="0" fill="none" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="740.0" y="89.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">4 KB 的页</text>
+<rect x="290.0" y="26.0" width="200.0" height="40.0" rx="0" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="390.0" y="51.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">2 MB 的页</text>
+<line x1="390.0" y1="66.0" x2="290.0" y2="123.0" stroke="#68b4d4" stroke-width="2" marker-end="url(#ah-156082)"/>
+<rect x="490.0" y="26.0" width="200.0" height="40.0" rx="0" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="590.0" y="51.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">2 MB 的页</text>
+<line x1="590.0" y1="66.0" x2="690.0" y2="123.0" stroke="#68b4d4" stroke-width="2" marker-end="url(#ah-156082)"/>
+<text x="190.0" y="18.0" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="normal" fill="#99a6b3" text-anchor="middle">1 MB</text>
+<text x="290.0" y="18.0" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="normal" fill="#99a6b3" text-anchor="middle">2 MB</text>
+<text x="490.0" y="18.0" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="normal" fill="#99a6b3" text-anchor="middle">4 MB</text>
+<text x="690.0" y="18.0" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="normal" fill="#99a6b3" text-anchor="middle">6 MB</text>
+<text x="790.0" y="18.0" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="normal" fill="#99a6b3" text-anchor="middle">7 MB</text>
+<text x="178.0" y="151.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#c6d8ea" text-anchor="end">物理内存</text>
+<rect x="190.0" y="126.0" width="200.0" height="40.0" rx="0" fill="#46301f" stroke="#ee8a52" stroke-width="1.4"/>
+<text x="290.0" y="151.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">9 阶的块</text>
+<rect x="390.0" y="126.0" width="200.0" height="40.0" rx="0" fill="#2b2f33" stroke="#99a6b3" stroke-width="1.4"/>
+<rect x="590.0" y="126.0" width="200.0" height="40.0" rx="0" fill="#46301f" stroke="#ee8a52" stroke-width="1.4"/>
+<text x="690.0" y="151.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">9 阶的块</text>
+</svg>
