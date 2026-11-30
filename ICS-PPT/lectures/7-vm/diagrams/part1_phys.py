@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Part 1: physical memory management.
+"""Part 4, first half: the kernel's allocators of physical memory.
 
-Writes memory-requests, variable-size, free-list, scattered-free,
+Writes memory-requests, variable-size (no longer on a page), free-list, scattered-free,
 buddy-1..5, buddy-address, object-in-page, slab, slab-pool, allocation-layers,
 ex-buddy-1..6 and ex-buddy-start into ../assets.
 
@@ -70,21 +70,40 @@ def memory_legend(right, y):
 
 
 def memory_requests():
-    """Physical memory as the kernel and two processes hold it, in pieces of
-    different sizes with free memory between them. Above the row, process B
-    frees a piece it no longer uses."""
-    W, H = 940, 107
-    x0, top, ch = 86, 57, 46
-    parts = [(120, "内核", KERN), (176, "进程 A", VIRT), (96, "空闲", FREE),
-             (136, "进程 B", SECOND), (88, "空闲", FREE), (56, "", SECOND), (96, "空闲", FREE)]
-    assert sum(width for width, _, _ in parts) == 64 * KB      # the row of variable-size
-    out, lefts = hstrip(x0, top, ch, parts)
-    out.append(label(x0 - 12, top + ch / 2, "物理内存", 15, MUTED, "bold", anchor="end"))
-    # process B frees a piece it no longer uses
-    mid = (lefts[5] + lefts[6]) / 2
-    out.append(arrow(mid, top - 3, mid, top - 28, GREEN))
-    out.append(label(mid, top - 42, "释放", NOTE, GREEN))
-    save("memory-requests", W, H, out)
+    """The 16 physical pages of free-list, the allocated ones shown by what they
+    hold: pages of process A and B, page tables and other kernel data. Above
+    them, the requests and releases that come next, left to right."""
+    W, H = 902, 152
+    holders = {0: ("内核", KERN), 3: ("A", VIRT), 5: ("页表", KERN), 6: ("B", SECOND),
+               9: ("A", VIRT), 11: ("B", SECOND), 12: ("页表", KERN), 14: ("B", SECOND)}
+    assert set(holders) == ALLOCATED                # the free pages of free-list
+    events = [("进程 A 的页错误", "申请 1 页", PHYS), ("进程 B 的写时复制", "申请 1 页", PHYS),
+              ("进程 B 退出", "释放 3 页", SECOND), ("新建一张页表", "申请 1 页", PHYS)]
+    assert sum(1 for s, _ in holders.values() if s == "B") == 3
+    out = []
+    # the events, in the order they come
+    bw, bh, gap = 140, 48, 36
+    total = len(events) * bw + len(events) * gap + 16
+    x = X0 + (16 * CW - total) / 2
+    for first, second, style in events:
+        out.append(rect(x, 4, bw, bh, style[0], style[1], rx=4, width=1.4))
+        out.append(label(x + bw / 2, 4 + bh / 2 - 10, first, NOTE, INK, "bold"))
+        out.append(label(x + bw / 2, 4 + bh / 2 + 11, second, NOTE, INK))
+        x += bw
+        out.append(arrow(x + 4, 4 + bh / 2, x + gap - 6, 4 + bh / 2, INK))
+        x += gap
+    out.append(label(x + 6, 4 + bh / 2, "…", 16, INK))
+    # the pages, by what they hold, with their numbers under them
+    top = 82
+    for page in range(16):
+        s, style = holders.get(page, ("", FREE))
+        out += cell(X0 + page * CW, top, CW, CH, s, style, size=15, font=FONT, rx=0)
+        out.append(label(X0 + page * CW + CW / 2, top + CH + 12, str(page), SMALL, MUTED,
+                         font=MONO))
+    out.append(label(X0 - 12, top + CH / 2, "物理页", 15, MUTED, "bold", anchor="end"))
+    # nothing hangs off the right, so the window keeps the pages in its middle
+    # with 10 px beside the row label
+    save("memory-requests", W, H, out, left=19)
 
 
 def variable_size():
@@ -413,15 +432,18 @@ def buddy_address():
 
 
 # ---------------------------------------------------------------------------
-# one page that holds one small object, drawn to scale: the page has the place
-# and the width of the 64 KB row above
+# one page that holds one small object, drawn to scale. The object is the structure that
+# describes a region, vm_area_struct, 192 bytes on x86-64 in current kernels
+# (pahole in mainline commit 6bef4c2f9722, "mm: move lesser used
+# vma_area_struct members into the last cacheline", 2025); the page and the
+# label round it to about 200 bytes.
 
-PAGE_BYTES, OBJECT_BYTES = 4096, 200
+PAGE_BYTES, OBJECT_BYTES = 4096, 192
 
 
 def object_in_page():
-    W, H = 940, 112
-    x0, top, ch = 86, 30, 46
+    W, H = 902, 112
+    x0, top, ch = 67, 30, 46                    # the page centred, its name left of it
     width = 64 * KB
     used = OBJECT_BYTES / PAGE_BYTES * width
     out = [rect(x0, top, used, ch, FILL_ORANGE, FILL_ORANGE, rx=0, width=0),
@@ -431,7 +453,7 @@ def object_in_page():
     out.append(label(x0 - 12, top + ch / 2, "物理页", 15, MUTED, "bold", anchor="end"))
     out.append(label(x0, top - 12, "0", SMALL, MUTED, anchor="start", font=MONO))
     out.append(label(x0 + width, top - 12, "4 KB", SMALL, MUTED, anchor="end"))
-    out += brace(x0 + 2, x0 + used - 2, top + ch + 4, MUTED, f"{OBJECT_BYTES} 字节", size=15,
+    out += brace(x0 + 2, x0 + used - 2, top + ch + 4, MUTED, "约 200 字节", size=15,
                  depth=7)
     out += brace(x0 + used + 3, x0 + width - 2, top + ch + 4, MUTED, "内部碎片", size=15,
                  depth=7)
@@ -512,8 +534,10 @@ def slab_pool():
 # ---------------------------------------------------------------------------
 # the two layers together: a request for a small object goes to the slab
 # allocator, whose slabs are blocks of the buddy system, and a request for whole
-# pages goes to the buddy system. The 16 pages are in the state the simulation
-# leaves after LAYER_STEPS. x, y and z are freed again and only place the three
+# pages goes to the buddy system. The left pool holds the structures that
+# describe regions, the example of a small object in this part; the right pool
+# holds some other kind of small object. The 16 pages are in the state the
+# simulation leaves after LAYER_STEPS. x, y and z are freed again and only place the three
 # blocks under the pools and the request that use them.
 
 LAYER_STEPS = [("alloc", "x", 2), ("alloc", "slab-a", 2), ("alloc", "y", 4),
@@ -542,18 +566,20 @@ def allocation_layers():
     # two pools, one slab each: slab-a takes 2 pages and has wider slots than
     # slab-b, which takes 1 page; each slab sits right over its block
     sy, sh = 60, 28
-    pools = [("slab-a", 6, 36, {0, 1, 3, 5}, 2), ("slab-b", 6, 18, {0, 2, 3, 5}, 4)]
-    for name, count, width, taken, target in pools:
+    pools = [("slab-a", 6, 36, {0, 1, 3, 5}, 2, "描述虚拟内存区域的结构"),
+             ("slab-b", 6, 18, {0, 2, 3, 5}, 4, "其他小对象")]
+    for name, count, width, taken, target, what in pools:
         sx = centre(name) - count * width / 2
         out.append(rect(sx - 48, sy - 10, count * width + 60, sh + 20, WHITE, LINE, rx=8,
                         width=1.6))
         out.append(label(sx - 36, sy + sh / 2, "池", 16, MUTED, "bold", anchor="start"))
         out += slot_row(sx, sy, count, width, sh, taken)
         out.append(arrow(centre(name), sy + sh + 2, centre(name), strip - 3, INK))
-        # a request for one object, over the free slot it gets
-        rx = sx + target * width
-        out += cell(rx, 6, width, 28, "", PHYS, rx=4)
-        out.append(arrow(rx + width / 2, 36, rx + width / 2, sy - 3, INK))
+        # a request for one object, centred over the free slot it gets
+        mid = sx + target * width + width / 2
+        box = len(what) * 16 + 16
+        out += cell(mid - box / 2, 6, box, 28, what, PHYS, font=FONT, size=16, rx=4)
+        out.append(arrow(mid, 36, mid, sy - 3, INK))
 
     # a request for 2 pages, over the block it gets
     big = centre("pages")

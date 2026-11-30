@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Part 4: the dynamic memory allocator.
+"""Part 4, second half: malloc.
 
 Writes allocator-layers, heap-brk, block-format, implicit-list, placement,
 split, coalesce-1..3, boundary-tag, explicit-list, segregated-list,
-ex-heap-start and ex-heap-1..7 into ../assets.
+ex-heap-start and ex-heap-1..7 into ../assets. Since 2026-11-30 only
+allocator-layers and heap-brk are on a page (the implementation of malloc is
+no longer taught); the others stay until the lecturer decides on them.
 
 One look for a heap block: a header cell (KERN) holding "size/alloc", the
 payload (VIRT when allocated, the memory of the program, FREE when free), and
@@ -197,7 +199,7 @@ def allocator_layers():
 
 def heap_brk():
     """The virtual address space as one column, with the areas of process-areas
-    (part 3) in the same order, names and fill, the libraries and the read-only
+    (part 2) in the same order, names and fill, the libraries and the read-only
     data left out. Above the heap lies the unused range
     the heap grows into. The strip that one sbrk(n) has just added has the dark
     edge of hot(), the brk after the call points at its top, and the brk before

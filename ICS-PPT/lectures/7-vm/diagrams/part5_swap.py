@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Part 5: swapping and page replacement.
+"""Part 3: swapping and page replacement.
 
 Writes memory-full, swap-1..3, swap-cost, policy-opt-1..4, policy-fifo-1..4, belady,
 policy-lru-1..4, clock-1..4, policy-chart, reclaim-timing, watermarks, ex-replace-blank and

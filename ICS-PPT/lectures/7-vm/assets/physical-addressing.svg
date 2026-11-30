@@ -1,20 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 464 240" width="464" height="240">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 15 464 247" width="464" height="247">
 <defs><marker id="ah-156082" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#156082"/></marker><marker id="ah-e97132" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e97132"/></marker><marker id="ah-0e2841" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0e2841"/></marker><marker id="ah-2e7d4f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d4f"/></marker><marker id="ah-c0392b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker><marker id="ah-5a6b78" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a6b78"/></marker><marker id="ah-9fb5c3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9fb5c3"/></marker><marker id="ah-6c5a9c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6c5a9c"/></marker></defs>
-<rect x="20.0" y="96.0" width="110.0" height="62.0" rx="6" fill="#ffffff" stroke="#0e2841" stroke-width="1.6"/>
-<text x="75.0" y="132.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#0e2841" text-anchor="middle">CPU</text>
-<text x="314.0" y="21.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#0e2841" text-anchor="middle">内存</text>
-<rect x="254.0" y="34.0" width="120.0" height="38.0" rx="0" fill="#ffffff" stroke="#9fb5c3" stroke-width="1.4"/>
-<text x="314.0" y="58.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="normal" fill="#0e2841" text-anchor="middle">⋮</text>
-<rect x="254.0" y="72.0" width="120.0" height="38.0" rx="0" fill="#ffffff" stroke="#9fb5c3" stroke-width="1.4"/>
-<rect x="254.0" y="110.0" width="120.0" height="38.0" rx="0" fill="#fce9df" stroke="#e97132" stroke-width="1.4"/>
-<text x="314.0" y="134.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="normal" fill="#0e2841" text-anchor="middle">value</text>
-<rect x="254.0" y="148.0" width="120.0" height="38.0" rx="0" fill="#ffffff" stroke="#9fb5c3" stroke-width="1.4"/>
-<rect x="254.0" y="186.0" width="120.0" height="38.0" rx="0" fill="#ffffff" stroke="#9fb5c3" stroke-width="1.4"/>
-<text x="314.0" y="210.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="normal" fill="#0e2841" text-anchor="middle">⋮</text>
-<text x="382.0" y="96.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#5a6b78" text-anchor="start">0x404030</text>
-<text x="382.0" y="134.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#0e2841" text-anchor="start">0x404038</text>
-<text x="382.0" y="172.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#5a6b78" text-anchor="start">0x404040</text>
-<line x1="130.0" y1="129.0" x2="252.0" y2="129.0" stroke="#e97132" stroke-width="2" marker-end="url(#ah-e97132)"/>
-<text x="191.0" y="121.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#e97132" text-anchor="middle">0x404038</text>
-<text x="191.0" y="103.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#e97132" text-anchor="middle">物理地址</text>
+<rect x="4.0" y="24.0" width="150.0" height="232.0" rx="8" fill="#ffffff" stroke="#0e2841" stroke-width="1.6"/>
+<text x="79.0" y="51.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#0e2841" text-anchor="middle">CPU</text>
+<text x="79.0" y="88.0" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="normal" fill="#5a6b78" text-anchor="middle">通用寄存器</text>
+<rect x="23.0" y="98.0" width="28.0" height="22.0" rx="0" fill="#ffffff" stroke="#0e2841" stroke-width="1.2"/>
+<rect x="51.0" y="98.0" width="28.0" height="22.0" rx="0" fill="#ffffff" stroke="#0e2841" stroke-width="1.2"/>
+<rect x="79.0" y="98.0" width="28.0" height="22.0" rx="0" fill="#ffffff" stroke="#0e2841" stroke-width="1.2"/>
+<rect x="107.0" y="98.0" width="28.0" height="22.0" rx="0" fill="#ffffff" stroke="#0e2841" stroke-width="1.2"/>
+<rect x="23.0" y="120.0" width="28.0" height="22.0" rx="0" fill="#ffffff" stroke="#0e2841" stroke-width="1.2"/>
+<rect x="51.0" y="120.0" width="28.0" height="22.0" rx="0" fill="#ffffff" stroke="#0e2841" stroke-width="1.2"/>
+<rect x="79.0" y="120.0" width="28.0" height="22.0" rx="0" fill="#ffffff" stroke="#0e2841" stroke-width="1.2"/>
+<rect x="107.0" y="120.0" width="28.0" height="22.0" rx="0" fill="#ffffff" stroke="#0e2841" stroke-width="1.2"/>
+<rect x="23.0" y="142.0" width="28.0" height="22.0" rx="0" fill="#ffffff" stroke="#0e2841" stroke-width="1.2"/>
+<rect x="51.0" y="142.0" width="28.0" height="22.0" rx="0" fill="#ffffff" stroke="#0e2841" stroke-width="1.2"/>
+<rect x="79.0" y="142.0" width="28.0" height="22.0" rx="0" fill="#ffffff" stroke="#0e2841" stroke-width="1.2"/>
+<rect x="107.0" y="142.0" width="28.0" height="22.0" rx="0" fill="#ffffff" stroke="#0e2841" stroke-width="1.2"/>
+<rect x="23.0" y="164.0" width="28.0" height="22.0" rx="0" fill="#ffffff" stroke="#0e2841" stroke-width="1.2"/>
+<rect x="51.0" y="164.0" width="28.0" height="22.0" rx="0" fill="#ffffff" stroke="#0e2841" stroke-width="1.2"/>
+<rect x="79.0" y="164.0" width="28.0" height="22.0" rx="0" fill="#ffffff" stroke="#0e2841" stroke-width="1.2"/>
+<rect x="107.0" y="164.0" width="28.0" height="22.0" rx="0" fill="#ffffff" stroke="#0e2841" stroke-width="1.2"/>
+<rect x="23.0" y="208.0" width="112.0" height="32.0" rx="4" fill="#ffffff" stroke="#0e2841" stroke-width="1.4"/>
+<text x="79.0" y="229.4" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="15" font-weight="normal" fill="#0e2841" text-anchor="middle">PC</text>
+<text x="390.0" y="31.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#0e2841" text-anchor="middle">内存</text>
+<rect x="320.0" y="44.0" width="140.0" height="40.0" rx="0" fill="#eaf3f7" stroke="#156082" stroke-width="1.4"/>
+<text x="390.0" y="69.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="normal" fill="#0e2841" text-anchor="middle">栈</text>
+<rect x="320.0" y="84.0" width="140.0" height="52.0" rx="0" fill="#ffffff" stroke="#9fb5c3" stroke-width="1.4"/>
+<text x="390.0" y="115.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="normal" fill="#0e2841" text-anchor="middle">⋮</text>
+<rect x="320.0" y="136.0" width="140.0" height="40.0" rx="0" fill="#eaf3f7" stroke="#156082" stroke-width="1.4"/>
+<text x="390.0" y="161.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="normal" fill="#0e2841" text-anchor="middle">堆</text>
+<rect x="320.0" y="176.0" width="140.0" height="40.0" rx="0" fill="#eaf3f7" stroke="#156082" stroke-width="1.4"/>
+<text x="390.0" y="201.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="normal" fill="#0e2841" text-anchor="middle">数据段</text>
+<rect x="320.0" y="216.0" width="140.0" height="40.0" rx="0" fill="#eaf3f7" stroke="#156082" stroke-width="1.4"/>
+<text x="390.0" y="241.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="normal" fill="#0e2841" text-anchor="middle">代码段</text>
+<line x1="156.0" y1="92.0" x2="318.0" y2="92.0" stroke="#e97132" stroke-width="2" marker-end="url(#ah-e97132)"/>
+<text x="237.0" y="83.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#e97132" text-anchor="middle">地址</text>
+<line x1="156.0" y1="150.0" x2="318.0" y2="150.0" stroke="#0e2841" stroke-width="2" marker-start="url(#ah-0e2841)" marker-end="url(#ah-0e2841)"/>
+<text x="237.0" y="141.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#0e2841" text-anchor="middle">数据</text>
+<line x1="318.0" y1="208.0" x2="156.0" y2="208.0" stroke="#0e2841" stroke-width="2" marker-end="url(#ah-0e2841)"/>
+<text x="237.0" y="199.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#0e2841" text-anchor="middle">指令</text>
 </svg>

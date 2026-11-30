@@ -274,7 +274,7 @@ def pager(x, y, pitch, h, w, items):
         if sub:
             out.append(label(x + w / 2, top + h / 2 - 9, name, 16, INK, font=MONO))
             out.append(label(x + w / 2, top + h / 2 + 11, sub, 14, MUTED,
-                             font=MONO if sub.startswith("value") else FONT))
+                             font=MONO if sub.startswith("val") else FONT))
         else:
             out.append(label(x + w / 2, top + h / 2, name, 16, INK, font=MONO))
     return out

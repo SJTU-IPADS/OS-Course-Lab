@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Part 2, second half: multi-level page tables, the TLB, the exercises.
+"""Part 1, second half: multi-level page tables, the TLB, the exercises.
 
 Writes two-level-map, two-level, walk2, four-level, huge-page, four-level-tree, walk-cost, tlb,
 context-switch, switch-tlb, tlb-flush, tlb-pcid, full-path, pipt, vipt, block-allocation and
-ex-multilevel into ../assets.
+ex-multilevel into ../assets. No page shows context-switch (its page was deleted on 2026-11-29)
+or block-allocation (its sidebar was deleted on 2026-11-30); they stay until the lecturer
+decides on them.
 """
 
 from vmkit import *
@@ -610,12 +612,12 @@ def ex_multilevel():
     save("ex-multilevel", W, H, out)
 
 
-# The process switch (moved here from part 3 on 2026-11-29 with its pages,
-# which now follow tlb). The example is the two processes of same_addr, A and
-# B, two processes of one program: the global variable value lies at 0x404038
-# in both, 100 in A and 200 in B. The page of value is PP 8 in A and PP 9 in
+# The process switch (moved here from virtual memory management, now part 2, on 2026-11-29 with its pages,
+# which now follow tlb). The example is the two processes of vm1 and vm2, A
+# and B (2026-11-30, the programs of the new opening): the global variables
+# val1 and val2 lie at 0x404020, 1 in A and 2 in B. That page is PP 8 in A and PP 9 in
 # B, the stack PP 5 and PP 6 (numbers chosen for the figures). The code page
-# is left out: the two processes share it, and part 2 has not taught sharing.
+# is left out.
 # A TLB entry is drawn as a pair of cells: the virtual page in the colour of
 # the process whose page table it came from, the PPN in orange.
 SWITCH_PAGES = (("栈", "5", "6"), ("数据", "8", "9"))   # page, process A, process B
@@ -667,7 +669,7 @@ def context_switch():
 
 def switch_tlb():
     """After the switch to process B: the TLB still holds the entry process A
-    left for the page of value (PP 8), and CR3 holds the address of B's page
+    left for the page of val1 (PP 8), and CR3 holds the address of B's page
     table, where that page is PP 9. B's read uses the old entry.
     The TLB and the page table are two containers of one width, the entry at
     the same x in both."""
@@ -685,20 +687,20 @@ def switch_tlb():
     out.append(rect(bx, pt_y - 6, bw, high + 12, FILL_GREY, MUTED, rx=8, width=1.6))
     out.append(title(bx + 18, pt_y + high / 2, "进程 B 的页表", anchor="start"))
     out += entry(tx, pt_y, "数据", "9", SECOND, nw, pw, high)
-    # B reads value, and CR3 holds the address of B's page table
+    # B reads val2, and CR3 holds the address of B's page table
     out += tag(50, tlb_y + high / 2, "进程 B", SECOND)
     out.append(arrow(90, tlb_y + high / 2, bx - 2, tlb_y + high / 2, GREEN))
-    out += label_line(108, tlb_y + high / 2 - 14 + NOTE * 0.36,
-                      [("读 ", FONT, GREEN, "normal"), ("value", MONO, GREEN, "normal")], NOTE)
+    out += label_line(112, tlb_y + high / 2 - 14 + NOTE * 0.36,
+                      [("读 ", FONT, GREEN, "normal"), ("val2", MONO, GREEN, "normal")], NOTE)
     out += tag(134, pt_y + high / 2, "CR3", HARD, font=MONO)
     out.append(arrow(158, pt_y + high / 2, bx - 2, pt_y + high / 2, PURPLE))
-    # physical memory: the page of value in A and in B
+    # physical memory: the page of val1 in A and of val2 in B
     out.append(title(mx + mw / 2, 14, "物理内存"))
     out += pager(mx, tlb_y, pt_y - tlb_y, high, mw,
-                 [("PP 8", "value = 100", PHYS), ("PP 9", "value = 200", PHYS)])
+                 [("PP 8", "val1 = 1", PHYS), ("PP 9", "val2 = 2", PHYS)])
     right = tx + nw + pw
     out.append(arrow(right + 2, tlb_y + high / 2, mx - 2, tlb_y + high / 2, RED))
-    out.append(label((bx + bw + mx) / 2, tlb_y + high / 2 - 14, "读到 100", NOTE, RED))
+    out.append(label((bx + bw + mx) / 2, tlb_y + high / 2 - 14, "读到 1", NOTE, RED))
     out.append(arrow(right + 2, pt_y + high / 2, mx - 2, pt_y + high / 2, GREEN))
     save("switch-tlb", W, H, out, left=3)
 
@@ -737,7 +739,7 @@ def tlb_flush():
 
 def tlb_pcid():
     """A TLB whose entries carry an ASID: the entries of process A (1) and of
-    process B (2) side by side. B's access to the page of value matches the
+    process B (2) side by side. B's access to the page of val2 matches the
     entry with the same page and the same ASID. The column is headed ASID
     (2026-11-29): the slide no longer names x86-64's PCID."""
     widths = (64, 72, 52)                   # ASID, virtual page, PPN

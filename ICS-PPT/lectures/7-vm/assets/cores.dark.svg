@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 371.0 288.5" width="371.0" height="288.5">
+<defs><marker id="ah-156082" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#68b4d4"/></marker><marker id="ah-e97132" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ee8a52"/></marker><marker id="ah-0e2841" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c6d8ea"/></marker><marker id="ah-2e7d4f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#78c07c"/></marker><marker id="ah-c0392b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f37b84"/></marker><marker id="ah-5a6b78" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#99a6b3"/></marker><marker id="ah-9fb5c3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#556067"/></marker><marker id="ah-6c5a9c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b3a2e0"/></marker></defs>
+<rect x="4.0" y="97.0" width="57.0" height="39.0" rx="4" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="32.5" y="121.9" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">应用</text>
+<rect x="4.0" y="50.5" width="57.0" height="39.0" rx="4" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="32.5" y="75.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">应用</text>
+<rect x="4.0" y="143.5" width="57.0" height="57.0" rx="6" fill="#1b1d1f" stroke="#c6d8ea" stroke-width="1.6"/>
+<text x="32.5" y="223.9" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">Core-0</text>
+<rect x="106.0" y="97.0" width="57.0" height="39.0" rx="4" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="134.5" y="121.9" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">应用</text>
+<rect x="106.0" y="50.5" width="57.0" height="39.0" rx="4" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="134.5" y="75.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">应用</text>
+<rect x="106.0" y="4.0" width="57.0" height="39.0" rx="4" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="134.5" y="28.9" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">应用</text>
+<rect x="106.0" y="143.5" width="57.0" height="57.0" rx="6" fill="#1b1d1f" stroke="#c6d8ea" stroke-width="1.6"/>
+<text x="134.5" y="223.9" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">Core-1</text>
+<rect x="208.0" y="97.0" width="57.0" height="39.0" rx="4" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="236.5" y="121.9" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">应用</text>
+<rect x="208.0" y="50.5" width="57.0" height="39.0" rx="4" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="236.5" y="75.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">应用</text>
+<rect x="208.0" y="143.5" width="57.0" height="57.0" rx="6" fill="#1b1d1f" stroke="#c6d8ea" stroke-width="1.6"/>
+<text x="236.5" y="223.9" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">Core-2</text>
+<rect x="310.0" y="97.0" width="57.0" height="39.0" rx="4" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="338.5" y="121.9" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">应用</text>
+<rect x="310.0" y="50.5" width="57.0" height="39.0" rx="4" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="338.5" y="75.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">应用</text>
+<rect x="310.0" y="143.5" width="57.0" height="57.0" rx="6" fill="#1b1d1f" stroke="#c6d8ea" stroke-width="1.6"/>
+<text x="338.5" y="223.9" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">Core-3</text>
+<rect x="4.0" y="239.5" width="363.0" height="45.0" rx="4" fill="#46301f" stroke="#ee8a52" stroke-width="1.4"/>
+<text x="185.5" y="267.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">内存</text>
+</svg>

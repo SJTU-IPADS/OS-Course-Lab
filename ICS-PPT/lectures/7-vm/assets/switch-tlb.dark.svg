@@ -17,19 +17,19 @@
 <rect x="16.8" y="35.0" width="66.5" height="26.0" rx="13.0" fill="#24382a" stroke="#78c07c" stroke-width="1.4"/>
 <text x="50.0" y="53.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="bold" fill="#c6d8ea" text-anchor="middle">进程 B</text>
 <line x1="90.0" y1="48.0" x2="198.0" y2="48.0" stroke="#78c07c" stroke-width="2" marker-end="url(#ah-2e7d4f)"/>
-<text x="108.0" y="39.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#78c07c" text-anchor="start">读 </text>
-<text x="131.2" y="39.4" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="15" font-weight="normal" fill="#78c07c" text-anchor="start">value</text>
+<text x="112.0" y="39.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#78c07c" text-anchor="start">读 </text>
+<text x="135.2" y="39.4" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="15" font-weight="normal" fill="#78c07c" text-anchor="start">val2</text>
 <rect x="110.5" y="117.0" width="47.0" height="26.0" rx="13.0" fill="#332f42" stroke="#b3a2e0" stroke-width="1.4"/>
 <text x="134.0" y="135.4" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="15" font-weight="bold" fill="#c6d8ea" text-anchor="middle">CR3</text>
 <line x1="158.0" y1="130.0" x2="198.0" y2="130.0" stroke="#b3a2e0" stroke-width="2" marker-end="url(#ah-6c5a9c)"/>
 <text x="745.0" y="19.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#c6d8ea" text-anchor="middle">物理内存</text>
 <rect x="680.0" y="30.0" width="130.0" height="36.0" rx="0" fill="#46301f" stroke="#ee8a52" stroke-width="1.4"/>
 <text x="745.0" y="44.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="normal" fill="#c6d8ea" text-anchor="middle">PP 8</text>
-<text x="745.0" y="64.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#99a6b3" text-anchor="middle">value = 100</text>
+<text x="745.0" y="64.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#99a6b3" text-anchor="middle">val1 = 1</text>
 <rect x="680.0" y="112.0" width="130.0" height="36.0" rx="0" fill="#46301f" stroke="#ee8a52" stroke-width="1.4"/>
 <text x="745.0" y="126.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="normal" fill="#c6d8ea" text-anchor="middle">PP 9</text>
-<text x="745.0" y="146.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#99a6b3" text-anchor="middle">value = 200</text>
+<text x="745.0" y="146.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#99a6b3" text-anchor="middle">val2 = 2</text>
 <line x1="466.0" y1="48.0" x2="678.0" y2="48.0" stroke="#f37b84" stroke-width="2" marker-end="url(#ah-c0392b)"/>
-<text x="585.0" y="39.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#f37b84" text-anchor="middle">读到 100</text>
+<text x="585.0" y="39.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#f37b84" text-anchor="middle">读到 1</text>
 <line x1="466.0" y1="130.0" x2="678.0" y2="130.0" stroke="#78c07c" stroke-width="2" marker-end="url(#ah-2e7d4f)"/>
 </svg>

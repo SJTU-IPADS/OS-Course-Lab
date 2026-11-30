@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 784 316" width="784" height="316">
+<defs><marker id="ah-156082" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#68b4d4"/></marker><marker id="ah-e97132" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ee8a52"/></marker><marker id="ah-0e2841" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c6d8ea"/></marker><marker id="ah-2e7d4f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#78c07c"/></marker><marker id="ah-c0392b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f37b84"/></marker><marker id="ah-5a6b78" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#99a6b3"/></marker><marker id="ah-9fb5c3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#556067"/></marker><marker id="ah-6c5a9c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b3a2e0"/></marker></defs>
+<text x="75.0" y="23.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#c6d8ea" text-anchor="middle">虚拟页</text>
+<text x="335.0" y="23.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#c6d8ea" text-anchor="middle">页表</text>
+<text x="660.0" y="23.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#c6d8ea" text-anchor="middle">物理内存</text>
+<rect x="20.0" y="74.0" width="110.0" height="40.0" rx="0" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="75.0" y="99.4" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">VP 0</text>
+<rect x="20.0" y="114.0" width="110.0" height="40.0" rx="0" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="75.0" y="139.4" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">VP 1</text>
+<rect x="20.0" y="154.0" width="110.0" height="40.0" rx="0" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="75.0" y="179.4" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">VP 2</text>
+<rect x="20.0" y="194.0" width="110.0" height="40.0" rx="0" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="75.0" y="219.4" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">VP 3</text>
+<rect x="240.0" y="34.0" width="90.0" height="40.0" rx="0" fill="#2b2f33" stroke="#556067" stroke-width="1.2"/>
+<text x="285.0" y="59.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#c6d8ea" text-anchor="middle">有效位</text>
+<rect x="330.0" y="34.0" width="100.0" height="40.0" rx="0" fill="#2b2f33" stroke="#556067" stroke-width="1.2"/>
+<text x="380.0" y="59.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#c6d8ea" text-anchor="middle">PPN</text>
+<rect x="240.0" y="74.0" width="90.0" height="40.0" rx="0" fill="#24382a" stroke="#556067" stroke-width="1.2"/>
+<rect x="241.5" y="75.5" width="87.0" height="37.0" rx="0" fill="none" stroke="#78c07c" stroke-width="1.6"/>
+<text x="285.0" y="99.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="bold" fill="#c6d8ea" text-anchor="middle">1</text>
+<rect x="330.0" y="74.0" width="100.0" height="40.0" rx="0" fill="#46301f" stroke="#556067" stroke-width="1.2"/>
+<rect x="331.5" y="75.5" width="97.0" height="37.0" rx="0" fill="none" stroke="#ee8a52" stroke-width="1.6"/>
+<text x="380.0" y="99.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="bold" fill="#c6d8ea" text-anchor="middle">1</text>
+<rect x="240.0" y="114.0" width="90.0" height="40.0" rx="0" fill="#1b1d1f" stroke="#556067" stroke-width="1.2"/>
+<text x="285.0" y="139.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="normal" fill="#c6d8ea" text-anchor="middle">0</text>
+<rect x="330.0" y="114.0" width="100.0" height="40.0" rx="0" fill="#1b1d1f" stroke="#556067" stroke-width="1.2"/>
+<text x="380.0" y="139.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="normal" fill="#c6d8ea" text-anchor="middle">–</text>
+<rect x="240.0" y="154.0" width="90.0" height="40.0" rx="0" fill="#24382a" stroke="#556067" stroke-width="1.2"/>
+<rect x="241.5" y="155.5" width="87.0" height="37.0" rx="0" fill="none" stroke="#78c07c" stroke-width="1.6"/>
+<text x="285.0" y="179.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="bold" fill="#c6d8ea" text-anchor="middle">1</text>
+<rect x="330.0" y="154.0" width="100.0" height="40.0" rx="0" fill="#46301f" stroke="#556067" stroke-width="1.2"/>
+<rect x="331.5" y="155.5" width="97.0" height="37.0" rx="0" fill="none" stroke="#ee8a52" stroke-width="1.6"/>
+<text x="380.0" y="179.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="bold" fill="#c6d8ea" text-anchor="middle">3</text>
+<rect x="240.0" y="194.0" width="90.0" height="40.0" rx="0" fill="#1b1d1f" stroke="#556067" stroke-width="1.2"/>
+<text x="285.0" y="219.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="normal" fill="#c6d8ea" text-anchor="middle">0</text>
+<rect x="330.0" y="194.0" width="100.0" height="40.0" rx="0" fill="#1b1d1f" stroke="#556067" stroke-width="1.2"/>
+<text x="380.0" y="219.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="normal" fill="#c6d8ea" text-anchor="middle">–</text>
+<rect x="600.0" y="74.0" width="120.0" height="40.0" rx="0" fill="#2b2f33" stroke="#99a6b3" stroke-width="1.4"/>
+<text x="660.0" y="99.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">已分配</text>
+<text x="730.0" y="99.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#99a6b3" text-anchor="start">PP 0</text>
+<rect x="600.0" y="114.0" width="120.0" height="40.0" rx="0" fill="#46301f" stroke="#ee8a52" stroke-width="1.4"/>
+<text x="660.0" y="139.4" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">VP 0</text>
+<text x="730.0" y="139.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#99a6b3" text-anchor="start">PP 1</text>
+<rect x="600.0" y="154.0" width="120.0" height="40.0" rx="0" fill="#2b2f33" stroke="#99a6b3" stroke-width="1.4"/>
+<text x="660.0" y="179.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">已分配</text>
+<text x="730.0" y="179.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#99a6b3" text-anchor="start">PP 2</text>
+<rect x="600.0" y="194.0" width="120.0" height="40.0" rx="0" fill="#46301f" stroke="#ee8a52" stroke-width="1.4"/>
+<text x="660.0" y="219.4" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">VP 2</text>
+<text x="730.0" y="219.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#99a6b3" text-anchor="start">PP 3</text>
+<rect x="600.0" y="234.0" width="120.0" height="40.0" rx="0" fill="#1b1d1f" stroke="#556067" stroke-width="1.4"/>
+<text x="660.0" y="259.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#99a6b3" text-anchor="middle">空闲</text>
+<text x="730.0" y="259.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#99a6b3" text-anchor="start">PP 4</text>
+<line x1="432.0" y1="94.0" x2="598.0" y2="134.0" stroke="#ee8a52" stroke-width="2" marker-end="url(#ah-e97132)"/>
+<line x1="432.0" y1="174.0" x2="598.0" y2="214.0" stroke="#ee8a52" stroke-width="2" marker-end="url(#ah-e97132)"/>
+<rect x="20.0" y="287.0" width="156.5" height="26.0" rx="13.0" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="98.2" y="305.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="bold" fill="#c6d8ea" text-anchor="middle">虚拟内存大小：4 页</text>
+<rect x="600.0" y="287.0" width="141.5" height="26.0" rx="13.0" fill="#46301f" stroke="#ee8a52" stroke-width="1.4"/>
+<text x="670.8" y="305.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="bold" fill="#c6d8ea" text-anchor="middle">常驻集大小：2 页</text>
+</svg>

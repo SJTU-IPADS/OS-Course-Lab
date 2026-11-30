@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 119" width="1040" height="119">
+<defs><marker id="ah-156082" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#68b4d4"/></marker><marker id="ah-e97132" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ee8a52"/></marker><marker id="ah-0e2841" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c6d8ea"/></marker><marker id="ah-2e7d4f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#78c07c"/></marker><marker id="ah-c0392b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f37b84"/></marker><marker id="ah-5a6b78" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#99a6b3"/></marker><marker id="ah-9fb5c3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#556067"/></marker><marker id="ah-6c5a9c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b3a2e0"/></marker></defs>
+<text x="278.0" y="17.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#c6d8ea" text-anchor="middle">共享映射</text>
+<rect x="76.8" y="27.0" width="66.5" height="26.0" rx="13.0" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="110.0" y="45.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="bold" fill="#c6d8ea" text-anchor="middle">进程 1</text>
+<rect x="412.8" y="27.0" width="66.5" height="26.0" rx="13.0" fill="#24382a" stroke="#78c07c" stroke-width="1.4"/>
+<text x="446.0" y="45.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="bold" fill="#c6d8ea" text-anchor="middle">进程 2</text>
+<rect x="60.0" y="60.0" width="100.0" height="44.0" rx="0" fill="#223842" stroke="#c6d8ea" stroke-width="2.4"/>
+<text x="110.0" y="87.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#c6d8ea" text-anchor="middle">新内容</text>
+<rect x="396.0" y="60.0" width="100.0" height="44.0" rx="0" fill="#24382a" stroke="#c6d8ea" stroke-width="2.4"/>
+<text x="446.0" y="87.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#c6d8ea" text-anchor="middle">新内容</text>
+<path d="M 223.0 60.0 L 223.0 104.0 A 55.0 9 0 0 0 333.0 104.0 L 333.0 60.0" fill="#2b2f33" stroke="#c6d8ea" stroke-width="2.4"/>
+<ellipse cx="278.0" cy="60.0" rx="55.0" ry="9" fill="#2b2f33" stroke="#c6d8ea" stroke-width="2.4"/>
+<text x="278.0" y="92.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#c6d8ea" text-anchor="middle"></text>
+<text x="278.0" y="86.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#c6d8ea" text-anchor="middle">文件</text>
+<text x="278.0" y="106.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="bold" fill="#c6d8ea" text-anchor="middle">新内容</text>
+<line x1="162.0" y1="82.0" x2="221.0" y2="82.0" stroke="#99a6b3" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="191.5" y="75.0" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="normal" fill="#99a6b3" text-anchor="middle">映射</text>
+<line x1="335.0" y1="82.0" x2="394.0" y2="82.0" stroke="#99a6b3" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="364.5" y="75.0" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="normal" fill="#99a6b3" text-anchor="middle">映射</text>
+<line x1="8.0" y1="82.0" x2="58.0" y2="82.0" stroke="#68b4d4" stroke-width="2" marker-end="url(#ah-156082)"/>
+<text x="33.0" y="73.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="bold" fill="#68b4d4" text-anchor="middle">写入</text>
+<text x="814.0" y="17.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#c6d8ea" text-anchor="middle">私有映射</text>
+<rect x="612.8" y="27.0" width="66.5" height="26.0" rx="13.0" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="646.0" y="45.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="bold" fill="#c6d8ea" text-anchor="middle">进程 1</text>
+<rect x="948.8" y="27.0" width="66.5" height="26.0" rx="13.0" fill="#24382a" stroke="#78c07c" stroke-width="1.4"/>
+<text x="982.0" y="45.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="bold" fill="#c6d8ea" text-anchor="middle">进程 2</text>
+<rect x="596.0" y="60.0" width="100.0" height="44.0" rx="0" fill="#223842" stroke="#c6d8ea" stroke-width="2.4"/>
+<text x="646.0" y="87.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#c6d8ea" text-anchor="middle">新内容</text>
+<rect x="932.0" y="60.0" width="100.0" height="44.0" rx="0" fill="#24382a" stroke="#78c07c" stroke-width="1.4"/>
+<text x="982.0" y="87.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="normal" fill="#c6d8ea" text-anchor="middle">原内容</text>
+<path d="M 759.0 60.0 L 759.0 104.0 A 55.0 9 0 0 0 869.0 104.0 L 869.0 60.0" fill="#2b2f33" stroke="#99a6b3" stroke-width="1.6"/>
+<ellipse cx="814.0" cy="60.0" rx="55.0" ry="9" fill="#2b2f33" stroke="#99a6b3" stroke-width="1.6"/>
+<text x="814.0" y="92.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#c6d8ea" text-anchor="middle"></text>
+<text x="814.0" y="86.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#c6d8ea" text-anchor="middle">文件</text>
+<text x="814.0" y="106.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">原内容</text>
+<line x1="698.0" y1="82.0" x2="757.0" y2="82.0" stroke="#99a6b3" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="727.5" y="75.0" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="normal" fill="#99a6b3" text-anchor="middle">映射</text>
+<line x1="871.0" y1="82.0" x2="930.0" y2="82.0" stroke="#99a6b3" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="900.5" y="75.0" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="normal" fill="#99a6b3" text-anchor="middle">映射</text>
+<line x1="544.0" y1="82.0" x2="594.0" y2="82.0" stroke="#68b4d4" stroke-width="2" marker-end="url(#ah-156082)"/>
+<text x="569.0" y="73.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="bold" fill="#68b4d4" text-anchor="middle">写入</text>
+</svg>

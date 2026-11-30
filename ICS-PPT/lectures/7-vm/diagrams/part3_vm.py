@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
-"""Part 3: virtual memory management.
+"""Part 2: virtual memory management.
 
-Writes demand-request, page-fault-flow, fault-return, demand-1..3, areas, fault-cases,
-memory-mapping, process-areas, mmap-file, shared-mapping, private-naive, cow-1..3, fork-cow,
-huge-page-use, pte-bits and ex-count-1..4 into ../assets. No page shows memory-mapping, fork-cow,
-huge-page-use or ex-count-1..4 any more (their pages were rewritten or deleted on
-2026-11-29); they stay until the lecturer decides on them. The process-switch figures moved to part2_levels.py
-with their pages.
+Writes demand-request, page-fault-flow, fault-return, demand-1..3, vm-rss, areas, fault-cases,
+memory-mapping, process-areas, mmap-file, shared-mapping, mapping-write, private-naive, cow-1..3, fork-cow,
+huge-page-use, pte-bits, ex-count-1..4, ex-fault and ex-fault-1..7 into ../assets. No page shows memory-mapping,
+fork-cow, huge-page-use or ex-count-1..4 any more (their pages were rewritten or deleted on
+2026-11-29), nor ex-fault-1..7 (replaced by ex-fault on 2026-11-30); they stay until the lecturer decides on
+them. The process-switch figures moved to part2_levels.py with their pages.
 
 demand-request is the state before the frames of demand: the same canvas and
 layout, with no access drawn. The frames of demand and cow carry no caption line:
 a tag in the frame names the step, and the page's notes tell it. fork-cow and
 ex-count keep a short name per panel or step (the call or the statement of the
-page's listing).
+page's listing), and ex-fault-1..7 a caption line per execution of the instruction.
 """
 
 from vmkit import *
@@ -199,6 +199,52 @@ def demand():
     save_frames("demand", W, H, [demand_frame(step) for step in (1, 2, 3)])
 
 
+def vm_rss():
+    """The example of demand-1..3 a little later: the program has also
+    accessed VP 0, which got PP 1. Same columns as demand-1..3, with no
+    access drawn. All four requested pages count in the virtual memory size,
+    the two with a physical page (orange) in the resident set size."""
+    W, H = 784, 316
+    rh, top = 40, 74
+    vx, vw = 20, 110
+    tx, cols = 240, (90, 100)
+    px, pw = 600, 120
+    sx = tx + sum(cols)
+    mapped = {0: 1, 2: 3}                       # VP -> PP
+    holder = {pp: vp for vp, pp in mapped.items()}
+    out = [title(vx + vw / 2, 18, "虚拟页"), title(tx + sum(cols) / 2, 18, "页表"),
+           title(px + pw / 2, 18, "物理内存")]
+    for index in range(4):
+        out += cell(vx, top + index * rh, vw, rh, f"VP {index}", VIRT, size=15)
+    rows = [["1", str(mapped[vp])] if vp in mapped else ["0", "–"] for vp in range(4)]
+    styles = {}
+    for vp in mapped:
+        styles[(vp, 0)] = SECOND
+        styles[(vp, 1)] = PHYS
+    table, _ = grid(tx, top - rh, list(cols), rows, rh=rh, header=["有效位", "PPN"],
+                    styles=styles, size=16)
+    out += table
+    for index in range(5):
+        if index in holder:
+            name, style = f"VP {holder[index]}", PHYS
+        elif index in (0, 2):
+            name, style = "已分配", USED
+        else:
+            name, style = "空闲", FREE
+        out += cell(px, top + index * rh, pw, rh, name, style, size=15,
+                    font=MONO if name.startswith("VP") else FONT,
+                    color=MUTED if name == "空闲" else INK)
+        out.append(label(px + pw + 10, top + index * rh + rh / 2, f"PP {index}", 14, MUTED,
+                         anchor="start", font=MONO))
+    for vp, pp in mapped.items():
+        out.append(arrow(sx + 2, top + vp * rh + rh / 2, px - 2, top + pp * rh + rh / 2,
+                         ORANGE, 2))
+    y = top + 5 * rh + 26                       # one line under the lowest column
+    out += tag(vx, y, "虚拟内存大小：4 页", VIRT, anchor="start")
+    out += tag(px, y, "常驻集大小：2 页", PHYS, anchor="start")
+    save("vm-rss", W, H, out)
+
+
 def areas():
     W, H = 400, 356
     top, gap = 44, 26
@@ -236,14 +282,18 @@ def fault_cases():
     # Steps of 70 px (a node of 44 and an arrow of 26) on a canvas of 422: the page
     # puts a full-width line above the chart and its list beside it, and shows the
     # chart at its canvas width, so it is kept short and narrow.
+    # 2026-11-30: "区域" became "虚拟内存区域", so the two questions are 12 characters
+    # (192 px at size 16): the left column widened from 196 to 220, the SIGSEGV boxes
+    # narrowed from 140 to 126 and moved right, so the arrows keep their length.
     W, H = 422, 274
-    mx, mw = 20, 196
-    ox, ow = 262, 140
+    mx, mw = 20, 220
+    ox, ow = 286, 126
     pitch, high = 70, 44
     rows = [10 + k * pitch for k in range(4)]
     out = node(mx, rows[0], mw, high, "页错误处理程序", KERN)
     out.append(arrow(mx + mw / 2, rows[0] + high, mx + mw / 2, rows[1], INK))
-    for k, (ask, n) in enumerate((("地址在某个区域中？", 1), ("访问类型被区域允许？", 2)), start=1):
+    for k, (ask, n) in enumerate((("地址在某个虚拟内存区域中？", 1), ("虚拟内存区域允许这种访问？", 2)),
+                                 start=1):
         top = rows[k]
         out += node(mx, top, mw, high, ask, KERN, size=16)
         out += flow(mx + mw, top + high / 2, ox - 2, "否", RED)
@@ -325,8 +375,10 @@ def mmap_file():
     out += vbrace(fx - 2, bounds[0], bounds[1], MUTED, "offset", size=15, right=False)
     out += vbrace(fx - 2, bounds[1], bounds[2], INK, "length", size=15, right=False)
     ax, aw = 296, 80
-    out += cell(ax, bounds[1], aw, parts[1][0], "区域", VIRT, size=16, font=FONT, rx=0,
-                weight="bold")
+    out += cell(ax, bounds[1], aw, parts[1][0], "", VIRT, rx=0)
+    centre = (bounds[1] + bounds[2]) / 2
+    out.append(title(ax + aw / 2, centre - 11, "虚拟内存"))
+    out.append(title(ax + aw / 2, centre + 11, "区域"))
     out += flow(fx + fw + 4, (bounds[1] + bounds[2]) / 2, ax - 2, "mmap", INK, size=15,
                 font=MONO)
     out += label_line(ax, bounds[1] - 12, [("返回 ", FONT, INK, "normal"),
@@ -336,12 +388,15 @@ def mmap_file():
 
 
 def shared_mapping():
-    W, H = 514, 342
+    # 2026-11-30: cells and gaps narrowed (canvas 514 -> 448), so that the page, which shows
+    # the figure 420 wide beside its question, scales it little; private-naive follows
     top, rh = 70, 50
-    vw, ptew = 92, 42
+    vw, ptew = 84, 42
     pages = [("0x7a1000", "0x5c3000", "7"), ("0x7a2000", "0x5c4000", "8"),
              ("0x7a3000", "0x5c5000", "9")]
-    mx, mw = 202, 110
+    mw, reach = 100, 40
+    mx = 8 + vw + ptew + reach
+    W, H = 2 * mx + mw, 342
     out = []
     out += tag(8 + (vw + ptew) / 2, 20, "进程 1", VIRT)
     out += tag(W - 8 - (vw + ptew) / 2, 20, "进程 2", SECOND)
@@ -369,6 +424,51 @@ def shared_mapping():
     save("shared-mapping", W, H, out)
 
 
+def mapping_write():
+    """What process 1's write changes under a shared and under a private mapping.
+
+    Two panels side by side, each the same row: the write, process 1's region, the file,
+    process 2's region, joined by dashed lines (both regions map the file). Every cell holds
+    what is there after process 1 writes: under the shared mapping process 2 and the file see
+    the new content, under the private mapping they keep the old. A cell whose content the
+    write changed has a dark edge. The write comes in from the left, so the figure stays one
+    row high and leaves the page room for private-naive below it.
+    """
+    wa, row, gap = 52, 436, 48
+    pw = wa + row
+    W, H = 8 + pw + gap + pw + 8, 119
+    cw, ch, top = 100, 44, 60
+    dw, dh = 110, 62
+    out = []
+    for index, (name, shared) in enumerate((("共享映射", True), ("私有映射", False))):
+        ox = 8 + index * (pw + gap)
+        mid = top + ch / 2
+        x1, x2, dx = ox + wa, ox + pw - cw, ox + wa + row / 2 - dw / 2
+        out.append(title(ox + wa + row / 2, 12, name))
+        out += tag(x1 + cw / 2, 40, "进程 1", VIRT)
+        out += tag(x2 + cw / 2, 40, "进程 2", SECOND)
+        seen = "新内容" if shared else "原内容"
+        out += cell(x1, top, cw, ch, "新内容", hot(VIRT), size=16, font=FONT, width=HOT,
+                    weight="bold")
+        out += cell(x2, top, cw, ch, seen, hot(SECOND) if shared else SECOND, size=16,
+                    font=FONT, width=HOT if shared else 1.4,
+                    weight="bold" if shared else "normal")
+        drum = disk(dx, mid - dh / 2, dw, dh, "", hot(KERN) if shared else KERN)
+        if shared:
+            drum = [s.replace('stroke-width="1.6"', f'stroke-width="{HOT}"') for s in drum]
+        out += drum
+        out.append(label(dx + dw / 2, mid - 1, "文件", TITLE, INK, "bold"))
+        out.append(label(dx + dw / 2, mid + 19, seen, NOTE, INK,
+                         "bold" if shared else "normal"))
+        for left, right in ((x1 + cw + 2, dx - 2), (dx + dw + 2, x2 - 2)):
+            out.append(line(left, mid, right, mid, MUTED, 2, dash=DASH))
+            out.append(label((left + right) / 2, mid - 12, "映射", SMALL, MUTED))
+        # process 1 writes: the arrow comes in from the left of its cell
+        out.append(arrow(ox, mid, x1 - 2, mid, BLUE))
+        out.append(label(ox + (wa - 2) / 2, mid - 14, "写入", NOTE, BLUE, "bold"))
+    save("mapping-write", W, H, out)
+
+
 def private_naive():
     """The naive private mapping: shared-mapping's two processes, each with its own copy.
 
@@ -376,14 +476,14 @@ def private_naive():
     the physical memory holds two columns, process 1's copy (PP 7-9) and process 2's
     (PP 10-12), each copied from the file when the mapping is made.
     """
-    W, H = 608, 342
     top, rh = 70, 50
-    vw, ptew = 92, 42
+    vw, ptew = 84, 42
     first = ["0x7a1000", "0x7a2000", "0x7a3000"]
     second = ["0x5c3000", "0x5c4000", "0x5c5000"]
-    mw, gap, reach = 110, 16, 44
+    mw, gap, reach = 100, 16, 40
     mx1 = 8 + vw + ptew + reach
     mx2 = mx1 + mw + gap
+    W, H = 2 * mx1 + 2 * mw + gap, 342
     out = []
     out += tag(8 + (vw + ptew) / 2, 20, "进程 1", VIRT)
     out += tag(W - 8 - (vw + ptew) / 2, 20, "进程 2", SECOND)
@@ -604,19 +704,153 @@ def ex_count():
     save_frames("ex-count", W, H, frames)
 
 
+# The three accesses of movsq in the case with the most page faults: title, address pieces,
+# VPNs, bytes before / after the page boundary, byte width, values. ex_fault and
+# ex_fault_frames draw them.
+FAULT_GROUPS = [
+    ("指令的 2 个字节", [("地址 ", FONT), ("0x401fff", MONO)], ("0x401", "0x402"), 1, 1, 30,
+     ["48", "a5"]),
+    ("读出的 8 个字节", [("%rsi = 0x7f5e2ffd", MONO)], ("0x7f5e2", "0x7f5e3"), 3, 5, 14, None),
+    ("写入的 8 个字节", [("%rdi = 0x7f5e7ffb", MONO)], ("0x7f5e7", "0x7f5e8"), 5, 3, 14, None),
+]
+
+
+def centred(cx, y, parts, size, fill, weight="normal"):
+    """(text, font) pieces on one line, centred on cx, with its vertical centre at y."""
+    width = sum(tw(s, size, font) for s, font in parts)
+    return label_line(cx - width / 2, y + size * 0.36,
+                      [(s, font, fill, weight) for s, font in parts], size)
+
+
+def ex_fault():
+    """The answer to the part's exercise: the case in which one movsq raises the most page faults.
+
+    The instruction (48 a5 at 0x401fff), the 8 bytes it reads (from
+    %rsi = 0x7f5e2ffd, 3 + 5 bytes) and the 8 bytes it writes (to
+    %rdi = 0x7f5e7ffb, 5 + 3 bytes) each cross a page boundary, so it touches six
+    distinct virtual pages. A red tag under each page says that it raises one
+    page fault, and the bracket under the tags gives the total. The layout and
+    colours are those of ex_fault_frames without the caption line and the valid
+    bits: pages are VIRT, the bytes the instruction touches are data in memory
+    (PHYS), and a fault is red. No tag gives an order, since the processor decides
+    it (2026-11-30, the lecturer replaced the seven frames by this figure).
+    """
+    W, H = 1000, 182                        # 4 px below the bracket's label, as above the titles
+    x0, pw, gap = 84, 138, 40               # first page, page width, gap between the groups
+    top, high = 44, 58                      # the row of pages
+    mark = top + high + 23                  # centre of the row of fault tags
+    bar_top, bar_high = top + 7, 22         # the bytes inside the pages
+    out = [title(10, top + high / 2, "虚拟页", anchor="start"),
+           title(10, mark, "页错误", anchor="start")]
+    for index, (name, address, vpns, before, after, byte, values) in enumerate(FAULT_GROUPS):
+        left = x0 + index * (2 * pw + gap)
+        edge = left + pw
+        out.append(title(edge, 12, name))
+        out += centred(edge, 30, address, SMALL, MUTED)
+        for side, vpn in enumerate(vpns):
+            page = left + side * pw
+            out += cell(page, top, pw, high, "", VIRT)
+            out.append(label(page + pw / 2, top + high - 15, f"VP {vpn}", 15, INK, font=MONO))
+            out += tag(page + pw / 2, mark, "1 次", BAD)
+        # The bytes are drawn over the shared edge of the pair, and the edge is drawn
+        # again across them.
+        for offset in range(before + after):
+            bx = edge + (offset - before) * byte
+            out += cell(bx, bar_top, byte, bar_high, values[offset] if values else "", PHYS,
+                        size=15, width=1.2)
+        out.append(line(edge, bar_top, edge, bar_top + bar_high, BLUE, 2))
+    right = x0 + len(FAULT_GROUPS) * 2 * pw + (len(FAULT_GROUPS) - 1) * gap
+    out += brace(x0, right, mark + 23, RED, "共 6 次", size=NOTE)
+    save("ex-fault", W, H, out)
+
+
+def ex_fault_frames():
+    """The former answer to the part's exercise, one frame per execution of movsq.
+
+    No page shows these frames since 2026-11-30, when ex_fault replaced them; they
+    stay until the lecturer decides on them. The case is that of ex_fault, with
+    all six valid bits 0. Frame k (1-6) is the k-th
+    execution: the pages before page k, in the order fetch, read, write, have the
+    valid bit 1 and page k raises the k-th fault. Frame 7 is the execution that
+    completes. Pages are VIRT, the bytes the instruction touches are data in
+    memory (PHYS), a valid bit is green once set and red where it faults. The
+    faulting page and its valid bit have the dark edge, and the caption names the
+    fault: a tag under the bit would make the frame too tall for the page.
+    """
+    W, H = 1000, 177                        # 7 px below the valid bits, as above the caption
+    x0, pw, gap = 84, 138, 40               # first page, page width, gap between the groups
+    top, high = 72, 58                      # the row of pages
+    vtop, vhigh, vw = 140, 30, 64           # the row of valid bits
+    bar_top, bar_high = top + 7, 22         # the bytes inside the pages
+    groups = FAULT_GROUPS
+    actions = ["取指令", "取指令", "读出 8 个字节", "读出 8 个字节", "写入 8 个字节",
+               "写入 8 个字节"]
+
+    pages = []                              # (left x, VPN) in the order of the faults
+    for index, group in enumerate(groups):
+        left = x0 + index * (2 * pw + gap)
+        pages += [(left, group[2][0]), (left + pw, group[2][1])]
+
+    frames = []
+    for number in range(1, 8):
+        current = number - 1                # index of the faulting page, 6 when none
+        if number <= 6:
+            out = [caption(10, 16, f"第 {number} 次执行：{actions[current]}，VP {pages[current][1]} "
+                                   f"的有效位为 0，引发第 {number} 次页错误")]
+        else:
+            out = [caption(10, 16, "第 7 次执行：6 页的有效位都为 1，指令执行完成")]
+        out.append(title(10, top + high / 2, "虚拟页", anchor="start"))
+        out.append(title(10, vtop + vhigh / 2, "有效位", anchor="start"))
+        for index, (name, address, _, before, after, byte, values) in enumerate(groups):
+            left = x0 + index * (2 * pw + gap)
+            out.append(title(left + pw, 40, name))
+            out += centred(left + pw, 58, address, SMALL, MUTED)
+        for index, (left, vpn) in enumerate(pages):
+            is_hot = index == current
+            out += cell(left, top, pw, high, "", hot(VIRT) if is_hot else VIRT,
+                        width=HOT if is_hot else 1.4)
+            out.append(label(left + pw / 2, top + high - 15, f"VP {vpn}", 15, INK, font=MONO,
+                             weight="bold" if is_hot else "normal"))
+            if index < current:
+                bit, style = "1", SECOND
+            elif index == current:
+                bit, style = "0", BAD
+            else:
+                bit, style = "0", FREE
+            vx = left + (pw - vw) / 2
+            out += cell(vx, vtop, vw, vhigh, bit, hot(style) if is_hot else style, size=16,
+                        width=HOT if is_hot else 1.4, weight="bold" if is_hot else "normal")
+        # The bytes are drawn over the shared edge of each pair, and the edge is drawn
+        # again across them, in the colour of the pages' outline there.
+        for index, (_, _, _, before, after, byte, values) in enumerate(groups):
+            edge = x0 + index * (2 * pw + gap) + pw
+            for offset in range(before + after):
+                bx = edge + (offset - before) * byte
+                out += cell(bx, bar_top, byte, bar_high, values[offset] if values else "", PHYS,
+                            size=15, width=1.2)
+            outline = INK if current in (2 * index, 2 * index + 1) else BLUE
+            out.append(line(edge, bar_top, edge, bar_top + bar_high, outline, 2))
+        frames.append(out)
+    save_frames("ex-fault", W, H, frames)
+
+
 if __name__ == "__main__":
     pte_bits()
     page_fault_flow()
     fault_return()
     demand()
+    vm_rss()
     areas()
     fault_cases()
     memory_mapping()
     process_areas()
     mmap_file()
     shared_mapping()
+    mapping_write()
     private_naive()
     cow()
     fork_cow()
     huge_page_use()
     ex_count()
+    ex_fault()
+    ex_fault_frames()

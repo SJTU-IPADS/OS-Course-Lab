@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 306 274" width="306" height="274">
+<defs><marker id="ah-156082" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#68b4d4"/></marker><marker id="ah-e97132" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ee8a52"/></marker><marker id="ah-0e2841" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c6d8ea"/></marker><marker id="ah-2e7d4f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#78c07c"/></marker><marker id="ah-c0392b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f37b84"/></marker><marker id="ah-5a6b78" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#99a6b3"/></marker><marker id="ah-9fb5c3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#556067"/></marker><marker id="ah-6c5a9c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b3a2e0"/></marker></defs>
+<rect x="78.0" y="4.0" width="224.0" height="22.0" rx="0" fill="#2b2f33" stroke="#99a6b3" stroke-width="1.4"/>
+<text x="190.0" y="20.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">内核使用区域</text>
+<rect x="78.0" y="26.0" width="224.0" height="22.0" rx="0" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="190.0" y="42.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">用户栈</text>
+<rect x="78.0" y="48.0" width="224.0" height="34.0" rx="0" fill="#1b1d1f" stroke="#556067" stroke-width="1.4"/>
+<rect x="78.0" y="82.0" width="224.0" height="22.0" rx="0" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="190.0" y="98.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">共享库的内存映射区域</text>
+<rect x="78.0" y="104.0" width="224.0" height="26.0" rx="0" fill="#1b1d1f" stroke="#556067" stroke-width="1.4"/>
+<rect x="78.0" y="130.0" width="224.0" height="38.0" rx="0" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="190.0" y="145.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">运行时堆</text>
+<text x="190.0" y="165.0" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="normal" fill="#99a6b3" text-anchor="middle">(通过 malloc 分配)</text>
+<rect x="78.0" y="168.0" width="224.0" height="38.0" rx="0" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="190.0" y="183.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">读写段</text>
+<text x="190.0" y="203.0" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="normal" fill="#99a6b3" text-anchor="middle">(.data, .bss)</text>
+<rect x="78.0" y="206.0" width="224.0" height="38.0" rx="0" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="190.0" y="221.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">只读段</text>
+<text x="190.0" y="241.0" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="normal" fill="#99a6b3" text-anchor="middle">(.init, .text, .rodata)</text>
+<rect x="78.0" y="244.0" width="224.0" height="18.0" rx="0" fill="#1b1d1f" stroke="#556067" stroke-width="1.4"/>
+<line x1="190.0" y1="50.0" x2="190.0" y2="63.0" stroke="#c6d8ea" stroke-width="2" marker-end="url(#ah-0e2841)"/>
+<line x1="190.0" y1="80.0" x2="190.0" y2="67.0" stroke="#c6d8ea" stroke-width="2" marker-end="url(#ah-0e2841)"/>
+<line x1="190.0" y1="128.0" x2="190.0" y2="113.0" stroke="#c6d8ea" stroke-width="2" marker-end="url(#ah-0e2841)"/>
+<text x="72.0" y="249.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#c6d8ea" text-anchor="end">0x400000</text>
+<text x="72.0" y="267.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#c6d8ea" text-anchor="end">0</text>
+</svg>

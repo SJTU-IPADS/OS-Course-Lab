@@ -12,7 +12,8 @@
 <rect x="332.0" y="60.0" width="36.0" height="28.0" rx="0" fill="#1b1d1f" stroke="#556067" stroke-width="1.4"/>
 <rect x="368.0" y="60.0" width="36.0" height="28.0" rx="0" fill="#2b2f33" stroke="#99a6b3" stroke-width="1.4"/>
 <line x1="296.0" y1="90.0" x2="296.0" y2="125.0" stroke="#c6d8ea" stroke-width="2" marker-end="url(#ah-0e2841)"/>
-<rect x="260.0" y="6.0" width="36.0" height="28.0" rx="4" fill="#46301f" stroke="#ee8a52" stroke-width="1.4"/>
+<rect x="182.0" y="6.0" width="192.0" height="28.0" rx="4" fill="#46301f" stroke="#ee8a52" stroke-width="1.4"/>
+<text x="278.0" y="25.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="normal" fill="#c6d8ea" text-anchor="middle">描述虚拟内存区域的结构</text>
 <line x1="278.0" y1="36.0" x2="278.0" y2="57.0" stroke="#c6d8ea" stroke-width="2" marker-end="url(#ah-0e2841)"/>
 <rect x="480.0" y="50.0" width="168.0" height="48.0" rx="8" fill="#1b1d1f" stroke="#556067" stroke-width="1.6"/>
 <text x="492.0" y="79.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#99a6b3" text-anchor="start">池</text>
@@ -23,7 +24,8 @@
 <rect x="600.0" y="60.0" width="18.0" height="28.0" rx="0" fill="#1b1d1f" stroke="#556067" stroke-width="1.4"/>
 <rect x="618.0" y="60.0" width="18.0" height="28.0" rx="0" fill="#2b2f33" stroke="#99a6b3" stroke-width="1.4"/>
 <line x1="582.0" y1="90.0" x2="582.0" y2="125.0" stroke="#c6d8ea" stroke-width="2" marker-end="url(#ah-0e2841)"/>
-<rect x="600.0" y="6.0" width="18.0" height="28.0" rx="4" fill="#46301f" stroke="#ee8a52" stroke-width="1.4"/>
+<rect x="561.0" y="6.0" width="96.0" height="28.0" rx="4" fill="#46301f" stroke="#ee8a52" stroke-width="1.4"/>
+<text x="609.0" y="25.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="normal" fill="#c6d8ea" text-anchor="middle">其他小对象</text>
 <line x1="609.0" y1="36.0" x2="609.0" y2="57.0" stroke="#c6d8ea" stroke-width="2" marker-end="url(#ah-0e2841)"/>
 <rect x="764.0" y="6.0" width="104.0" height="28.0" rx="4" fill="#46301f" stroke="#ee8a52" stroke-width="1.4"/>
 <text x="816.0" y="25.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="normal" fill="#c6d8ea" text-anchor="middle">2 页</text>

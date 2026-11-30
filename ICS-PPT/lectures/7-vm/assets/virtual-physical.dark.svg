@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 770 504.26" width="770" height="504.26">
+<defs><marker id="ah-156082" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#68b4d4"/></marker><marker id="ah-e97132" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ee8a52"/></marker><marker id="ah-0e2841" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c6d8ea"/></marker><marker id="ah-2e7d4f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#78c07c"/></marker><marker id="ah-c0392b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f37b84"/></marker><marker id="ah-5a6b78" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#99a6b3"/></marker><marker id="ah-9fb5c3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#556067"/></marker><marker id="ah-6c5a9c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b3a2e0"/></marker></defs>
+<text x="105.2" y="17.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#c6d8ea" text-anchor="middle">进程 A 的虚拟内存地址空间</text>
+<text x="385.0" y="90.3" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#c6d8ea" text-anchor="middle">物理内存地址空间</text>
+<text x="664.8" y="17.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#c6d8ea" text-anchor="middle">进程 B 的虚拟内存地址空间</text>
+<rect x="44.0" y="30.0" width="122.0" height="50.8" rx="0" fill="#1b1d1f" stroke="#556067" stroke-width="1.4"/>
+<text x="105.0" y="60.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#99a6b3" text-anchor="middle">未映射区域</text>
+<rect x="44.0" y="80.8" width="122.0" height="45.4" rx="0" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<rect x="44.0" y="126.2" width="122.0" height="129.8" rx="0" fill="#1b1d1f" stroke="#556067" stroke-width="1.4"/>
+<text x="105.0" y="196.5" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#99a6b3" text-anchor="middle">未映射区域</text>
+<rect x="44.0" y="256.0" width="122.0" height="31.9" rx="0" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<rect x="44.0" y="287.9" width="122.0" height="42.0" rx="0" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<rect x="44.0" y="329.9" width="122.0" height="142.4" rx="0" fill="#1b1d1f" stroke="#556067" stroke-width="1.4"/>
+<text x="105.0" y="406.5" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#99a6b3" text-anchor="middle">未映射区域</text>
+<rect x="604.0" y="30.0" width="122.0" height="50.4" rx="0" fill="#1b1d1f" stroke="#556067" stroke-width="1.4"/>
+<text x="665.0" y="60.6" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#99a6b3" text-anchor="middle">未映射区域</text>
+<rect x="604.0" y="80.4" width="122.0" height="45.4" rx="0" fill="#24382a" stroke="#78c07c" stroke-width="1.4"/>
+<rect x="604.0" y="125.8" width="122.0" height="172.2" rx="0" fill="#1b1d1f" stroke="#556067" stroke-width="1.4"/>
+<text x="665.0" y="217.3" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#99a6b3" text-anchor="middle">未映射区域</text>
+<rect x="604.0" y="298.0" width="122.0" height="31.9" rx="0" fill="#24382a" stroke="#78c07c" stroke-width="1.4"/>
+<rect x="604.0" y="329.9" width="122.0" height="142.4" rx="0" fill="#1b1d1f" stroke="#556067" stroke-width="1.4"/>
+<text x="665.0" y="406.5" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#99a6b3" text-anchor="middle">未映射区域</text>
+<rect x="324.0" y="100.6" width="122.0" height="31.9" rx="0" fill="#1b1d1f" stroke="#556067" stroke-width="1.4"/>
+<rect x="324.0" y="132.5" width="122.0" height="31.1" rx="0" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<rect x="324.0" y="163.6" width="122.0" height="42.0" rx="0" fill="#24382a" stroke="#78c07c" stroke-width="1.4"/>
+<rect x="324.0" y="205.6" width="122.0" height="42.0" rx="0" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<rect x="324.0" y="247.6" width="122.0" height="36.1" rx="0" fill="#24382a" stroke="#78c07c" stroke-width="1.4"/>
+<rect x="324.0" y="283.7" width="122.0" height="42.0" rx="0" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<rect x="324.0" y="325.7" width="122.0" height="42.0" rx="0" fill="#1b1d1f" stroke="#556067" stroke-width="1.4"/>
+<line x1="168.0" y1="103.5" x2="321.0" y2="226.6" stroke="#68b4d4" stroke-width="2" marker-end="url(#ah-156082)"/>
+<line x1="168.0" y1="271.9" x2="321.0" y2="148.0" stroke="#68b4d4" stroke-width="2" marker-end="url(#ah-156082)"/>
+<line x1="168.0" y1="308.9" x2="321.0" y2="304.7" stroke="#68b4d4" stroke-width="2" marker-end="url(#ah-156082)"/>
+<line x1="602.0" y1="103.1" x2="449.0" y2="184.6" stroke="#78c07c" stroke-width="2" marker-end="url(#ah-2e7d4f)"/>
+<line x1="602.0" y1="313.9" x2="449.0" y2="265.6" stroke="#78c07c" stroke-width="2" marker-end="url(#ah-2e7d4f)"/>
+<text x="533.5" y="131.2" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#78c07c" text-anchor="middle">映射</text>
+<text x="105.0" y="496.0" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#c6d8ea" text-anchor="middle">虚拟内存</text>
+<text x="385.0" y="391.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#c6d8ea" text-anchor="middle">物理内存</text>
+<text x="665.0" y="496.0" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#c6d8ea" text-anchor="middle">虚拟内存</text>
+</svg>
