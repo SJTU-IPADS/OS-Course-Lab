@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1014 148" width="1014" height="148">
+<defs><marker id="ah-156082" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#156082"/></marker><marker id="ah-e97132" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e97132"/></marker><marker id="ah-0e2841" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0e2841"/></marker><marker id="ah-2e7d4f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d4f"/></marker><marker id="ah-c0392b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker><marker id="ah-5a6b78" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a6b78"/></marker><marker id="ah-9fb5c3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9fb5c3"/></marker><marker id="ah-6c5a9c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6c5a9c"/></marker></defs>
+<rect x="1.0" y="1.0" width="496.0" height="145.0" rx="8" fill="#ffffff" stroke="#9fb5c3" stroke-width="1.6"/>
+<text x="249.0" y="21.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#0e2841" text-anchor="middle">malloc 申请过、未访问的页</text>
+<rect x="15.0" y="61.0" width="80.0" height="32.0" rx="0" fill="#eaf3f7" stroke="#156082" stroke-width="1.4"/>
+<text x="55.0" y="82.4" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="15" font-weight="normal" fill="#0e2841" text-anchor="middle">VP 4</text>
+<rect x="195.0" y="35.0" width="64.0" height="26.0" rx="0" fill="#eef2f4" stroke="#9fb5c3" stroke-width="1.2"/>
+<text x="227.0" y="53.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#0e2841" text-anchor="middle">有效位</text>
+<rect x="259.0" y="35.0" width="56.0" height="26.0" rx="0" fill="#eef2f4" stroke="#9fb5c3" stroke-width="1.2"/>
+<text x="287.0" y="53.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#0e2841" text-anchor="middle">PPN</text>
+<rect x="195.0" y="61.0" width="64.0" height="32.0" rx="0" fill="#eef2f4" stroke="#9fb5c3" stroke-width="1.2"/>
+<rect x="196.5" y="62.5" width="61.0" height="29.0" rx="0" fill="none" stroke="#5a6b78" stroke-width="1.6"/>
+<text x="227.0" y="82.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="bold" fill="#0e2841" text-anchor="middle">0</text>
+<rect x="259.0" y="61.0" width="56.0" height="32.0" rx="0" fill="#ffffff" stroke="#9fb5c3" stroke-width="1.2"/>
+<text x="287.0" y="82.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="normal" fill="#0e2841" text-anchor="middle">–</text>
+<line x1="97.0" y1="77.0" x2="193.0" y2="77.0" stroke="#156082" stroke-width="2" marker-end="url(#ah-156082)"/>
+<text x="145.0" y="68.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#156082" text-anchor="middle">写入</text>
+<line x1="329.0" y1="69.0" x2="345.0" y2="85.0" stroke="#c0392b" stroke-width="3"/>
+<line x1="329.0" y1="85.0" x2="345.0" y2="69.0" stroke="#c0392b" stroke-width="3"/>
+<rect x="356.5" y="64.0" width="65.0" height="26.0" rx="13.0" fill="#fbe7e5" stroke="#c0392b" stroke-width="1.4"/>
+<text x="389.0" y="82.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="bold" fill="#0e2841" text-anchor="middle">页错误</text>
+<text x="15.0" y="128.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#5a6b78" text-anchor="start">写入之后</text>
+<rect x="85.0" y="110.0" width="80.0" height="26.0" rx="13.0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="1.4"/>
+<text x="125.0" y="128.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="bold" fill="#0e2841" text-anchor="middle">写入完成</text>
+<rect x="195.0" y="107.0" width="64.0" height="32.0" rx="0" fill="#e5f3ea" stroke="#9fb5c3" stroke-width="1.2"/>
+<rect x="196.5" y="108.5" width="61.0" height="29.0" rx="0" fill="none" stroke="#2e7d4f" stroke-width="1.6"/>
+<text x="227.0" y="128.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="bold" fill="#0e2841" text-anchor="middle">1</text>
+<rect x="259.0" y="107.0" width="56.0" height="32.0" rx="0" fill="#fce9df" stroke="#9fb5c3" stroke-width="1.2"/>
+<rect x="260.5" y="108.5" width="53.0" height="29.0" rx="0" fill="none" stroke="#e97132" stroke-width="1.6"/>
+<text x="287.0" y="128.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="bold" fill="#0e2841" text-anchor="middle">1</text>
+<line x1="317.0" y1="123.0" x2="357.0" y2="123.0" stroke="#0e2841" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ah-0e2841)"/>
+<rect x="359.0" y="107.0" width="80.0" height="32.0" rx="0" fill="#fce9df" stroke="#e97132" stroke-width="1.4"/>
+<text x="399.0" y="128.4" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="15" font-weight="normal" fill="#0e2841" text-anchor="middle">VP 4</text>
+<text x="449.0" y="128.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#5a6b78" text-anchor="start">PP 1</text>
+<rect x="517.0" y="1.0" width="496.0" height="145.0" rx="8" fill="#ffffff" stroke="#9fb5c3" stroke-width="1.6"/>
+<text x="765.0" y="21.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#0e2841" text-anchor="middle">空指针所指的地址 0，从未申请</text>
+<rect x="531.0" y="61.0" width="80.0" height="32.0" rx="0" fill="#eaf3f7" stroke="#156082" stroke-width="1.4"/>
+<text x="571.0" y="82.4" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="15" font-weight="normal" fill="#0e2841" text-anchor="middle">VP 0</text>
+<rect x="711.0" y="35.0" width="64.0" height="26.0" rx="0" fill="#eef2f4" stroke="#9fb5c3" stroke-width="1.2"/>
+<text x="743.0" y="53.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#0e2841" text-anchor="middle">有效位</text>
+<rect x="775.0" y="35.0" width="56.0" height="26.0" rx="0" fill="#eef2f4" stroke="#9fb5c3" stroke-width="1.2"/>
+<text x="803.0" y="53.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#0e2841" text-anchor="middle">PPN</text>
+<rect x="711.0" y="61.0" width="64.0" height="32.0" rx="0" fill="#eef2f4" stroke="#9fb5c3" stroke-width="1.2"/>
+<rect x="712.5" y="62.5" width="61.0" height="29.0" rx="0" fill="none" stroke="#5a6b78" stroke-width="1.6"/>
+<text x="743.0" y="82.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="bold" fill="#0e2841" text-anchor="middle">0</text>
+<rect x="775.0" y="61.0" width="56.0" height="32.0" rx="0" fill="#ffffff" stroke="#9fb5c3" stroke-width="1.2"/>
+<text x="803.0" y="82.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="normal" fill="#0e2841" text-anchor="middle">–</text>
+<line x1="613.0" y1="77.0" x2="709.0" y2="77.0" stroke="#156082" stroke-width="2" marker-end="url(#ah-156082)"/>
+<text x="661.0" y="68.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#156082" text-anchor="middle">写入</text>
+<line x1="845.0" y1="69.0" x2="861.0" y2="85.0" stroke="#c0392b" stroke-width="3"/>
+<line x1="845.0" y1="85.0" x2="861.0" y2="69.0" stroke="#c0392b" stroke-width="3"/>
+<rect x="872.5" y="64.0" width="65.0" height="26.0" rx="13.0" fill="#fbe7e5" stroke="#c0392b" stroke-width="1.4"/>
+<text x="905.0" y="82.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="bold" fill="#0e2841" text-anchor="middle">页错误</text>
+<text x="531.0" y="128.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#5a6b78" text-anchor="start">写入之后</text>
+<rect x="601.0" y="110.0" width="95.0" height="26.0" rx="13.0" fill="#fbe7e5" stroke="#c0392b" stroke-width="1.4"/>
+<text x="648.5" y="128.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="bold" fill="#0e2841" text-anchor="middle">进程被终止</text>
+<text x="711.0" y="128.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#0e2841" text-anchor="start">Segmentation fault</text>
+</svg>

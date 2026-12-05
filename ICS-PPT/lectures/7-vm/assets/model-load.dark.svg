@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 290" width="1120" height="290">
+<defs><marker id="ah-156082" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#68b4d4"/></marker><marker id="ah-e97132" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ee8a52"/></marker><marker id="ah-0e2841" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c6d8ea"/></marker><marker id="ah-2e7d4f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#78c07c"/></marker><marker id="ah-c0392b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f37b84"/></marker><marker id="ah-5a6b78" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#99a6b3"/></marker><marker id="ah-9fb5c3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#556067"/></marker><marker id="ah-6c5a9c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b3a2e0"/></marker></defs>
+<rect x="0.8" y="1.0" width="546.4" height="287.0" rx="8" fill="#1b1d1f" stroke="#556067" stroke-width="1.6"/>
+<text x="198.8" y="21.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="bold" fill="#c6d8ea" text-anchor="start">read</text>
+<text x="237.2" y="21.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#c6d8ea" text-anchor="start">：复制到缓冲区</text>
+<text x="132.8" y="45.0" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="normal" fill="#99a6b3" text-anchor="middle">虚拟地址空间</text>
+<text x="315.8" y="45.0" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="normal" fill="#99a6b3" text-anchor="middle">物理内存</text>
+<rect x="87.8" y="50.0" width="90.0" height="16.0" rx="0" fill="#1b1d1f" stroke="#556067" stroke-width="1.4"/>
+<text x="132.8" y="63.4" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">⋮</text>
+<rect x="87.8" y="147.0" width="90.0" height="16.0" rx="0" fill="#1b1d1f" stroke="#556067" stroke-width="1.4"/>
+<text x="132.8" y="160.4" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">⋮</text>
+<rect x="87.8" y="66.0" width="90.0" height="27.0" rx="0" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="132.8" y="84.9" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">第 0 页</text>
+<rect x="87.8" y="93.0" width="90.0" height="27.0" rx="0" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="132.8" y="111.9" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">第 1 页</text>
+<rect x="87.8" y="120.0" width="90.0" height="27.0" rx="0" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="132.8" y="138.9" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">第 2 页</text>
+<path d="M 81.8 66.0 L 73.8 66.0 L 73.8 147.0 L 81.8 147.0" fill="none" stroke="#c6d8ea" stroke-width="1.6"/>
+<text x="65.8" y="111.9" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="bold" fill="#c6d8ea" text-anchor="end"></text>
+<text x="67.8" y="111.9" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="15" font-weight="bold" fill="#c6d8ea" text-anchor="end">weights</text>
+<rect x="257.8" y="66.0" width="116.0" height="27.0" rx="0" fill="#46301f" stroke="#ee8a52" stroke-width="1.4"/>
+<text x="315.8" y="84.5" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="normal" fill="#c6d8ea" text-anchor="middle">文件第 0 页</text>
+<rect x="257.8" y="93.0" width="116.0" height="27.0" rx="0" fill="#46301f" stroke="#ee8a52" stroke-width="1.4"/>
+<text x="315.8" y="111.5" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="normal" fill="#c6d8ea" text-anchor="middle">文件第 1 页</text>
+<rect x="257.8" y="120.0" width="116.0" height="27.0" rx="0" fill="#46301f" stroke="#ee8a52" stroke-width="1.4"/>
+<text x="315.8" y="138.5" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="normal" fill="#c6d8ea" text-anchor="middle">文件第 2 页</text>
+<text x="385.8" y="111.5" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="normal" fill="#c6d8ea" text-anchor="start">缓冲区（进程）</text>
+<rect x="253.8" y="173.0" width="124.0" height="107.0" rx="6" fill="#2b2f33" stroke="#99a6b3" stroke-width="1.4"/>
+<rect x="257.8" y="177.0" width="116.0" height="27.0" rx="0" fill="#46301f" stroke="#ee8a52" stroke-width="1.4"/>
+<text x="315.8" y="195.5" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="normal" fill="#c6d8ea" text-anchor="middle">文件第 0 页</text>
+<rect x="257.8" y="204.0" width="116.0" height="27.0" rx="0" fill="#46301f" stroke="#ee8a52" stroke-width="1.4"/>
+<text x="315.8" y="222.5" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="normal" fill="#c6d8ea" text-anchor="middle">文件第 1 页</text>
+<rect x="257.8" y="231.0" width="116.0" height="27.0" rx="0" fill="#46301f" stroke="#ee8a52" stroke-width="1.4"/>
+<text x="315.8" y="249.5" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="normal" fill="#c6d8ea" text-anchor="middle">文件第 2 页</text>
+<text x="315.8" y="273.0" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="bold" fill="#c6d8ea" text-anchor="middle">页缓存（内核）</text>
+<text x="484.8" y="177.5" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="normal" fill="#99a6b3" text-anchor="middle">磁盘</text>
+<path d="M 439.8 195.5 L 439.8 239.5 A 45.0 9 0 0 0 529.8 239.5 L 529.8 195.5" fill="#2b2f33" stroke="#99a6b3" stroke-width="1.6"/>
+<ellipse cx="484.8" cy="195.5" rx="45.0" ry="9" fill="#2b2f33" stroke="#99a6b3" stroke-width="1.6"/>
+<text x="484.8" y="228.3" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#c6d8ea" text-anchor="middle">文件</text>
+<line x1="437.8" y1="217.5" x2="379.8" y2="217.5" stroke="#c6d8ea" stroke-width="2" marker-end="url(#ah-0e2841)"/>
+<text x="408.8" y="208.9" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">读入</text>
+<line x1="179.8" y1="79.5" x2="255.8" y2="79.5" stroke="#c6d8ea" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ah-0e2841)"/>
+<line x1="179.8" y1="106.5" x2="255.8" y2="106.5" stroke="#c6d8ea" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ah-0e2841)"/>
+<line x1="179.8" y1="133.5" x2="255.8" y2="133.5" stroke="#c6d8ea" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ah-0e2841)"/>
+<line x1="315.8" y1="171.0" x2="315.8" y2="149.0" stroke="#c6d8ea" stroke-width="2" marker-end="url(#ah-0e2841)"/>
+<text x="325.8" y="165.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="start">复制</text>
+<rect x="65.4" y="204.5" width="134.8" height="26.0" rx="13.0" fill="#1b1d1f" stroke="#c6d8ea" stroke-width="1.4"/>
+<text x="132.8" y="222.9" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="bold" fill="#c6d8ea" text-anchor="middle">占用 6 个物理页</text>
+<rect x="572.8" y="1.0" width="546.4" height="287.0" rx="8" fill="#1b1d1f" stroke="#556067" stroke-width="1.6"/>
+<text x="770.8" y="21.8" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="16" font-weight="bold" fill="#c6d8ea" text-anchor="start">mmap</text>
+<text x="809.2" y="21.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#c6d8ea" text-anchor="start">：映射到页缓存</text>
+<text x="704.8" y="45.0" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="normal" fill="#99a6b3" text-anchor="middle">虚拟地址空间</text>
+<text x="887.8" y="45.0" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="normal" fill="#99a6b3" text-anchor="middle">物理内存</text>
+<rect x="659.8" y="50.0" width="90.0" height="16.0" rx="0" fill="#1b1d1f" stroke="#556067" stroke-width="1.4"/>
+<text x="704.8" y="63.4" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">⋮</text>
+<rect x="659.8" y="147.0" width="90.0" height="16.0" rx="0" fill="#1b1d1f" stroke="#556067" stroke-width="1.4"/>
+<text x="704.8" y="160.4" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">⋮</text>
+<rect x="659.8" y="66.0" width="90.0" height="27.0" rx="0" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="704.8" y="84.9" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">第 0 页</text>
+<rect x="659.8" y="93.0" width="90.0" height="27.0" rx="0" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="704.8" y="111.9" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">第 1 页</text>
+<rect x="659.8" y="120.0" width="90.0" height="27.0" rx="0" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="704.8" y="138.9" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">第 2 页</text>
+<path d="M 653.8 66.0 L 645.8 66.0 L 645.8 147.0 L 653.8 147.0" fill="none" stroke="#c6d8ea" stroke-width="1.6"/>
+<text x="637.8" y="111.9" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="bold" fill="#c6d8ea" text-anchor="end"></text>
+<text x="639.8" y="111.9" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="15" font-weight="bold" fill="#c6d8ea" text-anchor="end">weights</text>
+<rect x="829.8" y="66.0" width="116.0" height="27.0" rx="0" fill="#1b1d1f" stroke="#556067" stroke-width="1.4"/>
+<text x="887.8" y="84.5" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="normal" fill="#99a6b3" text-anchor="middle">空闲</text>
+<rect x="829.8" y="93.0" width="116.0" height="27.0" rx="0" fill="#1b1d1f" stroke="#556067" stroke-width="1.4"/>
+<text x="887.8" y="111.5" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="normal" fill="#99a6b3" text-anchor="middle">空闲</text>
+<rect x="829.8" y="120.0" width="116.0" height="27.0" rx="0" fill="#1b1d1f" stroke="#556067" stroke-width="1.4"/>
+<text x="887.8" y="138.5" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="normal" fill="#99a6b3" text-anchor="middle">空闲</text>
+<rect x="825.8" y="173.0" width="124.0" height="107.0" rx="6" fill="#2b2f33" stroke="#99a6b3" stroke-width="1.4"/>
+<rect x="829.8" y="177.0" width="116.0" height="27.0" rx="0" fill="#46301f" stroke="#ee8a52" stroke-width="1.4"/>
+<text x="887.8" y="195.5" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="normal" fill="#c6d8ea" text-anchor="middle">文件第 0 页</text>
+<rect x="829.8" y="204.0" width="116.0" height="27.0" rx="0" fill="#46301f" stroke="#ee8a52" stroke-width="1.4"/>
+<text x="887.8" y="222.5" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="normal" fill="#c6d8ea" text-anchor="middle">文件第 1 页</text>
+<rect x="829.8" y="231.0" width="116.0" height="27.0" rx="0" fill="#46301f" stroke="#ee8a52" stroke-width="1.4"/>
+<text x="887.8" y="249.5" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="normal" fill="#c6d8ea" text-anchor="middle">文件第 2 页</text>
+<text x="887.8" y="273.0" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="bold" fill="#c6d8ea" text-anchor="middle">页缓存（内核）</text>
+<text x="1056.8" y="177.5" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="normal" fill="#99a6b3" text-anchor="middle">磁盘</text>
+<path d="M 1011.8 195.5 L 1011.8 239.5 A 45.0 9 0 0 0 1101.8 239.5 L 1101.8 195.5" fill="#2b2f33" stroke="#99a6b3" stroke-width="1.6"/>
+<ellipse cx="1056.8" cy="195.5" rx="45.0" ry="9" fill="#2b2f33" stroke="#99a6b3" stroke-width="1.6"/>
+<text x="1056.8" y="228.3" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#c6d8ea" text-anchor="middle">文件</text>
+<line x1="1009.8" y1="217.5" x2="951.8" y2="217.5" stroke="#c6d8ea" stroke-width="2" marker-end="url(#ah-0e2841)"/>
+<text x="980.8" y="208.9" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">读入</text>
+<line x1="751.8" y1="79.5" x2="823.8" y2="190.5" stroke="#c6d8ea" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ah-0e2841)"/>
+<line x1="751.8" y1="106.5" x2="823.8" y2="217.5" stroke="#c6d8ea" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ah-0e2841)"/>
+<line x1="751.8" y1="133.5" x2="823.8" y2="244.5" stroke="#c6d8ea" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ah-0e2841)"/>
+<rect x="637.4" y="204.5" width="134.8" height="26.0" rx="13.0" fill="#1b1d1f" stroke="#c6d8ea" stroke-width="1.4"/>
+<text x="704.8" y="222.9" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="bold" fill="#c6d8ea" text-anchor="middle">占用 3 个物理页</text>
+</svg>

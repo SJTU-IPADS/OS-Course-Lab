@@ -186,26 +186,29 @@ text = 'Buddy system'
 # src: 伙伴系统（buddy system）
 
 ['buddy.slide.1']
-src_hash = 'cc613f0b'
+src_hash = '3eca5a50'
 text = '''
 
 - Free memory is managed in blocks. A block has $2^k$ pages, and $k$ is called the **order**. Each order has a free list.
 - When the required memory is $n$ pages, its order is the smallest $k$ with $2^k \ge n$, for example, 5 pages correspond to order 3.
 - Allocation: when the order of the required memory has no free block, the kernel takes a block of the next higher order and splits it into two equal halves, which are each other's **buddies**. One half is used for the allocation, and the other half is put on the free list of the next lower order. When the next higher order has no free block either, the kernel first splits a block of a still higher order.
 - Freeing: when the buddy is also free, the two blocks merge into a block of the next higher order, and the kernel goes on to check the buddy of this larger block.
+- Case: a memory of 16 pages is initially all free, and `A = alloc(1 页)`, `B = alloc(2 页)`, `free(A)`, `free(B)` are executed in turn.
 '''
 # src:
-# 
+#
 # - 空闲内存按块管理，块的大小是 $2^k$ 页，$k$ 称为**阶**（order）。每一阶有一个空闲链表。
 # - 所需内存为 $n$ 页时，对应的阶是满足 $2^k \ge n$ 的最小的 $k$，比如，5 页对应 3 阶。
 # - 分配：所需内存对应的阶没有空闲块时，内核取一个高一阶的块对半分割，两半互为**伙伴**（buddy），一半用于分配，另一半放入低一阶的空闲链表。高一阶也没有空闲块时，内核先分割更高阶的块。
 # - 释放：伙伴也空闲时，两块合并成高一阶的块，内核继续检查这个大块的伙伴。
+# - 案例：16 页的内存初始时全部空闲，依次执行 `A = alloc(1 页)`，`B = alloc(2 页)`，`free(A)`，`free(B)`。
 
 ['buddy.notes.1']
-src_hash = '902ae3dc'
+src_hash = '24d1c669'
 text = '''
 
 The question of the previous page is how to find contiguous free pages quickly and reduce external fragmentation. The buddy system records a run of contiguous free pages as one unit, called a block.
+The case of the animation is written above the figure: a memory of 16 pages is initially all free, and A = alloc(1 page), B = alloc(2 pages), free(A), free(B) are executed in turn. Each frame executes one of these steps, which is shown at the top left of the figure.
 The buddy system requires that the size of a block is a power of two pages: 1 page, 2 pages, 4 pages, 8 pages, and so on. A block of 2 to the power k pages is a block of order k. The free blocks of each order are linked into a list of their own.
 When the required memory is n pages, its order is the smallest k such that 2 to the power k is not less than n, that is, n is rounded up to a power of two, for example, 5 pages are rounded up to 8 pages, which is order 3.
 The figure shows a memory of 16 pages. The contents of the free list of each order are listed on the right.
@@ -220,6 +223,7 @@ Every merge first has to find the buddy and decide whether it is free.
 # src:
 # 
 # 上一页的问题是怎样快速地找到连续的空闲页，并减少外部碎片。伙伴系统把一段连续的空闲页作为一个整体记录，称为块。
+# 动画的案例写在图的上方：16页的内存初始时全部空闲，依次执行A = alloc(1页)，B = alloc(2页)，free(A)，free(B)，每一帧执行其中一步，图的左上角是这一步。
 # 伙伴系统规定块的大小只能是2的幂个页：1页、2页、4页、8页……大小为2的k次方页的块称为k阶的块。每一阶的空闲块各自连成一个链表。
 # 所需内存为n页时，对应的阶是满足2的k次方不小于n的最小的k，即把n向上取到2的幂，比如5页向上取到8页，对应3阶。
 # 图中是16页的内存，右边列出各阶空闲链表的内容。
@@ -497,11 +501,12 @@ text = 'Exercise: buddy system'
 # src: 练习：伙伴系统
 
 ['ex-buddy.slide.1']
-src_hash = '2d3bcd14'
+src_hash = '6a870647'
 text = '''
 
 - A memory of 16 pages (pages 0 to 15) is managed by the buddy system, and initially all of it is free. Execute in order
  `A = alloc(3 pages)`, `B = alloc(1 page)`, `C = alloc(2 pages)`, `free(A)`, `free(B)`.
+- When several blocks can be allocated, the block with the smallest starting page number is allocated.
 
 1. After each step, which blocks are on the free list of each order?
 2. How many pages of the block obtained by `A` are internal fragmentation?
@@ -511,22 +516,23 @@ text = '''
 # 
 # - 16 页的内存（第 0 到 15 页）由伙伴系统管理，初始时全部空闲。依次执行
 #  `A = alloc(3 页)`，`B = alloc(1 页)`，`C = alloc(2 页)`，`free(A)`，`free(B)`。
+# - 有多个块可以分配时，分配起始页号最小的块。
 # 
 # 1. 每一步之后，各阶空闲链表中有哪些块？
 # 2. `A` 得到的块中有多少页是内部碎片？
 # 3. 再执行 `free(C)`，内存是什么状态？
 
 ['ex-buddy.notes.1']
-src_hash = 'fa98042e'
+src_hash = 'ab167422'
 text = '''
 
 The figure shows the initial state: the 16 pages are one free block of order 4, and the free lists on the right have one entry, pages 0 to 15, in order 4, while all other orders are empty. After each step, draw the memory in the same format and write down the blocks on the free list of each order.
-Trace step by step according to the rules of the buddy system. For an allocation, first round the requested number of pages up to a power of two to determine the order, then check whether this order has a free block, and if not, take a block from a higher order and split it. For a free, compute the position of the buddy, merge if the buddy is free, and continue checking upward.
+Trace step by step according to the rules of the buddy system. For an allocation, first round the requested number of pages up to a power of two to determine the order, then check whether this order has a free block, and if not, take a block from a higher order and split it. The exercise specifies that when several blocks can be allocated, the block with the smallest starting page number is taken, so on a split the first half is allocated and the second half goes on the free list, which makes the result of every step unique. For a free, compute the position of the buddy, merge if the buddy is free, and continue checking upward.
 '''
 # src:
 # 
 # 图中是初始状态：16页是一个4阶的空闲块，右边的空闲链表只有4阶一项，即第0到15页，其余各阶都是空的。每一步之后按同样的格式画出内存，并写出各阶空闲链表中的块。
-# 按伙伴系统的规则逐步推演。分配时先把请求的页数向上取到2的幂，确定阶，再检查这一阶有没有空闲块，没有时从高阶取一个块分割。释放时算出伙伴的位置，伙伴空闲就合并，并继续向上检查。
+# 按伙伴系统的规则逐步推演。分配时先把请求的页数向上取到2的幂，确定阶，再检查这一阶有没有空闲块，没有时从高阶取一个块分割。题目规定有多个块可以分配时取起始页号最小的块，分割时前一半用于分配，后一半放入空闲链表，这样每一步的结果是唯一的。释放时算出伙伴的位置，伙伴空闲就合并，并继续向上检查。
 
 ['ex-buddy-answer.title']
 src_hash = '8293a2e5'
@@ -534,11 +540,12 @@ text = 'Answer: buddy system'
 # src: 答案：伙伴系统
 
 ['ex-buddy-answer.slide.1']
-src_hash = '2d3bcd14'
+src_hash = '6a870647'
 text = '''
 
 - A memory of 16 pages (pages 0 to 15) is managed by the buddy system, and initially all of it is free. Execute in order
  `A = alloc(3 pages)`, `B = alloc(1 page)`, `C = alloc(2 pages)`, `free(A)`, `free(B)`.
+- When several blocks can be allocated, the block with the smallest starting page number is allocated.
 
 1. After each step, which blocks are on the free list of each order?
 2. How many pages of the block obtained by `A` are internal fragmentation?
@@ -548,15 +555,11 @@ text = '''
 # 
 # - 16 页的内存（第 0 到 15 页）由伙伴系统管理，初始时全部空闲。依次执行
 #  `A = alloc(3 页)`，`B = alloc(1 页)`，`C = alloc(2 页)`，`free(A)`，`free(B)`。
+# - 有多个块可以分配时，分配起始页号最小的块。
 # 
 # 1. 每一步之后，各阶空闲链表中有哪些块？
 # 2. `A` 得到的块中有多少页是内部碎片？
 # 3. 再执行 `free(C)`，内存是什么状态？
-
-['ex-buddy-answer.slide.2']
-src_hash = 'c3a867a5'
-text = '- `A` gets 4 pages, with 1 page of internal fragmentation. After `free(C)` the blocks merge level by level into one free block of 16 pages.'
-# src: - `A` 得到 4 页，内部碎片 1 页。`free(C)` 之后各块逐级合并为一个 16 页的空闲块。
 
 ['ex-buddy-answer.notes.1']
 src_hash = 'b9de8dec'
@@ -1460,9 +1463,9 @@ The page table is this large because it reserves a position for every virtual pa
 # 页表之所以这么大，是因为它为地址空间里的每一个虚拟页都留了位置。是否所有的页表项都被实际使用？
 
 ['address-usage.title']
-src_hash = 'ccf372f3'
-text = 'Case study: the addresses used by a process'
-# src: 案例：一个进程使用的地址
+src_hash = 'b52ac170'
+text = 'Observation: the addresses used by a process'
+# src: 观察：一个进程使用的地址
 
 ['address-usage.demo.1.name']
 src_hash = '3c85177e'
@@ -2321,39 +2324,35 @@ text = 'Allocating physical pages on demand'
 # src: 物理页的按需分配
 
 ['demand-allocation.slide.1']
-src_hash = 'ae9d706d'
+src_hash = '2115d5a8'
 text = '''
 
-- With a multi-level page table, page tables only need to be allocated for the address ranges actually in use. Physical pages can be allocated on demand in the same way.
-- When a program requests memory, the operating system only records that this range of virtual addresses may be used, allocates no physical page, and the valid bit of the PTE stays 0.
+- With a multi-level page table, page tables only need to be allocated for the address ranges actually in use. Likewise, when memory is allocated, physical pages can also be allocated on demand.
 '''
 # src:
-# 
-# - 采用多级页表时，只需为实际使用的地址范围分配页表。物理页同样可以按需分配。
-# - 程序申请内存时，操作系统只登记这段虚拟地址可以使用，不分配物理页，PTE 的有效位保持为 0。
+#
+# - 采用多级页表时，只需为实际使用的地址范围分配页表。同理，在内存分配时，物理页同样可以采用按需分配策略。
 
 ['demand-allocation.highlight.1']
-src_hash = 'ad0accdd'
-text = 'When is a physical page allocated? What happens when a program accesses a page that has no physical page yet?'
-# src: 物理页在什么时候分配？程序访问还没有物理页的页时怎么办？
+src_hash = 'a5cf810c'
+text = 'What happens when a program accesses a page that has no physical page yet?'
+# src: 程序访问还没有物理页的页时怎么办？
 
 ['demand-allocation.notes.1']
-src_hash = '9a4e86c2'
+src_hash = '3fde4084'
 text = '''
 
 With a multi-level page table, page tables only need to be allocated for the address ranges actually in use, for example, for a process that uses only 3 virtual pages, the four-level page table takes only 7 pages. Page tables can be allocated on demand like this, and so can physical pages.
 If all the physical pages were allocated when a program requests memory, the unused part would occupy physical memory as well. For example, a program requests 1GiB and writes only the first 256MiB of it, and the other 768MiB of physical memory is occupied but unused, and other processes cannot use it either. A program does not necessarily use all the memory it requests, and this is common. With allocation on demand, memory that is requested but not used occupies no physical memory.
-Therefore, when a program requests memory, the operating system only records that this range of virtual addresses may be used, allocates no physical page, and the valid bit of the corresponding PTEs stays 0.
-In the figure the program has requested 4 virtual pages, VP 0 to VP 3. Their valid bits in the page table are all 0. Physical memory still has 3 free physical pages, and none of them is allocated to these 4 virtual pages.
-Pose the question: when is a physical page allocated? What happens when a program accesses a page that has no physical page yet?
+In the figure the process has requested 2 virtual pages, VP 4 and VP 5. VP 4 has been accessed and has the physical page PP 1, tied to PP 1 by a dashed line in the figure. VP 5 has not been accessed and has no physical page.
+Pose the question: what happens when a program accesses a page that has no physical page yet?
 '''
 # src:
 # 
 # 采用多级页表时，只需为实际使用的地址范围分配页表，比如一个只使用3个虚拟页的进程，四级页表只占7页。页表可以这样按需分配，物理页同样可以。
 # 如果程序申请内存时就分配全部物理页，没有使用的部分同样占用物理内存。比如一个程序申请1GiB，只写入其中的256MiB，其余768MiB物理内存被占用却没有使用，别的进程也无法使用。程序申请的内存不一定全部使用，这种情况很常见。按需分配时，申请而没有使用的内存不占用物理内存。
-# 因此程序申请内存时，操作系统只登记这段虚拟地址可以使用，不分配物理页，对应的PTE的有效位保持为0。
-# 图中程序申请了4个虚拟页，VP 0到VP 3。页表中它们的有效位都是0，物理内存中还有3个空闲的物理页，没有一页分配给这4个虚拟页。
-# 提出问题：物理页在什么时候分配？程序访问还没有物理页的页时怎么办？
+# 图中进程申请了2个虚拟页，VP 4与VP 5。VP 4已经访问过，有物理页PP 1，图中用虚线连到PP 1。VP 5没有访问过，没有物理页。
+# 提出问题：程序访问还没有物理页的页时怎么办？
 
 ['page-fault.title']
 src_hash = 'f7b90f97'
@@ -2361,20 +2360,20 @@ text = 'Page fault'
 # src: 页错误（page fault）
 
 ['page-fault.slide.1']
-src_hash = 'df99670a'
+src_hash = '8f91d500'
 text = '''
 
+- When a program requests memory, the operating system only records that this range of virtual addresses may be used, does not actually allocate a physical page, and the valid bit of the corresponding PTE stays 0.
 - When a program accesses a page whose valid bit is 0, the MMU cannot complete the translation, and the CPU raises an exception called a **page fault**.
 - An exception is a kind of control transfer in the CPU: the CPU aborts the current instruction and runs a handler registered in advance by the kernel.
 - The **page fault handler** allocates a physical page, writes its PPN into the PTE and sets the valid bit to 1, and then returns to the program.
-- A virtual page therefore gets a physical page only when it is accessed for the first time.
 '''
 # src:
-# 
+#
+# - 程序申请内存时，操作系统只登记这段虚拟地址可以使用，不实际分配物理页，对应的 PTE 的有效位保持为0。
 # - 程序访问有效位为 0 的页时，MMU 无法完成翻译，CPU 产生一个异常，称为**页错误**。
 # - 异常是 CPU 的一种控制转移：CPU 中止当前指令，转去执行内核预先登记的处理程序。
 # - **页错误处理程序**分配物理页，把它的 PPN 写入 PTE 并把有效位设为 1，然后返回程序。
-# - 因此一个虚拟页在第一次被访问时才得到物理页。
 
 ['page-fault.highlight.1']
 src_hash = '01ae837c'
@@ -2382,23 +2381,27 @@ text = 'How does the operating system know which virtual address to allocate a p
 # src: 操作系统如何知道为哪个虚拟地址分配物理页？
 
 ['page-fault.notes.1']
-src_hash = '50f5ee2b'
+src_hash = '185b4240'
 text = '''
 
-The question of the previous page is when a physical page is allocated, and what happens when a program accesses a page that has no physical page yet.
-The CPU executes an instruction that accesses memory, and when the MMU translates the address it finds that the valid bit of the PTE is 0, so the translation cannot complete. The hardware cannot decide how to handle this, so it raises an exception and hands it to the operating system. This exception is called a page fault.
+The question of the previous page is what happens when a program accesses a page that has no physical page yet.
+Frame 1: the process requests memory. On the left is the virtual address space of the process. The block the process requests is two virtual pages, VP 4 and VP 5, and the ellipses above and below stand for the rest of the address space. Each virtual page corresponds to one PTE in the page table, and the figure draws the two in the same row. Requesting memory sets up a mapping between this block of the virtual address space and the page table: VP 4 and VP 5 are each connected to their own PTE.
+Frame 2: with allocation on demand, the operating system only records that this range of virtual addresses may be used and allocates no physical page. The valid bits of these two PTEs are marked 0, and they have no PPN. PP 1 in physical memory is free and is not allocated to them.
+Frame 3: the process accesses VP 4. The CPU executes an instruction that accesses memory, and when the MMU translates the address it finds that the valid bit of the PTE is 0, so the translation cannot complete. The hardware cannot decide how to handle this, so it raises an exception and hands it to the operating system. This exception is called a page fault.
 An exception is a control transfer mechanism of the CPU: the CPU aborts the instruction being executed and transfers to a routine registered in advance by the kernel. This routine is called an exception handler, and the one that handles page faults is called the page fault handler.
-In the figure the processor issues a virtual address, the MMU finds the valid bit 0 and raises a page fault, and the CPU transfers to the page fault handler. The handler takes a free physical page, writes its PPN into the PTE of this page, sets the valid bit to 1, and then returns to the program.
-In this way a virtual page gets a physical page only when it is accessed for the first time, and a page that is never accessed occupies no physical memory.
+Frame 4: the page fault handler takes the free physical page PP 1, writes its PPN into the PTE of VP 4, sets the valid bit to 1, and then returns to the process.
+A physical page is allocated only when it is accessed for the first time, and this approach is called demand paging. Therefore, a page that is never accessed occupies no physical memory, for example VP 5 has not been accessed and still has no physical page.
 Pose the question: how does the operating system know which virtual address to allocate a physical page for?
 '''
 # src:
-# 
-# 上一页的问题是物理页在什么时候分配，程序访问还没有物理页的页时怎么办。
-# CPU执行一条访存的指令，MMU翻译地址时查到PTE的有效位为0，翻译无法完成。硬件无法决定如何处理，于是产生一个异常，交给操作系统，这个异常称为页错误。
+#
+# 上一页的问题是程序访问还没有物理页的页时怎么办。
+# 第1帧：进程申请内存。左边是进程的虚拟地址空间，进程申请的一块是VP 4与VP 5两个虚拟页，上下的省略号是地址空间的其余部分。每个虚拟页在页表中对应一个PTE，图中两者在同一行。申请内存就是把虚拟地址空间中的这一块与页表建立映射，VP 4与VP 5各连到自己的PTE。
+# 第2帧：按需分配时，操作系统只登记这段虚拟地址可以使用，不分配物理页，这两个PTE的有效位标为0，没有PPN。物理内存中PP 1空闲，没有分配给它们。
+# 第3帧：进程访问VP 4。CPU执行一条访存的指令，MMU翻译地址时查到PTE的有效位为0，翻译无法完成。硬件无法决定如何处理，于是产生一个异常，交给操作系统，这个异常称为页错误。
 # 异常是CPU的一种控制转移机制：CPU中止正在执行的指令，转去执行内核预先登记的一段程序。这段程序称为异常处理程序，处理页错误的那一段称为页错误处理程序。
-# 图中处理器发出虚拟地址，MMU查到有效位为0，产生页错误，CPU转去执行页错误处理程序。处理程序取一个空闲的物理页，把它的PPN写入这一页的PTE，把有效位设为1，然后返回程序。
-# 这样，一个虚拟页在第一次被访问时才得到物理页，从未访问的页不占用物理内存。
+# 第4帧：页错误处理程序取空闲的物理页PP 1，把它的PPN写入VP 4的PTE，把有效位设为1，然后返回进程。
+# 物理页在第一次访问时才分配，这种做法称为按需页面调度，英文是demand paging。因此，从未访问的页不占用物理内存，比如VP 5没有被访问，仍然没有物理页。
 # 提出问题：操作系统如何知道为哪个虚拟地址分配物理页？
 
 ['fault-return.title']
@@ -2412,87 +2415,52 @@ text = '- When the CPU raises a page fault, it records two addresses and hands t
 # src: - CPU 产生页错误时记录两个地址，交给页错误处理程序。
 
 ['fault-return.slide.2']
-src_hash = '6ccb3e85'
+src_hash = '527ee7a6'
 text = '''
 
 - **The faulting address**: the virtual address of this access. An x86-64 CPU writes it into the CR2 register, and from it the handler learns which virtual page to allocate a physical page for.
-- **The return address**: the address of the instruction that caused the page fault. This instruction has not completed, and the CPU saves its address before it transfers to the handler. When the handler returns, the CPU goes back to this instruction and **re-executes** it, and this time the translation succeeds.
+- **The return address**: the address of the instruction that caused the page fault. This instruction has not completed, and before it transfers to the handler an x86-64 CPU pushes this address onto the kernel stack. When the handler returns, the CPU goes back to this instruction and **re-executes** it.
 '''
 # src:
-# 
+#
 # - **引发页错误的地址**：这次访问的虚拟地址。x86-64 的 CPU 把它写入 CR2 寄存器，处理程序由它得知为哪一个虚拟页分配物理页。
-# - **返回地址**：引发页错误的指令的地址。这条指令没有执行完，CPU 在转入处理程序之前保存它的地址。处理程序返回时 CPU 回到这条指令，**重新执行**它，这一次翻译成功。
+# - **返回地址**：引发页错误的指令的地址。这条指令没有执行完，x86-64 的 CPU 在转入处理程序之前把这个地址压入内核栈。处理程序返回时 CPU 回到这条指令，**重新执行**它。
 
 ['fault-return.slide.2.footnote.1']
 src_hash = 'bdf2ba93'
 text = "Intel 64 and IA-32 Architectures Software Developer's Manual, Volume 3A, Interrupt 14 (#PF): https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html"
 # src: Intel 64 and IA-32 Architectures Software Developer's Manual, Volume 3A, Interrupt 14 (#PF): https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html
 
+['fault-return.highlight.1']
+src_hash = '2e8887bc'
+text = 'The virtual memory of a process and the physical memory actually allocated to it differ in size. How are the two measured?'
+# src: 进程的虚拟内存与实际分配的物理内存大小不同，两者如何度量？
+
 ['fault-return.notes.1']
-src_hash = 'fe4fd5ba'
+src_hash = 'e3ab6de5'
 text = '''
 
 The question of the previous page is how the operating system knows which virtual address to allocate a physical page for. When the CPU raises a page fault it records two addresses: one answers this question, and the other decides where in the program the handler returns to.
-On the left of the figure is a piece of code, with the addresses of its three instructions written beside it. The second instruction, movb $1, (%rax), writes 1 into the byte that %rax points to, and %rax is 0x7f5e2010 at this moment. This byte is in the virtual page 0x7f5e2 on the right, whose valid bit is 0, so the write causes a page fault.
-The first address is the faulting address, the virtual address of this access, 0x7f5e2010. An x86-64 CPU writes it into the CR2 register. The handler reads CR2 and learns which virtual page needs a physical page, here 0x7f5e2. The CPU also hands the type of access to the handler, a write in this case.
-The second address is the return address, the address of the instruction that caused the page fault, 0x401139. When the page fault occurs this instruction has not completed and has written no data. The CPU restores the state to the one before this instruction began to execute, and then saves its address, which on x86-64 is pushed onto the stack used by the kernel. The handler finally executes the iretq instruction, and the CPU takes this address off the stack and goes back to this instruction.
+On the left of the figure is the virtual address space of the process, with high addresses at the top, and both the code and the data are in it. Below is the code, with the addresses of its three instructions written on the left. High addresses are at the top of this column, so the instructions are ordered by address from the bottom up, and they also execute from the bottom up: movq at the bottom executes first, then movb in the middle, and ret is at the top. The instruction movb $1, (%rax) writes 1 into the byte that %rax points to, and %rax is 0x7f5e2010 at this moment. The arrow labelled as a write runs inside the column of the address space, up from this instruction to this byte, with the value of %rax beside it. This byte is in the virtual page 0x7f5e2 above, drawn as the dark strip. The valid bit of this page is 0, so the write causes a page fault. In the middle of the figure is the CPU, which holds the processor and the CR2 register, and on the right is the operating system, that is, the kernel.
+The figure has two kinds of arrows. A solid arrow is an operation: it points from the one that performs the operation to the object of the operation, and the operation is written beside it, for example a write, a read or a push. A dashed arrow is a pointer: it points from a saved address to the byte or the instruction at this address.
+The first address is the faulting address, the virtual address of this access, 0x7f5e2010. An x86-64 CPU writes it into the CR2 register, shown as the arrow from the processor to CR2. CR2 is a register in the CPU, drawn inside the CPU in the figure, and the address in CR2 points to the byte being written. The page fault handler reads CR2 and learns which virtual page needs a physical page, here 0x7f5e2. The CPU also hands the type of access to the handler, a write in this case.
+The second address is the return address, the address of the instruction that caused the page fault, 0x401139. When the page fault occurs this instruction has not completed and has written no data. The CPU restores the state to the one before this instruction began to execute, and then saves its address. An x86-64 CPU pushes this address onto the kernel stack, shown as the arrow from the processor to the kernel stack. The kernel stack is the stack the kernel uses while it runs, and the kernel prepares a kernel stack of its own for each process. The return address in the kernel stack points to this instruction. The handler finally executes the iretq instruction, and the CPU takes this address off the stack and goes back to this instruction.
 Going back to this instruction means executing it again. This time the valid bit of the PTE is 1, the translation succeeds, the write completes, and the program goes on with the next instruction. The handling in between is invisible to the program.
 CR2 holds the address of the data, which the handler uses to find the virtual page that needs a physical page. The return address is the address of an instruction, which the CPU uses to decide where to continue.
-Put these steps together and look at one complete first access.
+In this way, physical pages are allocated only to the virtual pages that have been accessed. Therefore, the memory a process has requested and the physical memory it occupies can differ.
+Pose the question: the virtual memory of a process and the physical memory actually allocated to it differ in size. How are the two measured?
 '''
 # src:
 # 
 # 上一页的问题是操作系统如何知道为哪个虚拟地址分配物理页。CPU产生页错误时记录了两个地址，一个回答这个问题，另一个决定处理程序返回到程序的哪里。
-# 图中左边是一段代码，三条指令的地址写在左侧。第二条指令movb $1, (%rax)向%rax所指的字节写入1，这时%rax是0x7f5e2010。这个字节在右边的虚拟页0x7f5e2中，这一页的有效位为0，写入引发页错误。
-# 第一个地址是引发页错误的地址，即这次访问的虚拟地址0x7f5e2010。x86-64的CPU把它写入CR2寄存器。处理程序读CR2，就知道哪一个虚拟页需要物理页，这里是0x7f5e2。CPU同时把访问的类型交给处理程序，这次是写。
-# 第二个地址是返回地址，即引发页错误的那条指令的地址0x401139。页错误发生时这条指令没有执行完，也没有写入任何数据，CPU把状态恢复到这条指令开始执行之前，再把它的地址保存起来，x86-64上这个地址被压入内核使用的栈。处理程序最后执行iretq指令，CPU从栈中取出这个地址，回到这条指令。
+# 图中左边是进程的虚拟地址空间，高地址在上，代码和数据都在其中。下面是代码，三条指令的地址写在左侧。这一列高地址在上，所以指令按地址从下往上排，执行顺序也是从下往上：最下面的movq先执行，接着是中间的movb，最上面是ret。指令movb $1, (%rax)向%rax所指的字节写入1，这时%rax是0x7f5e2010。图中标着「写入」的箭头在地址空间这一列之内，从这条指令向上画到这个字节，旁边写着%rax的值。这个字节在上面的虚拟页0x7f5e2中，图中深色的一条就是它。这一页的有效位为0，写入引发页错误。图的中间是CPU，其中有处理器与CR2寄存器，右边是操作系统，也就是内核。
+# 图中的箭头有两种。实线箭头表示操作，从执行操作的一方指向操作的对象，旁边写着这个操作，比如写入、读取、压入。虚线箭头表示指向，从一个保存下来的地址指向这个地址处的字节或指令。
+# 第一个地址是引发页错误的地址，即这次访问的虚拟地址0x7f5e2010。x86-64的CPU把它写入CR2寄存器，图中是处理器到CR2的箭头。CR2是CPU中的一个寄存器，图中画在CPU里，CR2中的地址指向被写入的字节。页错误处理程序读取CR2，就知道哪一个虚拟页需要物理页，这里是0x7f5e2。CPU同时把访问的类型交给处理程序，这次是写。
+# 第二个地址是返回地址，即引发页错误的那条指令的地址0x401139。页错误发生时这条指令没有执行完，也没有写入任何数据，CPU把状态恢复到这条指令开始执行之前，再把它的地址保存起来。x86-64的CPU把这个地址压入内核栈，图中是处理器到内核栈的箭头。内核栈是内核运行时使用的栈，内核为每个进程准备了自己的内核栈。内核栈中的返回地址指向这条指令。处理程序最后执行iretq指令，CPU从栈中取出这个地址，回到这条指令。
 # 回到这条指令，就是重新执行它。这一次PTE的有效位为1，翻译成功，写入完成，程序接着执行下一条指令。中间的处理对程序不可见。
 # CR2中是数据的地址，处理程序用它找到要分配物理页的虚拟页。返回地址是指令的地址，CPU用它确定从哪里继续执行。
-# 把这几步连起来，看一次首次访问的完整经过。
-
-['demand-paging.title']
-src_hash = '65899963'
-text = 'Demand paging'
-# src: 按需页面调度（demand paging）
-
-['demand-paging.slide.1']
-src_hash = 'd6e593a3'
-text = '- A program has requested VP 0 to VP 3, and their valid bits are all 0. The first access of the program to VP 2 goes as follows:'
-# src: - 程序申请了 VP 0 到 VP 3，它们的有效位都为 0。程序第一次访问 VP 2 的经过如下：
-
-['demand-paging.slide.2']
-src_hash = 'a257d731'
-text = '''
-
-- A physical page is allocated only at the first access, and this approach is called **demand paging**.
-- A page that is never accessed occupies no physical memory.
-'''
-# src:
-#
-# - 物理页在第一次访问时才分配，这种做法称为**按需页面调度**。
-# - 从未访问的页不占用物理内存。
-
-['demand-paging.notes.1']
-src_hash = '7a6c67ac'
-text = '''
-
-Put the steps so far on one example. A program has requested 4 virtual pages, VP 0 to VP 3, their valid bits are all 0, and they have no physical page yet.
-Frame 1: the program accesses VP 2 for the first time, the MMU finds the valid bit 0, and the CPU raises a page fault.
-Frame 2: the page fault handler gets the faulting address from CR2. It is in VP 2 and is an address the program has requested. The handler takes a free physical page, PP 3, points the PTE of VP 2 to it, and sets the valid bit to 1.
-Frame 3: the handler returns, the CPU re-executes that instruction, and the translation succeeds this time. The other 3 virtual pages are not accessed and still have no physical page.
-A physical page is allocated only at the first access, and this approach is called demand paging. The physical memory a process occupies depends only on how many pages it actually accesses.
-This design has two conclusions that can be tested: after memory is requested, the physical memory occupied does not change. After writing, each page written causes one page fault, and the physical memory grows by one page.
-Before testing them, we first explain how the memory and the page faults of a process are measured.
-'''
-# src:
-#
-# 把前面的步骤放在一个例子上。程序申请了4个虚拟页，VP 0到VP 3，它们的有效位都为0，还没有物理页。
-# 第1帧：程序第一次访问VP 2，MMU查到有效位为0，CPU产生页错误。
-# 第2帧：页错误处理程序从CR2得到引发页错误的地址，它在VP 2中，是程序申请过的地址。处理程序取一个空闲物理页PP 3，把VP 2的PTE指向它，把有效位设为1。
-# 第3帧：处理程序返回，CPU重新执行那条指令，这一次翻译成功。其余3个虚拟页没有被访问，仍然没有物理页。
-# 物理页在第一次访问时才分配，这种做法称为按需页面调度。进程占用的物理内存只取决于它实际访问了多少页。
-# 这个设计有两个可以检验的结论：申请内存之后，占用的物理内存不变。写入之后，每写一页引发一次页错误，物理内存增加一页。
-# 检验之前，先说明怎样度量一个进程的内存与页错误。
+# 这样，物理页只分配给访问过的虚拟页。因此，一个进程申请的内存与它占用的物理内存可以不同。
+# 提出问题：进程的虚拟内存与实际分配的物理内存大小不同，两者如何度量？
 
 ['vm-rss.title']
 src_hash = 'a364631e'
@@ -2500,100 +2468,38 @@ text = 'Virtual memory size and resident set size (RSS)'
 # src: 虚拟内存大小与常驻集大小（RSS）
 
 ['vm-rss.slide.1']
-src_hash = 'e11c4b0c'
+src_hash = '501710c5'
 text = '''
 
-- With demand paging, a virtual page that a process has requested does not necessarily have a physical page. Linux reports two sizes for each process, `VmSize` and `VmRSS` in `/proc/<pid>/status`.
-- **Virtual memory size**: the total amount of virtual addresses the process can use, including pages that were requested but not accessed.
-- **Resident set size**: the total size of those virtual pages of the process that have a physical page, that is, the physical memory the process occupies.
+- With demand paging, a virtual page that a process has requested does not necessarily have a corresponding physical page. In the Linux operating system, each process reports two memory sizes in `/proc/<pid>/status`, namely `VmSize` and `VmRSS`.
+- **Virtual memory size** `VmSize`: the total amount of virtual addresses the process can use, including pages that were requested but not accessed.
+- **Resident set size** `VmRSS`: the total size of those virtual pages of the process that have a physical page, that is, the physical memory the process occupies.
 '''
 # src:
 #
-# - 采用按需页面调度时，进程申请过的虚拟页不一定有物理页。Linux 为每个进程报告两个大小，`/proc/<pid>/status` 中分别是 `VmSize` 与 `VmRSS`。
-# - **虚拟内存大小**：进程可以使用的虚拟地址的总量，包括申请过而未访问的页。
-# - **常驻集大小**：进程的虚拟页中有物理页的那些页的总大小，即进程占用的物理内存。
+# - 采用按需页面调度时，进程申请过的虚拟页不一定有对应的物理页。在 Linux 操作系统中，每个进程在 `/proc/<pid>/status` 中报告两个内存大小，分别是 `VmSize` 与 `VmRSS`。
+# - **虚拟内存大小** `VmSize`：进程可以使用的虚拟地址的总量，包括申请过而未访问的页。
+# - **常驻集大小** `VmRSS`：进程的虚拟页中有物理页的那些页的总大小，即进程占用的物理内存。
 
 ['vm-rss.notes.1']
-src_hash = '65fb314a'
+src_hash = '10bad94a'
 text = '''
 
-Under demand paging, a page that is never accessed occupies no physical memory. A process therefore has two sizes: how much virtual memory it can use, and how much physical memory it actually occupies. Linux reports both sizes for each process.
+The question of the previous page is that the virtual memory of a process and the physical memory actually allocated to it differ in size, and how the two are measured. Under demand paging, a page that is never accessed occupies no physical memory, so a process has two sizes: how much virtual memory it can use, and how much physical memory it actually occupies. Linux reports these two sizes separately for each process, and they are called the virtual memory size and the resident set size.
 The virtual memory size is the total amount of virtual addresses the process can use. Every virtual address recorded when memory is requested counts toward it, whether it has been accessed or not.
 The resident set size is the total size of those virtual pages of the process that already have a physical page, that is, the physical memory the process actually occupies. The resident set is the set of pages of a process that remain in physical memory, and resident set size is abbreviated RSS.
-The figure shows a later state of the demand paging example: the program has also accessed VP 0, which got the physical page PP 1. All 4 virtual pages the program requested count toward the virtual memory size, and only VP 0 and VP 2, whose valid bits are 1, count toward the resident set size. The figure draws only the 4 virtual pages the program requested, and the code, the stack and so on of the process count toward both sizes as well.
+The figure shows the state at the end of the page fault animation earlier: the process has requested VP 4 and VP 5 and has accessed only VP 4, which got the physical page PP 1. Both virtual pages count toward the virtual memory size, and only VP 4, whose valid bit is 1, counts toward the resident set size. The two tags in the figure count only these 2 virtual pages the process requested, and the code, the stack and so on in the rest of the address space count toward both sizes as well.
 Linux gives the two values in the file /proc/<pid>/status: VmSize is the virtual memory size and VmRSS is the resident set size, both in kB. The VSZ and RSS columns that the ps command shows are the same two values.
-These two sizes can test the first conclusion: after memory is requested, the virtual memory size grows and the resident set size does not change. The second conclusion concerns the number of page faults, and Linux divides page faults into two kinds when it counts them.
+Demand paging has two conclusions that can be tested: after memory is requested, the virtual memory size grows and the resident set size does not change. After writing, each page written causes one page fault, and the resident set size grows by one page. The next page tests these two conclusions on Linux.
 '''
 # src:
 #
-# 按需页面调度中，从未访问的页不占用物理内存。因此一个进程有两个大小：它可以使用多少虚拟内存，它实际占用多少物理内存。Linux为每个进程报告这两个大小。
+# 上一页的问题是进程的虚拟内存与实际分配的物理内存大小不同，两者如何度量。按需页面调度中，从未访问的页不占用物理内存，因此一个进程有两个大小：它可以使用多少虚拟内存，它实际占用多少物理内存。Linux为每个进程分别报告这两个大小，称为虚拟内存大小与常驻集大小。
 # 虚拟内存大小是进程可以使用的虚拟地址的总量。申请内存时登记的虚拟地址都计入其中，不论是否访问过。
 # 常驻集大小是进程的虚拟页中已经有物理页的那些页的总大小，也就是进程实际占用的物理内存。常驻集指进程留在物理内存中的页，英文是resident set。常驻集大小的英文是resident set size，简称RSS。
-# 图中是按需页面调度的例子稍后的状态：程序又访问了VP 0，它得到物理页PP 1。程序申请的4个虚拟页都计入虚拟内存大小，有效位为1的VP 0与VP 2才计入常驻集大小。图中只画出程序申请的4个虚拟页，进程的代码、栈等同样计入这两个大小。
+# 图中是前面页错误的动画结束时的状态：进程申请了VP 4与VP 5，只访问了VP 4，VP 4得到物理页PP 1。两个虚拟页都计入虚拟内存大小，有效位为1的VP 4才计入常驻集大小。图中的两个标签只计算进程申请的这2个虚拟页，地址空间其余部分中的代码、栈等同样计入这两个大小。
 # Linux在文件/proc/<pid>/status中给出这两个值，VmSize是虚拟内存大小，VmRSS是常驻集大小，单位是kB。ps命令显示的VSZ与RSS两列是同样的两个值。
-# 用这两个大小可以检验第一个结论：申请内存之后，虚拟内存大小增加，常驻集大小不变。第二个结论与页错误的次数有关，Linux统计页错误时把它们分成两种。
-
-['minor-major.title']
-src_hash = '923694e8'
-text = 'Minor faults and major faults'
-# src: minor fault 与 major fault
-
-['minor-major.slide.1']
-src_hash = '34259226'
-text = '- Handling a page fault sometimes requires reading the contents of the page from disk. Linux divides page faults into two kinds by whether the disk is read.'
-# src: - 处理页错误时，有时要从磁盘读入这一页的内容。Linux 按是否读磁盘把页错误分为两种。
-
-['minor-major.columns.1.col.1']
-src_hash = '666a2c7e'
-text = '''
-
-- **minor fault**: the handler does not need to read the disk, for example, when it allocates a physical page for newly requested memory.
-'''
-# src:
-#
-# - **minor fault**：处理程序不需要读磁盘，比如为新申请的内存分配物理页。
-
-['minor-major.columns.1.col.2']
-src_hash = 'b4084bce'
-text = '''
-
-- **major fault**: the handler must read the contents of the page from disk, for example, when the contents of the page are in a file on disk and have not been read into memory yet.
-'''
-# src:
-#
-# - **major fault**：处理程序需要从磁盘读入这一页的内容，比如这一页的内容在磁盘上的文件中，还没有读入内存。
-
-['minor-major.slide.2']
-src_hash = '30bb4e89'
-text = '''
-
-- The process cannot continue before the read completes, so one major fault is much slower than one minor fault.
-- Linux counts the two kinds of page faults separately for each process. A program can read the counts by calling `getrusage`, as `ru_minflt` and `ru_majflt` in the result.
-'''
-# src:
-#
-# - 读入完成之前进程不能继续执行，因此一次 major fault 比一次 minor fault 慢得多。
-# - Linux 为每个进程分别统计两种页错误的次数，程序调用 `getrusage` 可以读出，即结果中的 `ru_minflt` 与 `ru_majflt`。
-
-['minor-major.notes.1']
-src_hash = '90203622'
-text = '''
-
-The two sizes of the previous page measure memory. The second conclusion of demand paging concerns the number of page faults, and Linux divides page faults into two kinds when it counts them.
-In the page faults discussed so far, the handler takes a free physical page, sets the PTE and returns, and the whole process does not read the disk. Such a page fault is called a minor fault.
-The contents of some pages are in a file on disk and have not been read into memory yet. The handler must first read the contents of the page from disk and then set the PTE. Such a page fault is called a major fault.
-Reading the disk is much slower than accessing memory, and the process cannot continue before the read completes, so one major fault is much slower than one minor fault.
-Linux counts the two kinds of page faults separately for each process, and a program can read the counts by calling getrusage: ru_minflt is the number of minor faults, and ru_majflt is the number of major faults.
-The program on the next page reads three numbers, the virtual memory size, the resident set size and the number of page faults, and uses them to test demand paging.
-'''
-# src:
-#
-# 上一页的两个大小度量内存。按需页面调度的第二个结论与页错误的次数有关，Linux统计页错误时把它们分成两种。
-# 前面讲的页错误中，处理程序取一个空闲的物理页，设置PTE后返回，整个过程不需要读磁盘。这样的页错误称为minor fault。
-# 有些页的内容在磁盘上的文件中，还没有读入内存。处理程序要先从磁盘读入这一页的内容，再设置PTE。这样的页错误称为major fault。
-# 读磁盘比访问内存慢得多，读入完成之前进程不能继续执行，所以一次major fault比一次minor fault慢得多。
-# Linux为每个进程分别统计两种页错误的次数，程序调用getrusage可以读出，ru_minflt是minor fault的次数，ru_majflt是major fault的次数。
-# 下一页的程序读出三个数字：虚拟内存大小、常驻集大小与页错误的次数，用它们检验按需页面调度。
+# 按需页面调度有两个可以检验的结论：申请内存之后，虚拟内存大小增加，常驻集大小不变。写入之后，每写一页引发一次页错误，常驻集大小增加一页。下一页在Linux上检验这两个结论。
 
 ['demand-paging-run.title']
 src_hash = 'f3b1a490'
@@ -2606,36 +2512,36 @@ text = 'Request 1 GiB, write 256 MiB of it'
 # src: 申请 1 GiB，写入其中 256 MiB
 
 ['demand-paging-run.slide.1']
-src_hash = 'a20baa9e'
+src_hash = 'e093ecdd'
 text = '''
 
-- `virtual` is the virtual memory size (`VmSize`), `resident` is the resident set size (`VmRSS`), and `faults` is the total number of minor faults and major faults since the program started.
+- `virtual` is the virtual memory size (`VmSize`), `resident` is the resident set size (`VmRSS`), and `faults` is the number of page faults since the program started.
 - After `malloc(1 GiB)`: the virtual memory size grows by 1 GiB, and the resident set size does not change.
-- After writing 256 MiB: the resident set size grows by 256 MiB, and page faults grow by 65536. 256 MiB is exactly 65536 pages, and each page causes one page fault at its first write. These pages need not be read from disk, so they are all minor faults.
+- After writing 256 MiB: the resident set size grows by 256 MiB, and page faults grow by 65536. 256 MiB is exactly 65536 pages, and each page causes one page fault at its first write.
 '''
 # src:
 #
-# - `virtual` 是虚拟内存大小（`VmSize`），`resident` 是常驻集大小（`VmRSS`），`faults` 是程序开始以来 minor fault 与 major fault 的总次数。
+# - `virtual` 是虚拟内存大小（`VmSize`），`resident` 是常驻集大小（`VmRSS`），`faults` 是程序开始以来页错误的次数。
 # - `malloc(1 GiB)` 之后：虚拟内存大小增加 1 GiB，常驻集大小没有变化。
-# - 写入 256 MiB 之后：常驻集大小增加 256 MiB，页错误增加 65536 次。256 MiB 正好是 65536 页，每页在第一次写入时引发一次页错误。这些页不需要从磁盘读入，因此都是 minor fault。
+# - 写入 256 MiB 之后：常驻集大小增加 256 MiB，页错误增加 65536 次。256 MiB 正好是 65536 页，每页在第一次写入时引发一次页错误。
 
 ['demand-paging-run.notes.1']
-src_hash = '14e6a9b8'
+src_hash = '46e24911'
 text = '''
 
 Now the two conclusions of demand paging are tested on Linux. The program reports its memory at three moments: at the start, after malloc of 1GiB, and after writing to the first 256MiB of it.
-Each row has three numbers. virtual is the virtual memory size, taken from VmSize in /proc/self/status. resident is the resident set size, taken from VmRSS. Both sizes are rounded down to MiB. faults is the number of page faults from the start of the program to this moment, that is, the sum of ru_minflt and ru_majflt that getrusage gives.
+Each row has three numbers. virtual is the virtual memory size, taken from VmSize in /proc/self/status. resident is the resident set size, taken from VmRSS. Both sizes are rounded down to MiB. faults is the number of page faults from the start of the program to this moment, which the program reads by calling getrusage.
 Second row: after malloc, the virtual memory size goes from 2MiB to 1026MiB, an increase of 1GiB. The resident set size is still 1MiB. The number of page faults increases by only 3, which come from a few accesses by the rest of the program and are unrelated to the requested size. So malloc only records a range of virtual addresses.
-Third row: after writing 256MiB, the resident set size becomes 257MiB, and the number of page faults goes from 10 to 65546, an increase of 65536. 256MiB divided by 4KiB is exactly 65536. Each page causes one page fault when it is first written, and the handler allocates one physical page. These pages are newly requested memory whose contents need not be read from disk, so all 65536 of them are minor faults.
+Third row: after writing 256MiB, the resident set size becomes 257MiB, and the number of page faults goes from 10 to 65546, an increase of 65536. 256MiB divided by 4KiB is exactly 65536. Each page causes one page fault when it is first written, and the handler allocates one physical page.
 The 768MiB that is never written never has a physical page, and it counts toward the virtual memory size and not toward the resident set size. What Linux uses is exactly demand paging.
 All these 65536 page faults end with the allocation of a physical page.
 '''
 # src:
 #
 # 现在在Linux上检验按需页面调度的两个结论。程序在三个时刻报告自己的内存：开始时，malloc申请1GiB之后，向其中的前256MiB写入之后。
-# 每行三个数字。virtual是虚拟内存大小，取自/proc/self/status中的VmSize。resident是常驻集大小，取自VmRSS。两个大小都按MiB向下取整。faults是从程序开始到此时的页错误次数，即getrusage给出的ru_minflt与ru_majflt之和。
+# 每行三个数字。virtual是虚拟内存大小，取自/proc/self/status中的VmSize。resident是常驻集大小，取自VmRSS。两个大小都按MiB向下取整。faults是从程序开始到此时的页错误次数，程序调用getrusage读出。
 # 第二行：malloc之后虚拟内存大小从2MiB变成1026MiB，增加了1GiB。常驻集大小仍是1MiB。页错误次数只增加了3次，来自程序其余部分的少量访问，与申请的大小无关。可见malloc只是登记了一段虚拟地址。
-# 第三行：写完256MiB之后，常驻集大小变成257MiB，页错误次数从10变成65546，增加了65536次。256MiB除以4KiB正好是65536。每一页第一次被写入时引发一次页错误，处理程序分配一个物理页。这些页是新申请的内存，内容不需要从磁盘读入，所以这65536次都是minor fault。
+# 第三行：写完256MiB之后，常驻集大小变成257MiB，页错误次数从10变成65546，增加了65536次。256MiB除以4KiB正好是65536。每一页第一次被写入时引发一次页错误，处理程序分配一个物理页。
 # 没有写入的768MiB始终没有物理页，计入虚拟内存大小，不计入常驻集大小。Linux使用的正是按需页面调度。
 # 这65536次页错误都以分配物理页结束。
 
@@ -2645,28 +2551,14 @@ text = 'Virtual Memory Areas'
 # src: 虚拟内存区域
 
 ['valid-bit-zero.title']
-src_hash = '6b21fd09'
-text = 'Two kinds of pages with a valid bit of 0'
-# src: 有效位为 0 的两种页
+src_hash = 'da7d5c02'
+text = 'Observation: two kinds of pages with a valid bit of 0'
+# src: 观察：有效位为 0 的两种页
 
 ['valid-bit-zero.demo.1.name']
 src_hash = '6850ce23'
 text = 'Read the valid bits of two pages, then write one byte to each'
 # src: 读出两页的有效位，再向两页各写入一个字节
-
-['valid-bit-zero.slide.1']
-src_hash = 'f926f14d'
-text = '''
-
-- In the 1 GiB requested with `malloc`, the page in the middle has been requested but not accessed, and address 0, which a null pointer points to, has never been requested.
-- Only the kernel can access the page table, so the program reads `/proc/self/pagemap`, and the kernel looks up the page table and reports the valid bits.
-- Both pages have a valid bit of 0, so both writes cause a page fault. After the write to the requested page, its valid bit becomes 1. At the write to address 0, the process is terminated.
-'''
-# src:
-#
-# - `malloc` 申请的 1 GiB 中间的一页申请过而未访问，空指针所指的地址 0 从未申请过。
-# - 页表只有内核能访问，程序因此读取 `/proc/self/pagemap`，由内核查页表并报告有效位。
-# - 两页的有效位都为 0，因此两次写入都引发页错误。写入申请过的页之后，它的有效位变为 1。写入地址 0 时，进程被终止。
 
 ['valid-bit-zero.highlight.1']
 src_hash = '70ef2bfa'
@@ -2674,7 +2566,7 @@ text = 'The page fault handler sees a valid bit of 0. How does it tell these two
 # src: 页错误处理程序看到有效位为 0，怎样区分这两种页？
 
 ['valid-bit-zero.notes.1']
-src_hash = '1c92f4ba'
+src_hash = '31f11a8f'
 text = '''
 
 The page faults of the previous page all happen in memory that was requested. This program also writes to an address it never requested.
@@ -2684,6 +2576,7 @@ The range of addresses around address 0 may not even have a last-level page tabl
 Lines 1 and 2: both pages have a valid bit of 0. So a write to either page causes a page fault.
 Line 3: the program writes one byte to the requested page, which causes a page fault. The handler allocates a physical page and the write completes. The valid bit of this page becomes 1, and the program continues.
 Lines 4 and 5: the program prints write to NULL and then writes one byte to address 0 through the null pointer. This write also causes a page fault, and the process is terminated. The last line is printed by the shell and reports that the process was terminated by a Segmentation fault, and the number in it is the process ID. The final done line of the program is never printed.
+The figure sets the two cases side by side. On the left is a page that malloc has requested and nothing has accessed yet, written here as VP 4, and on the right is VP 0, the page that holds address 0, which a null pointer points to. The first row is the same on both sides: the process writes this page, the valid bit of the PTE is 0, and the write causes a page fault. The second row is after the write: on the left the valid bit of the PTE has become 1, the PPN points to the physical page PP 1, and the write is done. On the right the process is terminated, and the shell reports a Segmentation fault.
 At both writes the page fault handler sees a valid bit of 0, yet the outcomes differ.
 Pose the question: the page fault handler sees a valid bit of 0. How does it tell these two kinds of pages apart?
 '''
@@ -2696,6 +2589,7 @@ Pose the question: the page fault handler sees a valid bit of 0. How does it tel
 # 第1、2行：两页的有效位都是0。因此向两页写入都会引发页错误。
 # 第3行：程序向申请过的页写入一个字节，引发页错误，处理程序分配物理页，写入完成。这一页的有效位变为1，程序继续执行。
 # 第4、5行：程序打印write to NULL，然后通过空指针向地址0写入一个字节。这次写入同样引发页错误，进程被终止。最后一行由shell打印，报告进程因Segmentation fault而终止，行中的数字是进程号。程序最后的done一行没有打印出来。
+# 图中把两种情况并排画出。左边是malloc申请过、还没有访问的页，这里记作VP 4，右边是空指针所指的地址0所在的页VP 0。第一行两边相同：进程写入这一页，PTE的有效位为0，写入引发页错误。第二行是写入之后：左边PTE的有效位变为1，PPN指向物理页PP 1，写入完成。右边的进程被终止，shell报告Segmentation fault。
 # 两次写入时，页错误处理程序看到的有效位都是0，处理的结果却不同。
 # 提出问题：页错误处理程序看到有效位为0，怎样区分这两种页？
 
@@ -2705,17 +2599,17 @@ text = 'Virtual memory areas'
 # src: 虚拟内存区域（virtual memory area）
 
 ['areas.slide.1']
-src_hash = 'afe4e570'
+src_hash = 'b322062a'
 text = '''
 
 - Pages that were requested but not yet accessed and pages that may not be accessed both have a valid bit of 0, and the page table holds no information that tells them apart.
-- Therefore the kernel keeps a separate record of the layout of each process's address space. A contiguous range of virtual addresses with the same permissions and the same source is called a **virtual memory area**, for example, Linux represents a virtual memory area with a `vm_area_struct`, which records the start and end addresses (`vm_start`, `vm_end`), the permissions and whether it is shared (`vm_flags`), and the corresponding file (`vm_file`).
+- Therefore the kernel records the layout of the address space of each process: a contiguous range of virtual addresses with the same permissions and the same source is called a **virtual memory area**. Linux uses `vm_area_struct` to represent a virtual memory area, which records the start and end addresses (`vm_start`, `vm_end`) and other information.
 - "Requesting memory" means creating or extending a virtual memory area. Addresses that are in no virtual memory area may not be accessed.
 '''
 # src:
 #
 # - 申请过而未访问的页与不允许访问的页，有效位都为 0，页表中没有区分它们的信息。
-# - 因此内核为每个进程另外记录地址空间的布局。一段连续的、权限相同、来源相同的虚拟地址称为一个**虚拟内存区域**，比如 Linux 用一个 `vm_area_struct` 表示一个虚拟内存区域，记录起止地址（`vm_start`、`vm_end`）、权限与是否共享（`vm_flags`）、对应的文件（`vm_file`）。
+# - 因此内核为每个进程记录地址空间的布局：一段连续的、权限相同、来源相同的虚拟地址称为一个**虚拟内存区域**。Linux 使用 `vm_area_struct` 表示一个虚拟内存区域，记录起止地址（`vm_start`、`vm_end`）等信息。
 # - 「申请内存」就是建立或扩大一个虚拟内存区域。不在任何虚拟内存区域中的地址不允许访问。
 
 ['areas.notes.1']
@@ -2744,20 +2638,18 @@ text = 'The virtual memory areas of a process'
 # src: 一个进程的虚拟内存区域
 
 ['process-areas.slide.1']
-src_hash = '5b72dfbb'
+src_hash = '84d2d035'
 text = '''
 
-- An ordinary process on Linux usually has the virtual memory areas in the figure.
 - **Code, read-only data, initialized global variables**: the initial contents of their pages are in the program file and are read from the file at the first access. The code can be read and executed, the read-only data (for example, string constants) can only be read, and the global variables can be read and written.
 - **Uninitialized global variables, heap, stack**: the initial contents of their pages are all 0.
-- **Code and data of libraries**: each library the program uses, for example, the C library, takes several virtual memory areas, and the initial contents of their pages are in the library file.
+- **Code and data of libraries**: each library the program uses, for example, `libc`, takes several virtual memory areas, and the initial contents of their pages are in the library file.
 '''
 # src:
 #
-# - Linux 上一个普通的进程通常有图中这些虚拟内存区域。
 # - **代码、只读数据、已初始化的全局变量**：页的初始内容在程序文件中，第一次访问时从文件读入。代码可读可执行，只读数据（比如字符串常量）只读，全局变量可读可写。
 # - **未初始化的全局变量、堆、栈**：页的初始内容全为 0。
-# - **库的代码与数据**：程序使用的库，比如 C 库，各占几个虚拟内存区域，页的初始内容在库文件中。
+# - **库的代码与数据**：程序使用的库，比如 `libc`，各占几个虚拟内存区域，页的初始内容在库文件中。
 
 ['process-areas.notes.1']
 src_hash = '6493c0b6'
@@ -2787,26 +2679,26 @@ text = 'The three cases of page fault handling'
 # src: 页错误处理的三种情况
 
 ['fault-cases.slide.1']
-src_hash = '19ac3885'
-text = '- Besides the valid bit, a PTE has permission bits, for example, when the R/W bit is 0 the page is read-only. Even when the valid bit is 1, the CPU also raises a page fault when these bits do not allow the type of access.'
-# src: - 除了有效位，PTE 中还有权限位，比如 R/W 位为 0 时这一页只读。即使有效位为 1，访问的类型不被这些位允许时，CPU 同样产生页错误。
+src_hash = 'fc28b5c8'
+text = '- Besides the valid bit, a PTE has permission bits, for example, an R/W bit of 0 means that the page is read-only. Even when the valid bit is 1, the CPU also raises a page fault when these flags do not allow the type of access.'
+# src: - 除了有效位，PTE 中还有权限位，比如 R/W 位为 0 时表示这一页只读。即使有效位为 1，访问的类型不被这些 flag 允许时，CPU 同样产生页错误。
 
 ['fault-cases.slide.2']
-src_hash = '8f474be4'
+src_hash = '4fab3159'
 text = '''
 The page fault handler looks up the virtual memory area using the faulting address:
 
 1. **The address is in no virtual memory area.** This is an illegal access. The kernel sends the `SIGSEGV` signal to the process, and the process terminates.
-2. **The address is in a virtual memory area, and the type of access is not allowed by that area**, for example, a write to the virtual memory area that holds the code. The kernel also sends `SIGSEGV`.
-3. **The address is in a virtual memory area, and the access is legal.** The kernel allocates a physical page, reads in the file contents or clears the page according to the virtual memory area, sets the PTE, and returns.
+2. **The address is in a virtual memory area, but the type of access is not allowed by that area**, for example, a write to the virtual memory area that holds the code segment. In this case the kernel also sends `SIGSEGV`.
+3. **The address is in a virtual memory area, and the access is legal.** The kernel allocates a physical page, fills in some contents in advance according to the type of the virtual memory area, then sets the PTE and returns.
 '''
 # src:
 #
 # 页错误处理程序用引发页错误的地址查找虚拟内存区域：
 #
 # 1. **地址不在任何虚拟内存区域中**。这是非法访问，内核向进程发送 `SIGSEGV` 信号，进程终止。
-# 2. **地址在某个虚拟内存区域中，访问的类型不被该区域允许**，比如写入代码所在的虚拟内存区域。内核同样发送 `SIGSEGV`。
-# 3. **地址在某个虚拟内存区域中，访问合法**。内核分配一个物理页，按虚拟内存区域读入文件内容或清零，设置 PTE 后返回。
+# 2. **地址在某个虚拟内存区域中，但访问的类型不被该区域允许**，比如写入代码段所在的虚拟内存区域，此时内核同样发送 `SIGSEGV`。
+# 3. **地址在某个虚拟内存区域中，访问合法**。内核分配一个物理页，按虚拟内存区域的类型预先填入一些内容，然后设置 PTE 并返回。
 
 ['fault-cases.notes.1']
 src_hash = '4ac79126'
@@ -2975,50 +2867,33 @@ src_hash = 'e8b9535f'
 text = 'Case study: loading a model file'
 # src: 案例：模型文件的装入
 
-['mmap-model.slide.1']
-src_hash = 'e2b49929'
-text = '- A large-model inference program must load the model weights at startup, and there are two ways to write this:'
-# src: - 大模型推理程序在启动时需要装入模型的权重，此时有两种写法：
-
-['mmap-model.slide.2']
-src_hash = '7fb84eec'
-text = '''
-
-- The operating system keeps the file contents it has read from disk in memory, so a later access need not read the disk. This part of memory is called the **page cache**.
-- `read`: the kernel reads the file into the page cache and then copies it into the buffer that `weights` points to. The weights exist twice in memory, and every load copies the whole file.
-- `mmap`: when an access to `weights[k]` causes a page fault, the kernel makes the PTE point to the physical page in the page cache, without copying. When the weights are already in the page cache, loading does not read the disk. llama.cpp therefore switched to `mmap`, and loading became 10 to 100 times faster.
-'''
-# src:
-#
-# - 操作系统把从磁盘读入的文件内容保存在内存中，再次访问时不必读磁盘，这部分内存称为**页缓存**（page cache）。
-# - `read`：内核把文件读入页缓存，再复制到 `weights` 指向的缓冲区。权重在内存中有两份，每次装入都要复制整个文件。
-# - `mmap`：访问 `weights[k]` 引发页错误时，内核让 PTE 指向页缓存中的物理页，不复制。权重已在页缓存中时，装入不读磁盘。llama.cpp 因此改用 `mmap`，装入快了 10 到 100 倍。
-
-['mmap-model.image.1.footnote.1']
+['mmap-model.image.2.footnote.1']
 src_hash = '455c56f1'
 text = 'Screenshot: llama.cpp pull request #613 Make loading weights 10-100x faster (merged on March 30, 2023): https://github.com/ggml-org/llama.cpp/pull/613'
 # src: 截图：llama.cpp 的合并请求 #613 Make loading weights 10-100x faster（2023 年 3 月 30 日合并）：https://github.com/ggml-org/llama.cpp/pull/613
 
 ['mmap-model.notes.1']
-src_hash = 'e6a6b3bc'
+src_hash = '2d4a5549'
 text = '''
 
-The question left by the previous page is how accessing a file with mmap differs from reading it in with read. Here is a practical example: a large-model inference program must load the model weights at startup, and the weight file is several GB to tens of GB.
-First, a concept. The operating system keeps the file contents it has read from disk in memory, so that when the same file is accessed again the disk need not be read again. This part of memory is called the page cache. When memory is plentiful, the file contents a program has read stay in the page cache after the program exits, and programs that run later can use them directly.
-With read: first malloc a buffer as large as the file, then call read. The kernel reads the file into the page cache and then copies the contents into the program's buffer. The weights exist twice in memory, once in the page cache and once in the buffer. Every startup copies the whole file once, and copying several GB takes considerable time.
-With mmap: mmap only creates a virtual memory area and returns. When the program accesses weights[k], a page fault occurs, and the page fault handler makes the PTE point to the physical page that holds this page in the page cache, first reading the page from disk when it is not in the page cache. The weights are not copied and exist only once in memory.
-Therefore, when the weights are already in the page cache, for example, when the inference program runs again, loading with mmap neither reads the disk nor copies. The first load after boot still has to read the weights from disk, which also takes time.
-In March 2023, llama.cpp merged this change. A pull request is a set of changes submitted to a code repository, which the maintainers review and then merge. The figure is a screenshot of the page of pull request 613. Its title is Make loading weights 10-100x faster, that is, loading the weights became 10 to 100 times faster, and the purple Merged shows that it was merged on March 30, 2023. The author's article states that loading became about 100 times faster on Linux and about 10 times faster on Windows and macOS, and that the memory used was halved. The change did not alter the computation of inference. It altered the way the weights are loaded, and for this it adjusted the file format so that the weights can be mapped directly.
+The question left by the previous page is how accessing a file with mmap differs from reading it in with read. Here is a practical example: a large-model inference program must load the model weights at startup, and the weight file is several GB to tens of GB. The two ways of writing this are at the top.
+First, a concept. The operating system keeps the file contents it has read from disk in memory, so that when the same file is accessed again the disk need not be read again. This part of memory is called the page cache. The page cache is the kernel's memory. When memory is plentiful, the file contents a program has read stay in the page cache after the program exits, and programs that run later can use them directly.
+The two boxes of the figure draw the same 3 pages of a file, and on both sides the kernel reads the file from disk into the page cache.
+On the left is read: first malloc a buffer as large as the file, then call read. The kernel reads the file into the page cache and then copies the contents into the buffer. The buffer is the process's memory and also occupies physical pages. The 3 virtual pages of weights point to the 3 physical pages of the buffer. The file contents exist twice in physical memory, once in the page cache and once in the buffer, and take 6 physical pages in total.
+On the right is mmap: mmap only creates a virtual memory area and returns. When the program accesses weights[k], a page fault occurs, and the page fault handler makes the PTE point to the physical page that holds this page in the page cache, first reading the page from disk when it is not in the page cache. So the virtual pages of weights point directly to the physical pages in the page cache. The file contents exist only once in physical memory and take 3 physical pages in total. The 3 physical pages that correspond to the buffer on the left remain free.
+The loading time differs as well. At the first load after boot, both ways must read the whole file from disk, and mmap is no faster. At later loads, the file contents are already in the page cache, and loading with mmap neither copies nor reads the disk. Loading with read copies the whole file every time. When memory is short, the copy that read makes occupies physical memory, so the kernel evicts some pages from the page cache, and the next load has to read the disk again. With mmap the file contents exist only once, and the pages in the page cache can stay in memory.
+In March 2023, llama.cpp merged this change. A pull request is a set of changes submitted to a code repository, which the maintainers review and then merge. The screenshot shows the page of pull request 613. Its title is Make loading weights 10-100x faster, that is, loading the weights became 10 to 100 times faster, and the purple Merged shows that it was merged on March 30, 2023. This factor refers to the loads after the first. The author's article states that loading became about 100 times faster on Linux and about 10 times faster on Windows and macOS, and that the memory used was halved. The change alters only the way the weights are loaded, and for this it adjusted the file format so that the weights can be mapped directly.
 The flags in the code are MAP_SHARED, whose meaning is explained on the next page, and the weights here are only read. The PTEs point to physical pages in the page cache. In general, several processes can map the same file. Can the other processes then see what one process writes?
 '''
 # src:
 #
-# 上一页留下的问题是用mmap访问文件与用read读入相比有什么不同。下面看一个实际的例子：大模型推理程序在启动时需要装入模型的权重，权重文件有几个GB到几十个GB。
-# 先说明一个概念。操作系统把从磁盘读入的文件内容保存在内存中，同一个文件再次被访问时不必再读磁盘，这部分内存称为页缓存。内存充足时，程序退出后，它读过的文件内容仍留在页缓存中，以后运行的程序可以直接使用。
-# 用read：先malloc一块与文件一样大的缓冲区，再调用read。内核把文件读入页缓存，再把内容复制到程序的缓冲区。权重在内存中有两份，一份在页缓存中，一份在缓冲区中。每次启动都要把整个文件复制一遍，几个GB的复制需要不少时间。
-# 用mmap：mmap只建立一个虚拟内存区域就返回。程序访问weights[k]时引发页错误，页错误处理程序让PTE指向页缓存中这一页所在的物理页，这一页不在页缓存中时先从磁盘读入。权重不被复制，在内存中只有一份。
-# 因此权重已在页缓存中时，比如再次运行推理程序，用mmap装入既不读磁盘，也不复制。开机后第一次装入仍要从磁盘读入权重，同样需要时间。
-# 2023年3月，llama.cpp合并了这个改动。合并请求是向一个代码仓库提交的一组修改，由维护者审核后合并。图是编号613的合并请求页面的截图，标题是Make loading weights 10-100x faster，意思是权重的装入快了10到100倍，紫色的Merged表示它已在2023年3月30日合并。作者的文章说明，在Linux上装入快了约100倍，在Windows与macOS上约10倍，占用的内存减少一半。这次改动没有改变推理的计算，它改变的是权重的装入方式，为此调整了文件的格式，使权重可以直接映射。
+# 上一页留下的问题是用mmap访问文件与用read读入相比有什么不同。下面看一个实际的例子：大模型推理程序在启动时需要装入模型的权重，权重文件有几个GB到几十个GB。上方是两种写法。
+# 先说明一个概念。操作系统把从磁盘读入的文件内容保存在内存中，同一个文件再次被访问时不必再读磁盘，这部分内存称为页缓存。页缓存是内核的内存。内存充足时，程序退出后，它读过的文件内容仍留在页缓存中，以后运行的程序可以直接使用。
+# 图中左右两个框画同一个文件的3页，两边都由内核把文件从磁盘读入页缓存。
+# 左边是read：先malloc一块与文件一样大的缓冲区，再调用read。内核把文件读入页缓存，再把内容复制到缓冲区。缓冲区是进程的内存，同样占用物理页。weights所在的3个虚拟页指向缓冲区的3个物理页。文件的内容在物理内存中有两份，一份在页缓存中，一份在缓冲区中，共占6个物理页。
+# 右边是mmap：mmap只建立一个虚拟内存区域就返回。程序访问weights[k]时引发页错误，页错误处理程序让PTE指向页缓存中这一页所在的物理页，这一页不在页缓存中时先从磁盘读入。因此weights所在的虚拟页直接指向页缓存中的物理页，文件的内容在物理内存中只有一份，共占3个物理页。与左边缓冲区对应的3个物理页仍然空闲。
+# 装入的时间也不同。开机后第一次装入时，两种写法都要从磁盘读入整个文件，mmap并不更快。之后再装入时，文件的内容已在页缓存中，用mmap装入既不复制，也不读磁盘。用read装入每次都要把整个文件复制一遍。内存紧张时，read复制出的一份占用物理内存，内核因此从页缓存中清除一部分页，下次装入又要读磁盘。用mmap时文件的内容只有一份，页缓存中的页可以留在内存中。
+# 2023年3月，llama.cpp合并了这个改动。合并请求是向一个代码仓库提交的一组修改，由维护者审核后合并。截图是编号613的合并请求页面，标题是Make loading weights 10-100x faster，意思是权重的装入快了10到100倍，紫色的Merged表示它已在2023年3月30日合并。这个倍数指的是第一次之后的装入。作者的文章说明，在Linux上装入快了约100倍，在Windows与macOS上约10倍，占用的内存减少一半。这次改动只改变权重的装入方式，为此调整了文件的格式，使权重可以直接映射。
 # 代码中flags取MAP_SHARED，它的含义下一页说明，这里的权重只被读取。PTE指向的是页缓存中的物理页。一般地，多个进程可以映射同一个文件，这时一个进程写入的内容，其他进程能看到吗？
 
 ['private-naive.title']
@@ -3075,36 +2950,40 @@ text = 'Copy-on-write'
 # src: 写时复制（copy-on-write）
 
 ['private-cow.slide.1']
-src_hash = '9a5dfc67'
+src_hash = '85f8df79'
 text = '''
 
 - The copy of a private mapping can be postponed until a write happens. This is called **copy-on-write**.
 - A private mapping also shares physical pages at first, and the PTEs are marked read-only.
-- When a process writes a shared page, its PTE is read-only, so a page fault occurs. The page fault handler finds that the virtual memory area of this page allows writing, so it copies the page, points the PTE of that process to the copy and allows writing. The instruction is executed again and writes to the copy.
+- When a process writes a shared page, its PTE is read-only, so a page fault occurs. The page fault handler finds that the virtual memory area of this page allows writing, so it copies the page, points the PTE of that process to the copy and allows writing.
 '''
 # src:
 #
 # - 私有映射的复制可以推迟到写入时进行，称为**写时复制**。
 # - 私有映射起初也共享物理页，PTE 标为只读。
-# - 一个进程写入共享的页时，PTE 只读，因此引发页错误。页错误处理程序查到这一页所在的虚拟内存区域允许写，于是复制这一页，让该进程的 PTE 指向副本并允许写。指令重新执行后写入副本。
+# - 一个进程写入共享的页时，PTE 只读，因此引发页错误。页错误处理程序查到这一页所在的虚拟内存区域允许写，于是复制这一页，让该进程的 PTE 指向副本并允许写。
 
 ['private-cow.notes.1']
-src_hash = 'ec7c5993'
+src_hash = 'b7ee7ef5'
 text = '''
 
 The question of the previous page is whether a private mapping has an implementation with a smaller cost. The approach of the previous page copies as soon as the mapping is created, but the copy can in fact be postponed until a write actually happens. This is called copy-on-write, and it follows the same idea as demand paging.
-Frame 1: two processes map the same file privately. At first the PTEs of the two page tables point to the same set of physical pages, and R/W is 0 in both, so they are read-only. Reads proceed normally, and both processes read the same contents.
-Frame 2: process 2 wants to write VP 1. The PTE is read-only, so the MMU rejects this write, and a page fault is raised.
-Frame 3: the page fault handler looks up the virtual memory area of this page and finds that the area allows writing and is a private mapping, so it determines that this page fault is caused by copy-on-write. It allocates a new physical page, PP 7, copies the contents of PP 6 into it, points the PTE of process 2 to PP 7, and sets R/W to 1. After the return the write instruction is re-executed and writes to process 2's own copy. The page of process 1 does not change.
+From left to right the figure shows the virtual address space of process 1, the page table of process 1, physical memory, the page table of process 2 and the virtual address space of process 2. Each process has a virtual memory area that maps the same file privately. The area holds the two pages VP 0 and VP 1, marked by a frame in the figure, and its permission is readable and writable. Each PTE is drawn in the same row as its virtual page.
+Frame 1: in both page tables the PTE of VP 0 points to PP 5 and the PTE of VP 1 points to PP 6. PP 5 and PP 6 hold the contents of pages 0 and 1 of the file, and the two processes share them. R/W is 0 in all the PTEs, so they are read-only. In both processes this virtual memory area allows writes, but the R/W of the PTEs is 0. Reads proceed normally, and both processes read the same contents.
+Frame 2: process 2 writes VP 1. The R/W of the PTE is 0, so the MMU rejects this write, and a page fault is raised.
+Frame 3: the page fault handler looks up the virtual memory area of this page and finds that the area is readable and writable and is a private mapping, so it determines that this page fault is caused by copy-on-write.
+Frame 4: the handler allocates the free physical page PP 7, copies the contents of PP 6 into it, points the PTE of VP 1 in process 2 to PP 7, and sets R/W to 1. After the return the write instruction is re-executed and writes to process 2's own copy. The page table of process 1 does not change and still points to PP 6.
 Only the pages that are written are copied, and the other pages stay shared. This is another use of case 3 of page fault handling.
 So far, demand paging, mmap and copy-on-write use the same mechanism: the PTE is made invalid or read-only, and when an access happens the page fault handler allocates a physical page, reads in its contents or copies a page.
 '''
 # src:
 # 
 # 上一页的问题是私有映射有没有开销更小的实现方式。上一页的做法在建立映射时就复制，复制其实可以推迟到真正写入的时候，这种做法称为写时复制，思路与按需页面调度相同。
-# 第1帧：两个进程以私有方式映射同一个文件。起初两张页表的PTE指向同一组物理页，而且R/W都是0，只读。读操作正常进行，两个进程读到同样的内容。
-# 第2帧：进程2要写VP 1。PTE是只读的，因此MMU拒绝这次写入，产生页错误。
-# 第3帧：页错误处理程序查找这一页所在的虚拟内存区域，发现该区域允许写，并且是私有映射，于是判定这次页错误由写时复制引起。它分配一个新的物理页PP 7，把PP 6的内容复制过去，让进程2的PTE指向PP 7，R/W置1。返回后写指令重新执行，写到的是进程2自己的副本。进程1的页没有变化。
+# 图中从左到右是进程1的虚拟地址空间、进程1的页表、物理内存、进程2的页表、进程2的虚拟地址空间。两个进程各有一个虚拟内存区域，以私有方式映射同一个文件，区域中是VP 0与VP 1两页，图中用方框标出，区域的权限是可读可写。每个PTE与它的虚拟页画在同一行。
+# 第1帧：两张页表中VP 0的PTE都指向PP 5，VP 1的PTE都指向PP 6，PP 5与PP 6中是文件第0页与第1页的内容，两个进程共享。PTE的R/W都是0，只读。两个进程的这段虚拟内存区域都允许写，但PTE的R/W为0。读操作正常进行，两个进程读到同样的内容。
+# 第2帧：进程2写VP 1。PTE的R/W为0，因此MMU拒绝这次写入，产生页错误。
+# 第3帧：页错误处理程序查找这一页所在的虚拟内存区域，发现该区域可读可写，并且是私有映射，于是判定这次页错误由写时复制引起。
+# 第4帧：处理程序分配一个空闲的物理页PP 7，把PP 6的内容复制过去，让进程2中VP 1的PTE指向PP 7，R/W置1。返回后写指令重新执行，写到的是进程2自己的副本。进程1的页表没有变化，仍然指向PP 6。
 # 只有被写入的页才复制，其余的页一直共享。这是页错误处理第三种情况的又一种用法。
 # 到这里，按需页面调度、mmap与写时复制用的是同一个机制：让PTE无效或只读，访问发生时由页错误处理程序分配物理页、读入内容或复制一页。
 
@@ -3220,17 +3099,17 @@ text = 'Exercise: the number of page faults one instruction causes'
 # src: 练习：一条指令引发的页错误次数
 
 ['ex-fault.slide.1']
-src_hash = '22acd363'
+src_hash = '21c2799d'
 text = '''
 
-- The page size is 4 KB. `movsq` is a 2-byte instruction that reads 8 bytes from the address `%rsi` points to and writes them to the address `%rdi` points to.
-- The 2 bytes of the instruction, the 8 bytes read and the 8 bytes written can all cross a page boundary. Every page this instruction accesses is in a virtual memory area that allows this kind of access, and all their PTEs have a valid bit of 0.
+- The page size is 4 KB, and `movsq (%rsi), (%rdi)` is a 2-byte instruction.
+- Assume that whenever the instruction accesses memory, every page it accesses is in a virtual memory area that allows this kind of access.
 - At most how many page faults can executing this instruction cause?
 '''
 # src:
 #
-# - 页的大小为 4 KB。`movsq` 是一条 2 个字节的指令，它从 `%rsi` 所指的地址读出 8 个字节，写到 `%rdi` 所指的地址。
-# - 指令的 2 个字节、读出的 8 个字节与写入的 8 个字节都可以跨越页的边界。这条指令访问的每一页都在允许这种访问的虚拟内存区域中，PTE 的有效位都为 0。
+# - 已知页的大小为 4 KB，`movsq (%rsi), (%rdi)` 是一条 2 个字节的指令。
+# - 假设指令触发访存时，访问的每一页都在允许这种访问的虚拟内存区域中。
 # - 执行这条指令，最多引发多少次页错误？
 
 ['ex-fault.notes.1']
@@ -3249,17 +3128,17 @@ text = 'Answer: the number of page faults one instruction causes'
 # src: 答案：一条指令引发的页错误次数
 
 ['ex-fault-answer.slide.1']
-src_hash = '22acd363'
+src_hash = '21c2799d'
 text = '''
 
-- The page size is 4 KB. `movsq` is a 2-byte instruction that reads 8 bytes from the address `%rsi` points to and writes them to the address `%rdi` points to.
-- The 2 bytes of the instruction, the 8 bytes read and the 8 bytes written can all cross a page boundary. Every page this instruction accesses is in a virtual memory area that allows this kind of access, and all their PTEs have a valid bit of 0.
+- The page size is 4 KB, and `movsq (%rsi), (%rdi)` is a 2-byte instruction.
+- Assume that whenever the instruction accesses memory, every page it accesses is in a virtual memory area that allows this kind of access.
 - At most how many page faults can executing this instruction cause?
 '''
 # src:
 #
-# - 页的大小为 4 KB。`movsq` 是一条 2 个字节的指令，它从 `%rsi` 所指的地址读出 8 个字节，写到 `%rdi` 所指的地址。
-# - 指令的 2 个字节、读出的 8 个字节与写入的 8 个字节都可以跨越页的边界。这条指令访问的每一页都在允许这种访问的虚拟内存区域中，PTE 的有效位都为 0。
+# - 已知页的大小为 4 KB，`movsq (%rsi), (%rdi)` 是一条 2 个字节的指令。
+# - 假设指令触发访存时，访问的每一页都在允许这种访问的虚拟内存区域中。
 # - 执行这条指令，最多引发多少次页错误？
 
 ['ex-fault-answer.slide.2']
@@ -3558,11 +3437,11 @@ text = 'Can a physical page be obtained while affecting the running processes as
 # src: 能否在尽可能不影响进程运行的情况下得到一个物理页？
 
 ['memory-exhausted.notes.1']
-src_hash = '7b836368'
+src_hash = '72361147'
 text = '''
 While they run, programs keep requesting memory. Under demand paging a request only creates a virtual memory area, and each page is given a physical page by the page fault handler on its first access.
 Demand paging allocates a physical page only when it is accessed, so the operating system can accept requests that exceed the total amount of physical memory. When the processes actually access more and more pages, the physical pages run out.
-In the figure, physical memory has only 4 physical pages, and all of them are allocated: VP 0, VP 1, VP 2 and VP 4 each occupy one. The process accesses VP 3, whose PTE is invalid, and a page fault occurs. The page fault handler must allocate a physical page for VP 3, but no free physical page is left.
+From left to right, the figure shows the virtual address space of the process, the page table and physical memory. Physical memory has only 4 physical pages, and all of them are allocated: VP 0 to VP 3 each occupy one, and their PTEs have a valid bit of 1 and point to their physical pages. The process accesses VP 4 for the first time. Its PTE has a valid bit of 0, and a page fault occurs. The page fault handler must allocate a physical page for VP 4, but no free physical page is left.
 The simplest handling is to let the allocation fail and terminate the process, and the computation the process has already done is lost with it.
 The question: can a physical page be obtained while affecting the running processes as little as possible?
 '''
@@ -3570,7 +3449,7 @@ The question: can a physical page be obtained while affecting the running proces
 #
 # 程序在运行中不断申请内存。按需页面调度下，申请时只建立虚拟内存区域，每一页在第一次访问时由页错误处理程序分配一个物理页。
 # 按需页面调度只在访问时分配物理页，所以操作系统可以接受超过物理内存总量的申请。各进程实际访问的页增多时，物理页就会用完。
-# 图中物理内存只有4个物理页，都已经分配：VP 0、VP 1、VP 2、VP 4各占一个。进程访问VP 3，它的PTE无效，发生页错误。页错误处理程序要为VP 3分配一个物理页，而空闲的物理页已经没有了。
+# 图中从左到右是进程的虚拟地址空间、页表和物理内存。物理内存只有4个物理页，都已经分配：VP 0到VP 3各占一个，它们的PTE有效位为1，指向各自的物理页。进程第一次访问VP 4，它的PTE有效位为0，发生页错误。页错误处理程序要为VP 4分配一个物理页，而空闲的物理页已经没有了。
 # 最简单的处理是分配失败，把进程终止，进程已经完成的计算随之丢失。
 # 提出问题：能否在尽可能不影响进程运行的情况下得到一个物理页？
 
@@ -3580,9 +3459,16 @@ text = 'Swapping'
 # src: 换页（swapping）
 
 ['swapping.slide.1']
-src_hash = '69823254'
-text = '- Some of the pages already allocated are not being accessed at this moment. The kernel saves the contents of one of them to disk and frees its physical page.'
-# src: - 已经分配的页中，有一部分此刻没有被访问。内核把其中一页的内容保存到磁盘，空出它的物理页。
+src_hash = '102a78d2'
+text = '''
+
+- Some of the pages already allocated are not being accessed at this moment.
+- The kernel saves the contents of some of these pages to disk, which frees their physical pages.
+'''
+# src:
+#
+# - 已经分配的页中，有一部分此刻没有被访问。
+# - 内核把其中一些页的内容保存到磁盘，空出它们的物理页。
 
 ['swapping.slide.2']
 src_hash = 'b5819c96'
@@ -3590,25 +3476,33 @@ text = '- This process is called **swapping** or **paging**: writing to disk is 
 # src: - 这个过程称为**换页**：写到磁盘称为换出，读回称为换入。被换出的页再次被访问时引发页错误，内核把它从磁盘读回。磁盘上保存这些页的空间称为**交换空间**（swap）。
 
 ['swapping.notes.1']
-src_hash = '4360e1f8'
+src_hash = '3eb48c7d'
 text = '''
 
-Some of the pages already allocated in memory are not being accessed at this moment. The kernel can save the contents of one of them to disk temporarily to free its physical page.
-Frame 1: physical memory is full. The process accesses VP 3, whose PTE is invalid, and a page fault occurs.
-Frame 2: the kernel selects the physical page holding VP 1 for eviction, and the selected page is called the victim page. The kernel writes the contents of this page to disk, changes the PTE of VP 1 to invalid, and records where the contents are on disk. PP 1 becomes free.
-Frame 3: the freed physical page is used to hold the contents of VP 3, and the PTE of VP 3 points to it. This physical page is framed in the figure. After the return, the instruction is executed again.
-When the process later accesses VP 1, a page fault occurs again, and the kernel reads the page back from disk in the same way. When the valid bit of the PTE is 0, the contents of this page may therefore also be on disk.
+Some of the pages already allocated in memory are not being accessed at this moment. The kernel can save the contents of some of them to disk temporarily to free their physical pages. Which pages to swap out is discussed in the following pages.
+From left to right, the figure shows the virtual address space of the process, the page table, physical memory and the swap space on disk. The figure draws 3 blocks of the swap space, and each block holds the contents of one page. The cells with a heavy border are the ones the frame changes.
+Frame 1: physical memory is full. The process accesses VP 4 for the first time. Its PTE has a valid bit of 0, and a page fault occurs.
+Frame 2: the kernel selects the physical page holding VP 1 for eviction, and the selected page is called the victim page. The kernel writes the contents of this page out to block 0 of the swap space, changes the valid bit in the PTE of VP 1 to 0, and records in the PTE where the contents are on disk, namely block 0 of the swap space. PP 1 becomes free.
+Frame 3: the freed PP 1 is allocated to VP 4. The valid bit in the PTE of VP 4 becomes 1, and the PTE points to PP 1. VP 4 is accessed for the first time, so the swap space holds none of its contents, and this frame therefore has no disk read. After the handler returns, the instruction that accessed VP 4 is executed again.
+Frame 4: the process accesses VP 1 again. Its PTE has a valid bit of 0, and a page fault occurs. Physical memory is still full.
+Frame 5: the kernel selects another victim page, here VP 2. Its contents are written out to block 1 of the swap space, the valid bit in the PTE of VP 2 becomes 0, and the PTE records block 1 of the swap space. PP 2 becomes free.
+Frame 6: the PTE of VP 1 records that its contents are in block 0 of the swap space. The handler reads block 0 back into the freed PP 2, the valid bit in the PTE of VP 1 becomes 1, and the PTE points to PP 2. After the handler returns, the instruction that accessed VP 1 is executed again and reads the contents the page had before it was swapped out.
+Therefore, when the valid bit of a PTE is 0, the contents of the page may be on disk, and the PTE records where.
 The disk space dedicated to holding these pages is called swap space. The process is called swapping or paging, writing to disk is called swapping out, and reading back into memory is called swapping in.
 The PTE has a dirty bit D, which the MMU sets to 1 after the page is written. If the victim page comes from a file and has not been written since it was brought in, that is, its D bit is 0, the file on disk already holds its contents, and the page can simply be discarded.
 Swapping out and swapping in both read or write the disk, and the disk is far slower than memory. The next page computes the cost of swapping.
 '''
 # src:
 # 
-# 内存中已经分配的页，有一部分此刻没有被访问。内核可以把其中一页的内容暂时保存到磁盘，空出它的物理页。
-# 第1帧：物理内存已满。进程访问VP 3，它的PTE无效，引发页错误。
-# 第2帧：内核选择VP 1所在的物理页换出，被选中的页称为牺牲页。内核把这一页的内容写到磁盘，把VP 1的PTE改为无效，并记下内容在磁盘上的位置。PP 1空出。
-# 第3帧：空出的物理页用来存放VP 3的内容，VP 3的PTE指向它，图中加框的是这个物理页。返回后指令重新执行。
-# 以后进程再访问VP 1时又会引发页错误，内核用同样的办法把它从磁盘读回来。PTE的有效位为0时，这一页的内容因此也可能在磁盘上。
+# 内存中已经分配的页，有一部分此刻没有被访问。内核可以把其中一些页的内容暂时保存到磁盘，空出它们的物理页。换出哪些页，后面几页讨论。
+# 图中从左到右是进程的虚拟地址空间、页表、物理内存和磁盘上的交换空间。交换空间画了3块，每块保存一页的内容。图中加框的是这一帧改变的格子。
+# 第1帧：物理内存已满。进程第一次访问VP 4，它的PTE有效位为0，引发页错误。
+# 第2帧：内核选择VP 1所在的物理页换出，被选中的页称为牺牲页。内核把这一页的内容写出到交换空间第0块，把VP 1的PTE的有效位改为0，并在PTE中记下内容在磁盘上的位置，也就是交换空间第0块。PP 1空出。
+# 第3帧：空出的PP 1分配给VP 4，VP 4的PTE有效位改为1，指向PP 1。VP 4是第一次被访问，交换空间中没有它的内容，因此这一帧没有读磁盘的操作。处理程序返回后，访问VP 4的指令重新执行。
+# 第4帧：进程再次访问VP 1。它的PTE有效位为0，引发页错误。物理内存仍然已满。
+# 第5帧：内核再选择一个牺牲页，这里是VP 2。它的内容写出到交换空间第1块，VP 2的PTE的有效位改为0，并记下交换空间第1块。PP 2空出。
+# 第6帧：VP 1的PTE记着它的内容在交换空间第0块。处理程序把第0块读回到空出的PP 2，VP 1的PTE有效位改为1，指向PP 2。处理程序返回后，访问VP 1的指令重新执行，读到的是换出之前的内容。
+# 因此PTE的有效位为0时，这一页的内容可能在磁盘上，PTE中记着它的位置。
 # 磁盘上专门用来保存这些页的空间称为交换空间。这个过程称为换页，写到磁盘称为换出，读回内存称为换入。
 # PTE中有一个脏位D，这一页被写入后由MMU置1。如果牺牲页来自文件，并且调入之后没有被写过，也就是D位为0，磁盘上的文件里已经有它的内容，直接丢弃即可。
 # 换出与换入都要读写磁盘，磁盘比内存慢得多。下一页计算换页的代价。
@@ -3619,43 +3513,43 @@ text = 'Cost of paging'
 # src: 换页的代价
 
 ['swap-cost.slide.1']
-src_hash = '621b8964'
+src_hash = '979ebd97'
 text = '''
 
 - One memory access takes about 100 ns. Reading one page from disk takes about 10 ms on a hard disk drive and about 0.1 ms on a solid-state drive, five and three orders of magnitude slower than a memory access.
-- A page that has been swapped out causes a page fault when it is accessed again, and it is read back from disk. Even a small fraction of such accesses increases the average memory access time greatly, for example, with a hard disk drive, when one access in a thousand reads the disk, the average memory access time grows by about two orders of magnitude.
+- A page that has been swapped out causes a page fault when it is accessed again, and it is read back from disk. Even a small fraction of such accesses increases the average memory access latency greatly.
 - Therefore the memory accesses that need a disk read must be extremely few.
 '''
 # src:
-# 
+#
 # - 访问一次内存约 100 ns。从磁盘读入一页，机械硬盘约 10 ms，固态硬盘约 0.1 ms，分别比访问内存慢五个和三个数量级。
-# - 被换出的页再次被访问时引发页错误，要从磁盘读回。这样的访存即使比例很小，也会使平均访存时间大幅增加，比如读机械硬盘时，千分之一的访存读磁盘就使平均访存时间增加约两个数量级。
+# - 被换出的页再次被访问时引发页错误，要从磁盘读回。这样的访存即使比例很小，也会使平均访存时延大幅增加。
 # - 因此需要读磁盘的访存必须极少。
 
 ['swap-cost.highlight.1']
-src_hash = 'ac5a8837'
-text = 'Which page should be evicted so that later page faults are fewest?'
-# src: 应当换出哪一页，才能使以后的页错误最少？
+src_hash = '31aff079'
+text = 'Which page should be evicted to keep the average memory access latency as low as possible?'
+# src: 应当换出哪一页，才能尽可能降低平均访存时延？
 
 ['swap-cost.notes.1']
-src_hash = 'e91abf58'
+src_hash = 'ba55614b'
 text = '''
 
 Paging lets a program run when physical memory is insufficient, at the cost of speed.
 One memory access takes about 100 nanoseconds. Reading one page from disk takes about 10 milliseconds on a hard disk drive and about 0.1 milliseconds on a solid-state drive, which are one hundred thousand times and one thousand times the memory access time, that is, five and three orders of magnitude slower.
-A page that has been swapped out causes a page fault when it is accessed again, and it is read back from disk. Even a small fraction of such accesses increases the average memory access time greatly. For example, with a hard disk drive, when one access in a thousand reads the disk, each memory access takes about 10 microseconds more on average, about one hundred times a memory access, and the average memory access time is dominated by the disk reads.
-The figure draws the average memory access time of three cases on a linear horizontal axis: orange is the time of the memory access, grey is the time of the disk reads averaged over every memory access. The three bars are about 0.1, 0.2 and 10.1 microseconds, and the first is about one hundredth as long as the last.
+A page that has been swapped out causes a page fault when it is accessed again, and it is read back from disk. Even a small fraction of such accesses increases the average memory access latency greatly. For example, with a hard disk drive, when 0.1% of the accesses read the disk, each memory access takes about 10 microseconds more on average, about one hundred times a memory access, and the average memory access latency is dominated by the disk reads.
+The figure draws the average memory access latency of three cases on a linear horizontal axis: in the first row every access goes to physical memory only, in the second row 1% of the accesses go to the solid-state drive, and in the third row 0.1% of the accesses go to the hard disk drive. Orange is the time of the memory access, grey is the time of the disk reads averaged over every memory access. The three bars are about 0.1, 1.1 and 10.1 microseconds, and the first is about one hundredth as long as the last. With a solid-state drive, when 1% of the accesses read the disk, the average memory access latency is already about 11 times that of memory accesses alone.
 The memory accesses that need a read from disk must therefore be very few. When a page is accessed again after it has been evicted, there is one page fault and one disk read. The sooner evicted pages are accessed again, the more such memory accesses there are.
-Pose the question: which page should be evicted so that later page faults are fewest?
+Pose the question: which page should be evicted to keep the average memory access latency as low as possible?
 '''
 # src:
 # 
 # 换页让程序在物理内存不够时还能运行，代价是速度。
 # 内存访问一次大约100纳秒。从磁盘读一页，机械硬盘大约10毫秒，固态硬盘大约0.1毫秒，分别是内存的十万倍和一千倍，也就是慢五个和三个数量级。
-# 被换出的页再次被访问时引发页错误，要从磁盘读回。这样的访存即使比例很小，平均访存时间也会大幅增加。比如读机械硬盘时，千分之一的访存读磁盘，平均每次访存多出约10微秒，是访问内存的约一百倍，平均访存时间主要由读磁盘决定。
-# 图在线性的横轴上画出三种情形的平均访存时间，橙色是访问内存的时间，灰色是读磁盘平均到每次访存的时间。三根柱依次约为0.1、0.2与10.1微秒，第一根的长度约为最后一根的百分之一。
+# 被换出的页再次被访问时引发页错误，要从磁盘读回。这样的访存即使比例很小，平均访存时延也会大幅增加。比如读机械硬盘时，0.1%的访存读磁盘，平均每次访存多出约10微秒，是访问内存的约一百倍，平均访存时延主要由读磁盘决定。
+# 图在线性的横轴上画出三种情形的平均访存时延：第一行是所有访存仅访问物理内存，第二行是其中1%的访存访问固态硬盘，第三行是其中0.1%的访存访问机械硬盘。橙色是访问内存的时间，灰色是读磁盘平均到每次访存的时间。三根柱依次约为0.1、1.1与10.1微秒，第一根的长度约为最后一根的百分之一。读固态硬盘时，1%的访存读磁盘，平均访存时延就是只访问内存时的约11倍。
 # 所以需要从磁盘读入的访存必须极少。一个页被换出后再次被访问，就是一次页错误和一次读磁盘。被换出的页越早被再次访问，这样的访存就越多。
-# 提出问题：应当换出哪一页，才能使以后的页错误最少？
+# 提出问题：应当换出哪一页，才能尽可能降低平均访存时延？
 
 ['section.replacement-section.title']
 src_hash = 'd081e0f6'
@@ -3685,10 +3579,10 @@ text = '- 6 page faults, and no policy has fewer. The optimal policy needs to kn
 # src: - 共发生 6 次页错误，任何策略都不会更少。最优策略需要知道未来的访问，因此无法实现，用作衡量其他策略的标准。
 
 ['policy-opt.notes.1']
-src_hash = 'dca6d907'
+src_hash = 'ab20da58'
 text = '''
 
-The question of the previous page is which page to evict so that later page faults are fewest. First consider the ideal case. If all future accesses are known, evicting the page whose next access is the latest each time gives the fewest page faults. This policy was proposed by Belady in 1966 and is called the optimal policy, written OPT or MIN.
+The question of the previous page is which page to evict to keep the average memory access latency as low as possible. The average memory access latency is dominated by the accesses that read the disk, and each time an evicted page is accessed again it causes one page fault and one disk read, so later page faults should be as few as possible. First consider the ideal case. If all future accesses are known, evicting the page whose next access is the latest each time gives the fewest page faults. This policy was proposed by Belady in 1966 and is called the optimal policy, written OPT or MIN.
 Trace a concrete sequence. The process has only 3 physical pages and accesses virtual pages 3, 2, 3, 1, 4, 3, 5, 4, 2, 3, 4, 3 in turn. Each column of the table shows the contents of the 3 physical pages after one access: a red cell is the page brought in by this page fault, and a green cell is the page that is hit. The crosses in the page fault row mark the accesses that cause a page fault, and the bottom row is the evicted page.
 Frame 1: the first 4 accesses. 3, 2 and 1 are brought in one after another, each causing a page fault, and the second access to 3 in between is a hit.
 Frame 2: the access to 4 causes a page fault, and the physical pages are full. Among 3, 2 and 1 in memory, 3 is accessed at the 6th access, 2 at the 9th, and 1 is not accessed again, so 1 is evicted.
@@ -3699,7 +3593,7 @@ A policy that can be implemented can rely only on what has already happened.
 '''
 # src:
 # 
-# 上一页的问题是换出哪一页才能使以后的页错误最少。先看理想的情形。假设知道未来的全部访问，那么每次换出「下一次被访问的时刻最晚」的页，页错误次数最少。这一策略由Belady在1966年提出，称为最优策略，记作OPT或MIN。
+# 上一页的问题是换出哪一页才能尽可能降低平均访存时延。平均访存时延主要由读磁盘的访存决定，而被换出的页每被再次访问一次，就引发一次页错误、读一次磁盘，因此要使以后的页错误最少。先看理想的情形。假设知道未来的全部访问，那么每次换出「下一次被访问的时刻最晚」的页，页错误次数最少。这一策略由Belady在1966年提出，称为最优策略，记作OPT或MIN。
 # 用一个具体的序列推演。进程只有3个物理页，依次访问虚拟页3、2、3、1、4、3、5、4、2、3、4、3。表的每一列是一次访问之后3个物理页中的内容：红色的格是这次访问引发页错误时调入的页，绿色的格是命中的页。「页错误」一行的叉标出引发页错误的访问，最下面一行是被换出的页。
 # 第1帧：前4次访问。3、2、1依次调入，各引发一次页错误，中间对3的第二次访问命中。
 # 第2帧：访问4，引发页错误，物理页已满。内存中的3、2、1里，3在第6次访问时被访问，2在第9次，1以后不再被访问，所以换出1。
@@ -3958,20 +3852,20 @@ text = 'Sidebar: Memory Reclaim in Linux'
 # src: sidebar：Linux 的内存回收
 
 ['sidebar-reclaim.slide.1']
-src_hash = '1a9ac4dd'
+src_hash = '7af578f3'
 text = '''
 - Linux swaps out some pages ahead of time, before the free pages are used up, so that a free physical page can be allocated directly when a page fault occurs.
-- Linux sets three watermarks for the number of free pages: high, low and min.
-- When the free pages fall below low, the kernel wakes `kswapd`, which swaps out pages in the background until the free pages are back above high.
-- When the free pages fall below min, the process requesting memory first swaps out pages itself and then allocates, which is called direct reclaim. The request waits until the swapping out is done.
+- Linux sets three **watermarks** for the number of free pages: high, low and min.
+- When the free pages fall below low, the kernel wakes **`kswapd`**, which swaps out pages in the background until the free pages are back above high.
+- When the free pages fall below min, the process requesting memory first swaps out pages itself and then allocates, which is called **direct reclaim**. The request waits until the swapping out is done.
 - When swapping out pages still cannot satisfy the allocation, the kernel invokes the **OOM killer**: it chooses a process by the memory and swap space each process occupies, and terminates it.
 '''
 # src:
 #
 # - Linux 在空闲页用完之前提前换出一部分页，使页错误发生时可以直接分配空闲的物理页。
-# - Linux 为空闲页的数量设三条水位：high、low、min。
-# - 空闲页低于 low 时，内核唤醒 `kswapd`，它在后台换出页，直到空闲页回到 high 以上。
-# - 空闲页低于 min 时，申请内存的进程先自己换出页，再分配，称为直接回收（direct reclaim）。这次申请要等到换出完成。
+# - Linux 为空闲页的数量设三条**水位**：high、low、min。
+# - 空闲页低于 low 时，内核唤醒 **`kswapd`**，它在后台换出页，直到空闲页回到 high 以上。
+# - 空闲页低于 min 时，申请内存的进程先自己换出页，再分配，称为**直接回收**（direct reclaim）。这次申请要等到换出完成。
 # - 换出页仍不能满足分配时，内核调用 **OOM killer**：按各进程占用的内存与交换空间选出一个进程，将它终止。
 
 ['sidebar-reclaim.slide.1.footnote.1']
