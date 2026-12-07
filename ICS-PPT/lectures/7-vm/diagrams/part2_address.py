@@ -4,7 +4,7 @@
 The opening is OS.pptx, the ICS1 deck, slides 49-62 as they are (2026-11-30,
 second version): every figure and screenshot of those slides redrawn in this
 deck's style. It writes process-layout (49), cores (50), partition-2
-(51, the cores, the arrow and the memory), hardware-overview, app-grid and llama-post (52), process-image (53),
+(51, the cores, the arrow and the memory), hardware-overview and app-grid (52), process-image (53),
 time-share-1 and -2 (54-56), goal-isolation, goal-uniform and goal-capacity
 (57, the lecturer's addition), and virtual-physical-small (slide 59's figure
 at the width of slide 61, 404 wide since 2026-11-30, first 418) and gpu-post (61, 640 wide since 2026-11-30, in the
@@ -222,22 +222,6 @@ def app_grid():
     for i in range(4):
         out.append(circle(W / 2 - 27 + 18 * i, 278, 4, INK if i == 1 else WHITE, INK))
     save("app-grid", W, H, out)
-
-
-def llama_post():
-    """Slide 52, the screenshot of a post: llama.cpp loads its weights with
-    mmap() and uses half as much memory. The picture of the post is left out.
-    390 wide (2026-11-30, first 442), as app-grid above it."""
-    W, H = 390, 166
-    out = [rect(2, 2, W - 4, H - 4, WHITE, LINE, rx=8)]
-    out += label_line(18, 30, [("r/programming", FONT, INK, "bold"),
-                               (" · 5 mo. ago", FONT, MUTED, "normal")], NOTE)
-    out.append(label(18, 46, "by alexeyr", SMALL, MUTED, anchor="start"))
-    quote = ('"We modified llama.cpp to load weights using mmap() instead of C++ standard I/O. '
-             'That enabled us to load LLaMA 100x faster using half as much memory."')
-    for i, s in enumerate(wrap(quote, NOTE, W - 40)):
-        out.append(label(18, 76 + i * 21, s, NOTE, anchor="start"))
-    save("llama-post", W, H, out)
 
 
 def process_image():
@@ -865,7 +849,6 @@ if __name__ == "__main__":
     partition()
     hardware_overview()
     app_grid()
-    llama_post()
     process_image()
     time_share()
     goal_isolation()

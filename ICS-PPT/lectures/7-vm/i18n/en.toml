@@ -693,10 +693,10 @@ text = '''
 # 3. **程序编写编译的难度**
 
 ['partition-problems.notes.1']
-src_hash = '5ca5a569'
+src_hash = 'ba6fbf1f'
 text = '''
 
-At the top left is the hardware overview of a laptop, whose memory is 24 GB. At the top right are the applications installed on this computer, and this is only one page of them. At the bottom right is a post: after the way llama.cpp reads model weights was changed, loading a LLaMA model became 100 times faster and used half the memory. One large model alone needs a large amount of memory.
+At the top left is the hardware overview of a laptop, whose memory is 24 GB. On the right are the applications installed on this computer, and this is only one page of them.
 Negotiated partitioning has three problems.
 First, the size of memory cannot satisfy the total memory needs of all application processes. All processes occupy memory at the same time, and the memory they need may add up to more than the size of memory.
 Second, there is no isolation between application processes. Each process uses memory addresses directly, and one process can read and write the memory of another. A faulty program may damage the data of other programs, so fault tolerance is poor. A malicious program can read the data of other programs, so security is low.
@@ -704,7 +704,7 @@ Third, writing and compiling programs is difficult. The next page explains this.
 '''
 # src:
 #
-# 左上是一台笔记本电脑的硬件概览，它的内存是24GB。右上是这台电脑上安装的应用，这只是其中的一页。右下是一则帖子：修改llama.cpp读入模型权重的方式之后，装入LLaMA模型快了100倍，使用的内存减少一半。一个大模型就需要大量内存。
+# 左上是一台笔记本电脑的硬件概览，它的内存是24GB。右边是这台电脑上安装的应用，这只是其中的一页。
 # 协商划分存在三个问题。
 # 第一，内存大小无法满足所有应用进程的内存需求总量。所有进程同时占用内存，它们需要的内存加起来可能超过内存的大小。
 # 第二，不同应用进程之间缺乏隔离。各进程直接使用内存的地址，一个进程可以读写另一个进程的内存。出错的程序可能破坏其他程序的数据，因此容错性差；恶意程序可以读取其他程序的数据，因此安全性低。
