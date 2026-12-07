@@ -1,8 +1,9 @@
 """虚拟内存与物理内存。
 
-四个部分：虚拟地址与页表，虚拟内存管理，内存换页，内存分配器。
+四个部分：虚拟地址与页表，虚拟内存管理，换页策略，内存分配器。
 第一部分的问题是多个进程如何使用内存资源，回答是虚拟内存、页表与 TLB。第二部分说明操作系统怎样
-利用页错误管理每个进程的地址空间。第三部分说明程序不断申请内存、物理页全部在使用时怎样空出物理页。
+利用页错误管理每个进程的地址空间，并在物理页用完时把一页换出。第三部分只讨论换出哪一页：
+换入换出的步骤是机制，选页是策略。
 第四部分说明几种分配器怎样满足大小不同的请求：内核用伙伴系统与 slab 分配器管理物理内存，C 库的 malloc 在堆上
 分配任意大小的内存，最后比较三者。
 以 lectures/ICS2/2-17-vm-part1、2-18-vm-part2、2-19-vm-part3 为素材，第一部分的开头取自 refs/ppts/ICS1/OS.pptx
@@ -101,20 +102,21 @@ with lecture.section("第二部分：虚拟内存管理", id="part2") as s:
         ss.page("private-naive", body=pages.private_naive)
         ss.page("private-cow", body=pages.private_cow)
     s.page("pte-bits", body=pages.pte_bits)
+    with s.section("换出与换入", id="swap-section") as ss:
+        ss.page("memory-exhausted", body=pages.memory_exhausted)
+        ss.page("swapping", body=pages.swapping)
     s.page("ex-fault", body=pages.ex_fault)
     s.page("ex-fault-answer", body=pages.ex_fault_answer)
 
 lecture.bridge(
-    "第三部分：内存换页",
+    "第三部分：换页策略",
     id="bridge-part3",
 )
 
-with lecture.section("第三部分：内存换页", id="part3") as s:
-    with s.section("换出与换入", id="swap-section") as ss:
-        ss.page("memory-exhausted", body=pages.memory_exhausted)
-        ss.page("swapping", body=pages.swapping)
-        ss.page("swap-cost", body=pages.swap_cost)
+with lecture.section("第三部分：换页策略", id="part3") as s:
+    s.page("mechanism-policy", body=pages.mechanism_policy)
     with s.section("页替换策略", id="replacement-section") as ss:
+        ss.page("swap-cost", body=pages.swap_cost)
         ss.page("policy-opt", body=pages.policy_opt)
         ss.page("policy-fifo", body=pages.policy_fifo)
         ss.page("policy-lru", body=pages.policy_lru)
@@ -122,9 +124,9 @@ with lecture.section("第三部分：内存换页", id="part3") as s:
         ss.page("clock", body=pages.clock)
         ss.page("policy-compare", body=pages.policy_compare)
     s.page("sidebar-reclaim", body=pages.sidebar_reclaim)
-    s.page("belady", body=pages.belady)
     s.page("ex-replace", body=pages.ex_replace)
     s.page("ex-replace-answer", body=pages.ex_replace_answer)
+    s.page("belady", body=pages.belady)
 
 lecture.bridge(
     "第四部分：内存分配器",

@@ -87,6 +87,17 @@ otherwise. Rendering needs Node (Marp is vendored by `scripts/prepare.sh`);
 A page is done when its PNG has been looked at: at 1280x720 nothing may pass
 y = 700 or so. An overflow is fixed by splitting the page or cutting lines.
 
+## 讲义怎么教
+
+生成或修改 `lectures/` 里的页面时按这个顺序写。具体的指令、编码、数字和数据结构用来把刚才的推理落到看得见的例子上，不是一份要背诵的清单。
+
+1. 先写设计问题：要达到什么目标，现有做法哪里不够。页面结尾的问题，应当能用已经讲过的事实推出来。
+2. 还没有讲的机制，不要写进题面当已知条件，也不要在学生推出它之前当作结论给出。
+3. 一页只推进一层。练习按这一层一层问，让学生用前面的原理判断每一种情况。
+4. 答案解释为什么这样设计、这个例子说明了哪一条原理。学生能从原理算出来的次数和口诀，不要当作题目要记住的结论。
+
+反例：问一条指令最多引发多少次页错误，把「6 次」当作要记住的答案。正例：同一段汇编先问取指，再问读是否跨页，再问同时读写，再问下一条取指；每一问都回到有效位和页边界。
+
 ## Working on the framework
 
 - Tests: `pip install -e ".[dev]"`, then `python3 -m pytest`. pytest is the

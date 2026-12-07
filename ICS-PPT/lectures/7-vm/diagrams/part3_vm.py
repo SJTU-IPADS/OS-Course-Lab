@@ -6,7 +6,8 @@ valid-bit-cases, areas,
 fault-cases, memory-mapping, process-areas, mmap-file, model-load, shared-mapping, mapping-write, private-naive, cow-1..4,
 fork-cow, huge-page-use, pte-bits, ex-count-1..4, ex-fault and ex-fault-1..7 into ../assets. No page shows
 memory-mapping, fork-cow, huge-page-use or ex-count-1..4 any more (their pages were rewritten or deleted on
-2026-11-29), nor ex-fault-1..7 (replaced by ex-fault on 2026-11-30), nor page-fault-flow (replaced by the
+2026-11-29), nor ex-fault-1..7 (replaced by ex-fault on 2026-11-30; the exercise stopped showing
+ex-fault on 2026-12-07), nor page-fault-flow (replaced by the
 frames of fault-steps on 2026-12-05), nor demand-1..3 (their page, demand paging, was deleted on 2026-12-05);
 they stay until the lecturer decides on them. demand() and demand_frame() still write demand-1..3.
 The process-switch figures moved to part2_levels.py with their pages.
@@ -1177,7 +1178,9 @@ def centred(cx, y, parts, size, fill, weight="normal"):
 
 
 def ex_fault():
-    """The answer to the part's exercise: the case in which one movsq raises the most page faults.
+    """Kept for the old exercise figure. The page no longer shows it (2026-12-07).
+
+    It drew the case in which one movsq raises the most page faults.
 
     The instruction (48 a5 at 0x401fff), the 8 bytes it reads (from
     %rsi = 0x7f5e2ffd, 3 + 5 bytes) and the 8 bytes it writes (to
