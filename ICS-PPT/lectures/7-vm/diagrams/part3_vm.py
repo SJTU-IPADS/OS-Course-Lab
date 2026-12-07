@@ -1,15 +1,25 @@
 #!/usr/bin/env python3
 """Part 2: virtual memory management.
 
-Writes demand-request, page-fault-flow, fault-return, demand-1..3, vm-rss, areas, fault-cases,
-memory-mapping, process-areas, mmap-file, shared-mapping, mapping-write, private-naive, cow-1..3, fork-cow,
-huge-page-use, pte-bits, ex-count-1..4, ex-fault and ex-fault-1..7 into ../assets. No page shows memory-mapping,
-fork-cow, huge-page-use or ex-count-1..4 any more (their pages were rewritten or deleted on
-2026-11-29), nor ex-fault-1..7 (replaced by ex-fault on 2026-11-30); they stay until the lecturer decides on
-them. The process-switch figures moved to part2_levels.py with their pages.
+Writes demand-request, page-fault-flow, fault-return, demand-1..3, fault-steps-1..4, vm-rss,
+valid-bit-cases, areas,
+fault-cases, memory-mapping, process-areas, mmap-file, model-load, shared-mapping, mapping-write, private-naive, cow-1..4,
+fork-cow, huge-page-use, pte-bits, ex-count-1..4, ex-fault and ex-fault-1..7 into ../assets. No page shows
+memory-mapping, fork-cow, huge-page-use or ex-count-1..4 any more (their pages were rewritten or deleted on
+2026-11-29), nor ex-fault-1..7 (replaced by ex-fault on 2026-11-30), nor page-fault-flow (replaced by the
+frames of fault-steps on 2026-12-05), nor demand-1..3 (their page, demand paging, was deleted on 2026-12-05);
+they stay until the lecturer decides on them. demand() and demand_frame() still write demand-1..3.
+The process-switch figures moved to part2_levels.py with their pages.
 
-demand-request is the state before the frames of demand: the same canvas and
-layout, with no access drawn. The frames of demand and cow carry no caption line:
+fault-steps-1..4 and vm-rss come from one function, fault_state(): the
+process's virtual address space, its page table and physical memory, row by row
+(redrawn on 2026-12-05). demand-request draws the address space and physical
+memory with the same column functions, space_column() and memory_column(), and no
+page table: VP 4, accessed, tied to PP 1, and VP 5, not accessed, with no physical
+page (redrawn twice on 2026-12-05, drawn by demand_frame() before). valid-bit-cases
+(2026-12-05, redrawn the same day) uses the cells, header and colours of
+fault_state() for two pages with valid bit 0 in two panels of one width, alike
+until the outcome of the write, which follows 写入之后 inside each panel. The frames of demand, fault-steps and cow carry no caption line:
 a tag in the frame names the step, and the page's notes tell it. fork-cow and
 ex-count keep a short name per panel or step (the call or the statement of the
 page's listing), and ex-fault-1..7 a caption line per execution of the instruction.
@@ -101,42 +111,124 @@ def page_fault_flow():
 
 
 def fault_return():
-    # The two addresses the CPU keeps when it raises a page fault: CR2 holds the
-    # address of the access (here the byte at 0x7f5e2010, in VP 0x7f5e2), and the
-    # return address is that of the instruction that made it, which did not
-    # complete. Code on the left, data on the right, each box's arrow points to
-    # what its address names. The rows of the two columns line up with the boxes.
-    W, H = 900, 176
-    rh, top = 44, 40
-    ax, cx, cw = 88, 96, 232            # code: address labels end at ax, cells at cx
-    bx, nw, vw = 410, 96, 124           # boxes: name cell, value cell
-    dx, dw = 724, 150                   # data
-    code = [("0x401136", "movq  %rdi, %rax"), ("0x401139", "movb  $1, (%rax)"),
-            ("0x40113c", "ret")]
-    out = [title(cx + cw / 2, 16, "代码"), title(dx + dw / 2, 16, "数据")]
+    """The two addresses of a page fault (2026-12-05, redrawn after the lecturer:
+    「代码和数据本来就都是应该在进程的地址空间里面的，应该画在一起，另外要把右边"操作系统"
+    的这个主体画出来，说明这个返回地址保存在内核栈上……然后页错误地址在cr2里面」).
+
+    Second redraw the same day (the lecturer: 「图里的箭头，什么是"操作"，什么是"指向"，
+    完全没有分开，也没有说明mov指令访问的是哪个地址」). Two kinds of arrow, told
+    apart by the line, not by colour (the colours stand for entities), with a
+    one-row legend under the CPU:
+      an operation, solid, with its verb beside it, from the one who acts to what
+      it acts on: movb writes the byte (blue, the access, as 访问 on the
+      page-fault page), the processor writes CR2, the processor pushes the return
+      address onto the kernel stack, the handler reads CR2;
+      a pointer, dashed, from a saved address to what it names: CR2 to the
+      byte, the return address on the kernel stack to the instruction.
+    No two arrows cross and no label sits on a line: the pointers come in from
+    the right, the return address's pointer leaves the bottom of its cell and
+    passes under the CPU, and the labels between the CPU and the operating
+    system stand in the gap between the two boxes. The write runs straight up
+    inside the column, left of the code, from the movb row to the byte, and
+    its verb and %rax = 0x7f5e2010 stand beside it in the ⋮ run under the page,
+    whose ⋮ moves to the right (the same day, after the lecturer: written left
+    of the column, they read as one of the addresses). The column of addresses
+    holds addresses only. The value of %rax is not a second line in the movb
+    row: that row stays level with the CPU's lower edge, where the return
+    address's pointer passes, and a taller row made the figure 16 px higher than
+    the page has room for.
+
+    Left, the process's virtual address space as on the page-fault page
+    (fault_state()): one column, high addresses on top as in process-areas, the
+    data page VP 0x7f5e2 above the code, ⋮ for the rest. The code follows the
+    column too: ret (0x40113c) on top, movb (0x401139) under it, movq (0x401136)
+    at the bottom, so it runs from the bottom up (the lecturer's choice on
+    2026-12-05, the rows ran down in address order before). movb keeps the
+    middle row, so the write and the return address's pointer did not move;
+    the write now passes the ret row, whose text is short. The byte the access
+    writes (0x7f5e2010, near the low end of its page) is a dark strip in the page,
+    the faulting instruction a hot cell; their addresses stand on the left.
+    Middle, the CPU (a container as in physical-addressing) holding the
+    processor and the register CR2, which is the CPU's, not the kernel's memory.
+    Right, the operating system (内核) as a container of the handler and the
+    kernel stack. Addresses are examples."""
+    ax = 146                                    # addresses end here
+    cx, cw = 180, 200                           # the address space
+    top = 26
+    code = [("0x40113c", "ret"), ("0x401139", "movb  $1, (%rax)"),
+            ("0x401136", "movq  %rdi, %rax")]  # high addresses on top, as the whole column
+    page_h, gap, ih = 40, 37, 26                # the data page, the ⋮ under it, a row of code
+    page_top = top + 10
+    code_top = page_top + page_h + gap
+    bottom = code_top + 3 * ih
+    W, H = 896 - 53, bottom + 13                # the canvas starts 9 px left of the addresses
+    byte_y = page_top + page_h - 10             # 0x010 bytes above the page's low end
+    ret_y = code_top + ih + ih / 2              # the row of the faulting instruction
+    wx = cx + 14                                # the write runs up inside the column, left of the code
+    out = [title(cx + cw / 2, 14, "进程的虚拟地址空间")]
+    out += cell(cx, top, cw, 10, "", FREE)
+    out += cell(cx, page_top, cw, page_h, "", VIRT)
+    out.append(label(cx + cw / 2, page_top + 14, "VP 0x7f5e2", 15, INK, font=MONO))
+    out.append(rect(cx + 1.5, byte_y - 4, cw - 3, 8, BLUE, INK, rx=0, width=1.2))
+    out.append(label(ax, byte_y, "0x7f5e2010", 14, MUTED, anchor="end", font=MONO))
+    # the ⋮ run under the page holds the write's labels, so its ⋮ stands at the right
+    out += cell(cx, page_top + page_h, cw, gap, "", FREE)
+    out.append(label(cx + cw - 20, page_top + page_h + gap / 2, "⋮", 15, INK, font=MONO))
     for index, (addr, inst) in enumerate(code):
-        y = top + index * rh
+        y = code_top + index * ih
         hot_row = index == 1
-        out += cell(cx, y, cw, rh, inst, hot(VIRT) if hot_row else VIRT, size=15,
+        out += cell(cx, y, cw, ih, inst, hot(VIRT) if hot_row else VIRT, size=15,
                     width=HOT if hot_row else 1.4, weight="bold" if hot_row else "normal")
-        out.append(label(ax, y + rh / 2, addr, 14, MUTED, anchor="end", font=MONO))
-    for index in range(3):
-        y = top + index * rh
-        hot_row = index == 2
-        out += cell(dx, y, dw, rh, f"VP 0x7f5e{index}", hot(VIRT) if hot_row else VIRT,
-                    size=15, width=HOT if hot_row else 1.4,
-                    weight="bold" if hot_row else "normal")
-    high = 34
-    ret_y = top + rh + rh / 2           # beside the faulting instruction
-    cr2_y = top + 2 * rh + rh / 2       # beside the page it accessed
-    out += cell(bx, ret_y - high / 2, nw, high, "返回地址", KERN, size=15, font=FONT)
-    out += cell(bx + nw, ret_y - high / 2, vw, high, "0x401139", KERN, size=15)
-    out += cell(bx, cr2_y - high / 2, nw, high, "CR2", PLAIN, size=15, font=FONT,
-                weight="bold")
-    out += cell(bx + nw, cr2_y - high / 2, vw, high, "0x7f5e2010", PLAIN, size=15)
-    out.append(arrow(bx - 2, ret_y, cx + cw + 2, ret_y, INK, 2))
-    out.append(arrow(bx + nw + vw + 2, cr2_y, dx - 2, cr2_y, BLUE, 2))
-    save("fault-return", W, H, out)
+        out.append(label(ax, y + ih / 2, addr, 14, MUTED, anchor="end", font=MONO))
+    out += cell(cx, bottom, cw, 10, "", FREE)
+    # operation: movb writes the byte at %rax, straight up inside the column, left of the
+    # code, with the verb and the value of %rax beside it in the ⋮ run
+    out.append(arrow(wx, ret_y, wx, byte_y + 6, BLUE))
+    out.append(label(wx + 8, page_top + page_h + 11, "写入", NOTE, BLUE, anchor="start"))
+    out.append(label(wx + 8, page_top + page_h + 27, "%rax = 0x7f5e2010", SMALL, BLUE,
+                     anchor="start", font=MONO))
+    # the CPU: CR2 level with the byte, the processor under it
+    ux, uy, uw, uh = 420, 26, 190, 118
+    nw, vw, rh = 52, 108, 28                    # CR2: name cell, value cell
+    rx_ = ux + (uw - nw - vw) / 2
+    mid = rx_ + (nw + vw) / 2
+    py, ph, pw = 110, 26, 80                    # the processor
+    out.append(rect(ux, uy, uw, uh, WHITE, INK, rx=8, width=1.6))
+    out.append(label(ux + 14, uy + 14, "CPU", TITLE, INK, "bold", anchor="start"))
+    out += cell(rx_, byte_y - rh / 2, nw, rh, "CR2", PLAIN, size=15, font=FONT, weight="bold")
+    out += cell(rx_ + nw, byte_y - rh / 2, vw, rh, "0x7f5e2010", PLAIN, size=15)
+    out += node(mid - pw / 2, py, pw, ph, "处理器", PLAIN, size=15)
+    proc_y = py + ph / 2
+    out.append(arrow(mid, py - 2, mid, byte_y + rh / 2 + 2, INK))
+    out.append(label(mid + 8, (py + byte_y + rh / 2) / 2, "写入", NOTE, INK, anchor="start"))
+    # pointer: CR2 to the byte
+    out.append(arrow(rx_ - 2, byte_y, cx + cw + 2, byte_y, INK, dash=DASH))
+    # the operating system: the handler level with CR2, the kernel stack level with the processor
+    ox, ow = 660, 226
+    gap_x = (ux + uw + ox) / 2                  # labels between the two boxes
+    out.append(rect(ox, 2, ow, bottom + 8, WHITE, LINE, rx=8, width=1.6))
+    out.append(label(ox + ow / 2, 16, "操作系统（内核）", TITLE, INK, "bold"))
+    hx, hw = ox + 16, ow - 32
+    out += node(hx, byte_y - rh / 2, hw, rh, "页错误处理程序", KERN, size=15)
+    out.append(arrow(hx - 2, byte_y, rx_ + nw + vw + 2, byte_y, INK))
+    out.append(label(gap_x, byte_y - 14, "读取", NOTE, INK))
+    sx, sn, sv = hx, 84, hw - 84                # the kernel stack: name, value
+    out.append(label(sx, proc_y - ih / 2 - 21, "内核栈", NOTE, INK, "bold", anchor="start"))
+    out += cell(sx, proc_y - ih / 2 - 12, sn + sv, 12, "⋮", KERN, size=14)
+    out += cell(sx, proc_y - ih / 2, sn, ih, "返回地址", KERN, size=15, font=FONT)
+    out += cell(sx + sn, proc_y - ih / 2, sv, ih, "0x401139", hot(KERN), size=15, width=HOT)
+    out.append(arrow(mid + pw / 2 + 2, proc_y, sx - 2, proc_y, INK))
+    out.append(label(gap_x, proc_y - 14, "压入", NOTE, INK))
+    # pointer: the return address to the instruction, under the CPU
+    vx = sx + sn + sv / 2
+    out.append(elbow([(vx, proc_y + ih / 2 + 2), (vx, ret_y), (cx + cw + 2, ret_y)], INK,
+                     dash=DASH))
+    # legend, one row under the CPU
+    x = ux + 8
+    for name, dash in (("操作", None), ("指向", DASH)):
+        shapes, x = key(x, ret_y + 28, INK, [(name, FONT)], dash=dash, length=36)
+        out += shapes
+    save("fault-return", W, H, out, left=53)
 
 
 def demand_frame(step):
@@ -194,55 +286,234 @@ def demand_frame(step):
 
 
 def demand():
+    # Writes only demand-1..3, which no page shows since 2026-12-05. Step 0 of
+    # demand_frame() was demand-request until that day, when demand_request()
+    # took it over. The lecturer decides whether these go.
     W, H = 784, 286
-    save("demand-request", W, H, demand_frame(0))
     save_frames("demand", W, H, [demand_frame(step) for step in (1, 2, 3)])
 
 
-def vm_rss():
-    """The example of demand-1..3 a little later: the program has also
-    accessed VP 0, which got PP 1. Same columns as demand-1..3, with no
-    access drawn. All four requested pages count in the virtual memory size,
-    the two with a physical page (orange) in the resident set size."""
-    W, H = 784, 316
-    rh, top = 40, 74
-    vx, vw = 20, 110
-    tx, cols = 240, (90, 100)
-    px, pw = 600, 120
-    sx = tx + sum(cols)
-    mapped = {0: 1, 2: 3}                       # VP -> PP
-    holder = {pp: vp for vp, pp in mapped.items()}
-    out = [title(vx + vw / 2, 18, "虚拟页"), title(tx + sum(cols) / 2, 18, "页表"),
-           title(px + pw / 2, 18, "物理内存")]
-    for index in range(4):
-        out += cell(vx, top + index * rh, vw, rh, f"VP {index}", VIRT, size=15)
-    rows = [["1", str(mapped[vp])] if vp in mapped else ["0", "–"] for vp in range(4)]
-    styles = {}
-    for vp in mapped:
-        styles[(vp, 0)] = SECOND
-        styles[(vp, 1)] = PHYS
-    table, _ = grid(tx, top - rh, list(cols), rows, rh=rh, header=["有效位", "PPN"],
-                    styles=styles, size=16)
-    out += table
-    for index in range(5):
-        if index in holder:
-            name, style = f"VP {holder[index]}", PHYS
-        elif index in (0, 2):
-            name, style = "已分配", USED
+# The page-fault page and vm-rss (2026-12-05, redrawn after the lecturer: 「要写出"进程"
+# 出来，左边应该是进程的地址空间，申请内存是把虚拟地址中的一块和页表建立起映射」).
+# The process's virtual address space is one column, named as in part2_address.py
+# (「进程 A 的虚拟地址空间」): the requested block, VP 4 and VP 5, lies between two ⋮
+# runs of other addresses, drawn as in areas and process-areas. The page table has
+# one row per virtual page and its rows face the column's, so each page of the block
+# stands beside its PTE. Physical memory shows PP 1, the free page, and PP 2 between
+# two ⋮ runs as well, so the three columns share their rows. The ⋮ rows are short:
+# under the page's four items the figure has about 180 px above the question box.
+FAULT_HEAD, FAULT_RH, FAULT_GAP = 28, 32, 18    # top of the header row, page row, ⋮ row
+FAULT_VX, FAULT_VW = 18, 140                    # the address space
+FAULT_TX, FAULT_COLS = 274, (90, 100)           # the page table
+FAULT_PX, FAULT_PW = 604, 120                   # physical memory
+def fault_rows(top):
+    """(top, height) of the rows ⋮, VP 4, VP 5, ⋮ from top down."""
+    return [(top, FAULT_GAP), (top + FAULT_GAP, FAULT_RH),
+            (top + FAULT_GAP + FAULT_RH, FAULT_RH), (top + FAULT_GAP + 2 * FAULT_RH, FAULT_GAP)]
+
+
+FAULT_ROWS = fault_rows(FAULT_HEAD + FAULT_RH)  # under the page table's header row
+FAULT_BOTTOM = FAULT_HEAD + 3 * FAULT_RH + 2 * FAULT_GAP
+
+
+def space_column(x, rows, hot_block=False):
+    """The process's virtual address space: the requested VP 4 and VP 5 between
+    two ⋮ runs of other addresses, in the rows of fault_rows()."""
+    out = []
+    for (top, high), name in zip(rows, ("⋮", "VP 4", "VP 5", "⋮")):
+        if name == "⋮":
+            out += cell(x, top, FAULT_VW, high, name, FREE, size=15)
         else:
-            name, style = "空闲", FREE
-        out += cell(px, top + index * rh, pw, rh, name, style, size=15,
+            out += cell(x, top, FAULT_VW, high, name, hot(VIRT) if hot_block else VIRT, size=15,
+                        width=HOT if hot_block else 1.4)
+    return out
+
+
+def memory_column(x, rows, mapped):
+    """Physical memory: PP 1, free or (mapped) holding VP 4, and PP 2, allocated
+    to something else, between two ⋮ runs, with the page numbers on the right."""
+    out = []
+    for k, (top, high) in enumerate(rows):
+        if k in (0, 3):
+            out += cell(x, top, FAULT_PW, high, "⋮", FREE, size=15)
+            continue
+        if k == 1:
+            name, style = ("VP 4", PHYS) if mapped else ("空闲", FREE)
+        else:
+            name, style = "已分配", USED
+        out += cell(x, top, FAULT_PW, high, name, style, size=15,
                     font=MONO if name.startswith("VP") else FONT,
                     color=MUTED if name == "空闲" else INK)
-        out.append(label(px + pw + 10, top + index * rh + rh / 2, f"PP {index}", 14, MUTED,
+        out.append(label(x + FAULT_PW + 10, top + high / 2, f"PP {k}", 14, MUTED,
                          anchor="start", font=MONO))
-    for vp, pp in mapped.items():
-        out.append(arrow(sx + 2, top + vp * rh + rh / 2, px - 2, top + pp * rh + rh / 2,
-                         ORANGE, 2))
-    y = top + 5 * rh + 26                       # one line under the lowest column
-    out += tag(vx, y, "虚拟内存大小：4 页", VIRT, anchor="start")
-    out += tag(px, y, "常驻集大小：2 页", PHYS, anchor="start")
+    return out
+
+
+def fault_state(step, access=True):
+    """The address space, page table and physical memory after a step of the
+    page-fault page. step 1: the program requests VP 4 and VP 5, and an arrow
+    ties each page of the block to its PTE (hot edges, PTEs still empty); 2: the
+    two PTEs hold valid bit 0 and no PPN; 3: the access to VP 4 finds the valid
+    bit 0 and faults; 4: the handler gives VP 4 the free PP 1 and sets the PTE.
+    From step 2 on, a dashed line still ties each page of the block to its PTE,
+    except where the access arrow runs. access=False leaves out the access and
+    the step's tag (the state vm-rss shows)."""
+    vx, vw, tx, cols = FAULT_VX, FAULT_VW, FAULT_TX, FAULT_COLS
+    px, pw = FAULT_PX, FAULT_PW
+    sx = tx + sum(cols)                          # right edge of the page table
+    centre = [top + high / 2 for top, high in FAULT_ROWS]
+    y4, y5 = centre[1], centre[2]                # the rows of VP 4 and VP 5
+    out = [title(vx + vw / 2, 14, "进程的虚拟地址空间"), title(tx + sum(cols) / 2, 14, "页表"),
+           title(px + pw / 2, 14, "物理内存")]
+    out += space_column(vx, FAULT_ROWS, hot_block=step == 1)
+    block = ["", ""] if step == 1 else ["0", "–"]
+    rows = [list(block), list(block)]
+    styles = {}
+    if step == 1:
+        styles = {0: (WHITE, INK), 1: (WHITE, INK)}
+    elif step == 2:
+        styles = {(0, 0): KERN, (1, 0): KERN}
+    elif step == 3:
+        styles = {(0, 0): BAD}
+    else:
+        rows[0] = ["1", "1"]
+        styles = {(0, 0): SECOND, (0, 1): PHYS}
+    header, _ = grid(tx, FAULT_HEAD, list(cols), [], rh=FAULT_RH, header=["有效位", "PPN"])
+    table, _ = grid(tx, FAULT_ROWS[1][0], list(cols), rows, rh=FAULT_RH, styles=styles, size=16)
+    out += header + table
+    for top, high in (FAULT_ROWS[0], FAULT_ROWS[3]):
+        x = tx
+        for width in cols:
+            out += cell(x, top, width, high, "⋮", FREE, size=15)
+            x += width
+    out += memory_column(px, FAULT_ROWS, mapped=step == 4)
+    for y in (y4, y5):
+        if step == 1:
+            out.append(arrow(vx + vw + 2, y, tx - 2, y, INK))
+        elif not (access and y == y4 and step >= 3):
+            out.append(line(vx + vw, y, tx, y, MUTED, 1.6, dash=DASH))
+    if step == 4:
+        out.append(arrow(sx + 2, y4, px - 2, y4, ORANGE, 2))
+    if not access:
+        return out
+    if step == 1:
+        out += tag((vx + vw + tx) / 2, centre[0], "申请内存", VIRT)
+    elif step == 2:
+        out += tag((sx + px) / 2, (y4 + y5) / 2, "有效位为 0", KERN)
+    if step >= 3:
+        out += flow(vx + vw + 2, y4, tx - 2, "访问", BLUE)
+    if step == 3:
+        out += cross(sx + 30, y4, 8)
+        out += tag(sx + 95, y4, "页错误", BAD)
+    elif step == 4:
+        out += tag((sx + px) / 2, y4, "分配物理页", SECOND)
+    return out
+
+
+def fault_steps():
+    W, H = 784, FAULT_BOTTOM + 8
+    save_frames("fault-steps", W, H, [fault_state(step) for step in (1, 2, 3, 4)])
+
+
+def demand_request():
+    """The page before the page-fault page: allocation on demand, with no page
+    table (2026-12-05, the lecturer: 「43页不要画页表那一级，然后在进程的虚拟地址
+    空间里面标记下说访问/未访问，访问的那里虚线连接到物理地址，说明分配了，未访问的
+    就是没有分配」). Two columns drawn by the functions of fault_state(), with its
+    rows, sizes and colours: the process has requested VP 4 and VP 5 and accessed
+    VP 4, the state at the end of fault-steps. 已访问 and 未访问 stand left of the
+    pages, in words, not in colour. A dashed line, as between a page and its PTE
+    on the page-fault page, ties VP 4 to PP 1, which holds VP 4 as in
+    fault-steps-4. VP 5 has no line, and 没有物理页 stands beside it, so that PP 2,
+    allocated to something else in the same row, does not read as VP 5's page."""
+    rows = fault_rows(FAULT_HEAD)               # no header row: the cells start under the titles
+    vx, px = 72, 72 + FAULT_VW + 250
+    y4, y5 = (top + high / 2 for top, high in rows[1:3])
+    out = [title(vx + FAULT_VW / 2, 14, "进程的虚拟地址空间"), title(px + FAULT_PW / 2, 14, "物理内存")]
+    out += space_column(vx, rows)
+    out += memory_column(px, rows, mapped=True)
+    out.append(label(vx - 12, y4, "已访问", NOTE, INK, anchor="end"))
+    out.append(label(vx - 12, y5, "未访问", NOTE, INK, anchor="end"))
+    out.append(line(vx + FAULT_VW, y4, px, y4, MUTED, 1.6, dash=DASH))
+    out.append(label(vx + FAULT_VW + 14, y5, "没有物理页", SMALL, MUTED, anchor="start"))
+    bottom = rows[3][0] + rows[3][1]
+    save("demand-request", px + FAULT_PW + 56, bottom + 8, out)
+
+
+def vm_rss():
+    """The state at the end of fault-steps-1..4, with no access drawn: the
+    program has requested VP 4 and VP 5 and accessed VP 4, which got PP 1. Both
+    requested pages count in the virtual memory size, VP 4 with its physical
+    page (orange) in the resident set size."""
+    y = FAULT_BOTTOM + 26                        # one line under the lowest row
+    W, H = 784, y + 16
+    out = fault_state(4, access=False)
+    out += tag(FAULT_VX, y, "虚拟内存大小：2 页", VIRT, anchor="start")
+    out += tag(FAULT_PX, y, "常驻集大小：1 页", PHYS, anchor="start")
     save("vm-rss", W, H, out)
+
+
+def valid_bit_cases():
+    """The two pages with valid bit 0 of the valid-bit-zero page (2026-12-05,
+    after the lecturer: 「51页的文字去掉，改成示意图，两种情况都在写有效位为0的页，
+    出现不同的结果」). Two panels drawn alike, side by side: left, VP 4, a page
+    malloc has requested and nothing has accessed (VP 4 as on the page-fault
+    page); right, VP 0, the page of address 0, never requested. The first row
+    is the same in both: the process writes the page (blue, 写入, as 访问 on the
+    page-fault page), the PTE holds valid bit 0 (grey) and no PPN, and the
+    write faults (the red cross and tag of fault-steps-3). Only the second row,
+    after the write, differs: left, the PTE holds valid bit 1 (green) and PPN 1
+    (orange), a dashed pointer runs from the PPN to PP 1, which holds VP 4 as
+    in fault-steps-4, and the write is done; right, the process is terminated
+    (Segmentation fault). Cells, header and colours are fault_state()'s. The
+    figure shows what happens and nothing of how the handler tells the two
+    pages apart: no virtual memory area, no lawful or unlawful.
+    Redrawn the same day (「"写入时"去掉，"写入之后"移到框里面去」): the row
+    names left of the panels are gone, and 写入之后 starts the second row inside
+    each panel, followed by the result's tag. The panels have one width and
+    the same positions for every cell, arrow and label, and the canvas holds
+    nothing beside them, so the pair is centred. The header row was then moved
+    7 px further from the panel's name (「标题距离标题下面的内容有点太近了」),
+    and the rows and the bottom padding gave the 7 px back."""
+    rh, cols = FAULT_RH, (64, 56)               # a row, the PTE's columns: valid bit, PPN
+    vw, ppw = 80, 80                            # the virtual page, the physical page
+    head, hh = 35, 26                           # the PTE's header row, lower than a row
+    y1 = head + hh                              # the write
+    y2 = y1 + rh + 14                           # after the write
+    c1, c2 = y1 + rh / 2, y2 + rh / 2
+    bw, bh, gap = 496, y2 + rh + 6, 20          # a panel: a container as in fault-return
+    out = []
+    cases = [("malloc 申请过、未访问的页", "VP 4"), ("空指针所指的地址 0，从未申请", "VP 0")]
+    for index, (name, page) in enumerate(cases):
+        bx = 1 + index * (bw + gap)
+        vx = bx + 14                            # the virtual page, and 写入之后 under it
+        rx = vx + tw("写入之后", NOTE) + 10     # the result of the write starts here
+        tx = vx + 180                           # the PTE
+        sx = tx + sum(cols)
+        out.append(rect(bx, 1, bw, bh, WHITE, LINE, rx=8, width=1.6))
+        out.append(title(bx + bw / 2, 16, name))
+        out += cell(vx, y1, vw, rh, page, VIRT, size=15)
+        header, _ = grid(tx, head, list(cols), [], rh=hh, header=["有效位", "PPN"])
+        table, _ = grid(tx, y1, list(cols), [["0", "–"]], rh=rh, styles={(0, 0): KERN},
+                        size=16)
+        out += header + table
+        out += flow(vx + vw + 2, c1, tx - 2, "写入", BLUE)
+        out += cross(sx + 22, c1, 8)
+        out += tag(sx + 74, c1, "页错误", BAD)
+        out.append(label(vx, c2, "写入之后", NOTE, MUTED, anchor="start"))
+        if index == 0:
+            out += tag(rx, c2, "写入完成", SECOND, anchor="start")
+            table, _ = grid(tx, y2, list(cols), [["1", "1"]], rh=rh,
+                            styles={(0, 0): SECOND, (0, 1): PHYS}, size=16)
+            out += table
+            px = sx + 44
+            out.append(arrow(sx + 2, c2, px - 2, c2, INK, dash=DASH))
+            out += cell(px, y2, ppw, rh, "VP 4", PHYS, size=15)
+            out.append(label(px + ppw + 10, c2, "PP 1", 14, MUTED, anchor="start", font=MONO))
+        else:
+            out += tag(rx, c2, "进程被终止", BAD, anchor="start")
+            out.append(label(tx, c2, "Segmentation fault", 14, INK, anchor="start", font=MONO))
+    save("valid-bit-cases", bx + bw + 1, bh + 3, out)
 
 
 def areas():
@@ -387,6 +658,93 @@ def mmap_file():
     save("mmap-file", W, H, out)
 
 
+def model_load():
+    """Loading a model file with read and with mmap, for the mmap-model page
+    (2026-12-05, the lecturer: 「文字全部删掉，主要讲省内存的问题，类似51页那样，
+    画两张图对比，说明一个是拷贝，一个是映射，导致内核中的内存占用有区别」).
+
+    Two panels of one width, as in valid-bit-cases, each under its listing on the
+    page: the canvas is the page's text width, 1120, and a panel is as wide as a
+    listing, 548, with the listings' gap of 24 between them. Both panels draw the
+    same three pages of the file and the same cells, row for row. The disk (the
+    drum of shared-mapping) is read into three physical pages of the page cache,
+    framed in the kernel's grey. Under read, the page cache is copied up into
+    three more physical pages, the buffer (the process's memory, not the
+    kernel's), and the three virtual pages of weights point to the buffer. Under
+    mmap the buffer's three pages stay free, and the virtual pages point to the
+    page cache itself. Operations are solid and named (读入, 复制), pointers are
+    dashed, as on the fault-return page. A tag under each address space counts
+    the physical pages the file takes: 6 and 3. Rows of 27 and a gap of 26 for
+    复制 keep the figure 290 high, so that the screenshot fits under it."""
+    bw, gap = 546.4, 24                         # a panel, as wide as a listing with its edge
+    rh, dots = 27, 16                           # a page, a ⋮ run
+    vw, pw = 90, 116                            # the virtual pages, the physical pages
+    head = 40                                   # the columns' names
+    y0 = head + 10 + dots                       # the first page: virtual pages and the buffer
+    ftop = y0 + 3 * rh + 26                     # the kernel's frame, 复制 runs up in between
+    fpad, flab = 4, 22
+    c0 = ftop + fpad                            # the first page of the page cache
+    fbottom = c0 + 3 * rh + flab
+    bh = fbottom + 7
+    mid = c0 + 1.5 * rh                         # the page cache's middle row: 读入
+    out = []
+    cases = [("read", "：复制到缓冲区", True), ("mmap", "：映射到页缓存", False)]
+    for index, (call, rest, copy) in enumerate(cases):
+        bx = 0.8 + index * (bw + 1.6 + gap)
+        vx = bx + 87
+        px = vx + vw + 80
+        dw = 90
+        dx = px + pw + fpad + 62
+        out.append(rect(bx, 1, bw, bh, WHITE, LINE, rx=8, width=1.6))
+        width = tw(call, TITLE, MONO) + tw(rest, TITLE)
+        out += label_line(bx + bw / 2 - width / 2, 16 + TITLE * 0.36,
+                          [(call, MONO, INK, "bold"), (rest, FONT, INK, "bold")], size=TITLE)
+        out.append(label(vx + vw / 2, head, "虚拟地址空间", SMALL, MUTED))
+        out.append(label(px + pw / 2, head, "物理内存", SMALL, MUTED))
+        # the virtual pages of weights, between runs of other addresses
+        out += cell(vx, y0 - dots, vw, dots, "⋮", FREE, size=15)
+        out += cell(vx, y0 + 3 * rh, vw, dots, "⋮", FREE, size=15)
+        for k in range(3):
+            out += cell(vx, y0 + k * rh, vw, rh, f"第 {k} 页", VIRT, size=15, font=FONT)
+        out += vbrace(vx - 6, y0, y0 + 3 * rh, INK, "", right=False)
+        out.append(label(vx - 20, y0 + 1.5 * rh, "weights", 15, INK, "bold", anchor="end",
+                         font=MONO))
+        # the buffer: three more physical pages under read, free under mmap
+        for k in range(3):
+            if copy:
+                out += cell(px, y0 + k * rh, pw, rh, f"文件第 {k} 页", PHYS, size=14, font=FONT)
+            else:
+                out += cell(px, y0 + k * rh, pw, rh, "空闲", FREE, size=14, font=FONT,
+                            color=MUTED)
+        if copy:
+            out.append(label(px + pw + 12, y0 + 1.5 * rh, "缓冲区（进程）", SMALL, INK,
+                             anchor="start"))
+        # the page cache, in the kernel's memory
+        out.append(rect(px - fpad, ftop, pw + 2 * fpad, fbottom - ftop, KERN[0], KERN[1], rx=6,
+                        width=1.4))
+        for k in range(3):
+            out += cell(px, c0 + k * rh, pw, rh, f"文件第 {k} 页", PHYS, size=14, font=FONT)
+        out.append(label(px + pw / 2, fbottom - flab / 2 - 1, "页缓存（内核）", SMALL, INK, "bold"))
+        # the disk, read into the page cache
+        out.append(label(dx + dw / 2, mid - 45, "磁盘", SMALL, MUTED))
+        out += disk(dx, mid - 31, dw, 62, "文件", KERN, size=16)
+        out += flow(dx - 2, mid, px + pw + fpad + 2, "读入", INK)
+        for k in range(3):
+            y = y0 + k * rh + rh / 2
+            if copy:
+                out.append(arrow(vx + vw + 2, y, px - 2, y, INK, dash=DASH))
+            else:
+                out.append(arrow(vx + vw + 2, y, px - fpad - 2, c0 + k * rh + rh / 2, INK,
+                                 dash=DASH))
+        if copy:
+            cx = px + pw / 2
+            out.append(arrow(cx, ftop - 2, cx, y0 + 3 * rh + 2, INK))
+            out.append(label(cx + 10, (ftop + y0 + 3 * rh) / 2, "复制", NOTE, INK,
+                             anchor="start"))
+        out += tag(vx + vw / 2, mid, f"占用 {6 if copy else 3} 个物理页", PLAIN)
+    save("model-load", 1120, bh + 3, out)
+
+
 def shared_mapping():
     # 2026-11-30: cells and gaps narrowed (canvas 514 -> 448), so that the page, which shows
     # the figure 420 wide beside its question, scales it little; private-naive follows
@@ -520,53 +878,149 @@ def private_naive():
     save("private-naive", W, H, out)
 
 
+COW_VW, COW_COLS, COW_PW = 140, (60, 64), 136   # a virtual page, R/W and PPN, a physical page
+COW_GAPS = (64, 70)                             # address space to page table, page table to memory
+COW_HEAD, COW_HH, COW_DOTS, COW_RH = 28, 28, 26, 44
+COW_R0 = COW_HEAD + COW_HH + COW_DOTS           # the row of VP 0, its PTEs and PP 5
+COW_END = COW_R0 + 2 * COW_RH                   # under VP 1, its PTEs and PP 6
+COW_P7 = COW_END + 28                           # PP 7, under the gap that 复制 crosses
+COW_PAD = 5                                     # the area's frame around VP 0 and VP 1
+
+
+def cow_columns():
+    """x of the five columns of cow: address space, page table, memory, page table,
+    address space."""
+    vw, pw = COW_VW, COW_PW
+    table = sum(COW_COLS)
+    gap1, gap2 = COW_GAPS
+    vx1 = 20                                    # room for the address space's title
+    tx1 = vx1 + vw + gap1
+    px = tx1 + table + gap2
+    tx2 = px + pw + gap2
+    vx2 = tx2 + table + gap1
+    return vx1, tx1, px, tx2, vx2
+
+
+def cow_frame(step):
+    """One frame of private-cow, drawn as the page-fault page draws its frames
+    (2026-12-05, the lecturer: 「画完整一点啊」). Five columns, mirrored about
+    physical memory: process 1's virtual address space (blue) and page table,
+    physical memory, process 2's page table and address space (green). Each
+    address space holds VP 0 and VP 1 between ⋮ runs, framed as the virtual
+    memory area that maps the file privately and labelled under the column
+    虚拟内存区域 and 私有映射，可读可写 (bold). Each page table has the header
+    R/W | PPN and a PTE level with each page, tied to it by the grey dashed line
+    of the page-fault page. Physical memory holds PP 5 and PP 6 (文件第 0 页,
+    文件第 1 页) level with the PTEs and PP 7 under a gap. The PTEs point to their
+    pages by dashed arrows, as on the fault-return page.
+
+    step 1: both page tables point to PP 5 and PP 6 with R/W 0, PP 7 is free.
+    2: process 2 writes VP 1 (a solid green arrow, 写入, in place of the dashed
+    line); its R/W turns red, with the cross and 页错误 under the page table.
+    3: the handler looks up the area: process 2's frame and label get dark
+    edges, and 查虚拟内存区域 stands under the page table. 4: 复制 copies PP 6
+    into PP 7 (文件第 1 页的副本), and process 2's PTE becomes R/W 1, PPN 7, the
+    changed cells with dark edges. Process 1 never changes."""
+    vw, pw, (rww, ppw) = COW_VW, COW_PW, COW_COLS
+    table = rww + ppw
+    vx1, tx1, px, tx2, vx2 = cow_columns()
+    rows = (COW_R0, COW_R0 + COW_RH)            # VP 0, VP 1
+    centre = [top + COW_RH / 2 for top in rows]
+    out = [title(vx1 + vw / 2, 14, "进程 1 的虚拟地址空间"), title(tx1 + table / 2, 14, "进程 1 的页表"),
+           title(px + pw / 2, 14, "物理内存"), title(tx2 + table / 2, 14, "进程 2 的页表"),
+           title(vx2 + vw / 2, 14, "进程 2 的虚拟地址空间")]
+    for proc, vx, tx, style in ((1, vx1, tx1, VIRT), (2, vx2, tx2, SECOND)):
+        mine = proc == 2                        # process 2 writes
+        mirror = proc == 2
+        # the address space: VP 0 and VP 1 in their area, between runs of other addresses
+        top = COW_HEAD + COW_HH
+        out += cell(vx, top, vw, COW_R0 - COW_PAD - 4 - top, "⋮", FREE, size=15)
+        out += cell(vx, COW_END + COW_PAD + 4, vw, 18, "⋮", FREE, size=15)
+        for k, row in enumerate(rows):
+            out += cell(vx, row, vw, COW_RH, f"VP {k}", style, size=15)
+        looked = mine and step == 3
+        out.append(rect(vx - COW_PAD, COW_R0 - COW_PAD, vw + 2 * COW_PAD,
+                        2 * COW_RH + 2 * COW_PAD, "none", INK if looked else style[1], rx=6,
+                        width=HOT if looked else 1.8))
+        # the area's label, under the column
+        ly = COW_END + COW_PAD + 4 + 18 + 18
+        out.append(label(vx + vw / 2, ly, "虚拟内存区域", NOTE, INK))
+        parts = [("私有映射，", FONT, INK, "normal"), ("可读可写", FONT, INK, "bold")]
+        width = sum(tw(s, NOTE) for s, *_ in parts)
+        out += label_line(vx + vw / 2 - width / 2, ly + 20 + NOTE * 0.36, parts, size=NOTE)
+        if looked:
+            out.append(rect(vx - COW_PAD, ly - 14, vw + 2 * COW_PAD, 48, "none", INK, rx=6,
+                            width=HOT))
+        # the page table: a header, ⋮ runs, and one PTE level with each page
+        cols = [ppw, rww] if mirror else [rww, ppw]
+        head = ["PPN", "R/W"] if mirror else ["R/W", "PPN"]
+        rw_col = 1 if mirror else 0
+        values = [["0", "5"], ["0", "6"]]
+        styles = {(r, c): (KERN if c == rw_col else PHYS) for r in range(2) for c in range(2)}
+        if mine and step in (2, 3):
+            styles[(1, rw_col)] = BAD
+        if mine and step == 4:
+            values[1] = ["1", "7"]
+        if mirror:
+            values = [list(reversed(v)) for v in values]
+        header, _ = grid(tx, COW_HEAD, cols, [], rh=COW_HH, header=head)
+        cells, _ = grid(tx, COW_R0, cols, values, rh=COW_RH, styles=styles, size=16)
+        out += header + cells
+        for top, high in ((COW_HEAD + COW_HH, COW_DOTS), (COW_END, 18)):
+            x = tx
+            for w in cols:
+                out += cell(x, top, w, high, "⋮", FREE, size=15)
+                x += w
+        if mine and step == 4:
+            out.append(rect(tx, rows[1], table, COW_RH, "none", INK, rx=0, width=HOT))
+        # a page and its PTE: the grey dashed line, or process 2's write to VP 1
+        near, far = (tx + table, vx) if mirror else (vx + vw, tx)
+        for k, y in enumerate(centre):
+            if mine and k == 1 and step >= 2:
+                out += flow(vx - 2, y, tx + table + 2, "写入", GREEN)
+            else:
+                out.append(line(near, y, far, y, MUTED, 1.6, dash=DASH))
+        # each PTE points to its physical page
+        edge = tx if mirror else tx + table
+        target = px + pw if mirror else px
+        for k, y in enumerate(centre):
+            goal = COW_P7 + COW_RH / 2 if (mine and k == 1 and step == 4) else y
+            out.append(arrow(edge + (-2 if mirror else 2), y, target + (2 if mirror else -2), goal,
+                             INK, dash=DASH))
+    # physical memory
+    out += cell(px, COW_HEAD + COW_HH, pw, COW_DOTS, "⋮", FREE, size=15)
+    copied = step == 4
+    pages = [(rows[0], "PP 5", "文件第 0 页", PHYS), (rows[1], "PP 6", "文件第 1 页", PHYS),
+             (COW_P7, "PP 7", "文件第 1 页的副本" if copied else "空闲", PHYS if copied else FREE)]
+    for top, name, sub, style in pages:
+        out.append(rect(px, top, pw, COW_RH, style[0], style[1], rx=0, width=1.4))
+        out.append(label(px + pw / 2, top + COW_RH / 2 - 9, name, 16, INK, font=MONO))
+        out.append(label(px + pw / 2, top + COW_RH / 2 + 11, sub, 14, MUTED))
+    out += cell(px, COW_P7 + COW_RH, pw, 18, "⋮", FREE, size=15)
+    if copied:
+        out.append(rect(px, COW_P7, pw, COW_RH, "none", INK, rx=0, width=HOT))
+        cx = px + pw / 2
+        out.append(arrow(cx, COW_END + 2, cx, COW_P7 - 2, INK))
+        out.append(label(cx + 10, (COW_END + COW_P7) / 2, "复制", NOTE, INK, anchor="start"))
+    # the step, under process 2's page table
+    ty = COW_END + 18 + 24
+    if step == 2:
+        out += cross(tx2 + 18, ty, 8)
+        out += tag(tx2 + 80, ty, "页错误", BAD)
+    elif step == 3:
+        out += tag(tx2 + table / 2, ty, "查虚拟内存区域", KERN)
+    return out
+
+
 def cow():
-    W, H = 820, 250
-    pitch, high = 66, 44
-    top = 60
-    vw, rww, ppw = 80, 56, 56
-    mx, mw = 350, 120
-    left_x = 20
-    right_x = W - left_x - (vw + rww + ppw)
-    frames = []
-    for step in range(3):
-        out = tag(left_x + (vw + rww + ppw) / 2, 16, "进程 1", VIRT)
-        out += tag(right_x + (vw + rww + ppw) / 2, 16, "进程 2", SECOND)
-        out.append(title(mx + mw / 2, 16, "物理内存"))
-        rows1 = [dict(name="VP 0", rw="0", ppn="5"), dict(name="VP 1", rw="0", ppn="6")]
-        rows2 = [dict(name="VP 0", rw="0", ppn="5"), dict(name="VP 1", rw="0", ppn="6")]
-        if step == 1:
-            rows2[1]["rw_bad"] = True
-        if step == 2:
-            rows2[1].update(rw="1", ppn="7", rw_hot=True, ppn_hot=True)
-        t1, edge1, ys = ptes(left_x, top, pitch, high, VIRT, rows1, (vw, rww, ppw))
-        t2, edge2, _ = ptes(right_x, top, pitch, high, SECOND, rows2, (vw, rww, ppw),
-                            mirror=True)
-        out += t1 + t2
-        items = [("PP 5", "", PHYS), ("PP 6", "", PHYS),
-                 ("PP 7", "PP 6 的副本", PHYS) if step == 2 else ("PP 7", "空闲", FREE)]
-        out += pager(mx, top, pitch, high, mw, items)
-        for index in range(2):
-            out.append(arrow(edge1 + 2, ys[index], mx - 2, ys[index], BLUE))
-        out.append(arrow(edge2 - 2, ys[0], mx + mw + 2, ys[0], GREEN))
-        if step < 2:
-            out.append(arrow(edge2 - 2, ys[1], mx + mw + 2, ys[1], GREEN))
-        else:
-            out.append(arrow(edge2 - 2, ys[1], mx + mw + 2, top + 2 * pitch + high / 2,
-                             GREEN))
-            gap_y = top + pitch + high
-            out.append(arrow(mx + mw / 2, gap_y + 1, mx + mw / 2, gap_y + pitch - high - 1, INK, 2))
-            out.append(label(mx + mw / 2 + 12, gap_y + (pitch - high) / 2, "复制", 15, INK, "bold",
-                             anchor="start"))
-        if step == 1:
-            # process 2 writes VP 1: the write comes in under the row, the fault is at R/W
-            below = top + pitch + high
-            vp_x = right_x + ppw + rww + vw / 2
-            out.append(arrow(vp_x, below + 30, vp_x, below + 2, GREEN))
-            out.append(label(vp_x, below + 42, "写入", NOTE, GREEN, "bold"))
-            out += tag(right_x + (ppw + rww) / 2, below + 26, "页错误", BAD)
-        frames.append(out)
-    save_frames("cow", W, H, frames)
+    """The four frames of private-cow (cow_frame()). They replace three frames
+    of 2026-11 that put the page, R/W and PPN in one row of cells with a brace
+    for the area beside them; the lecturer found them unreadable (「啊？这谁看得
+    懂，画完整一点啊」, 2026-12-05)."""
+    vx1, tx1, px, tx2, vx2 = cow_columns()
+    W = vx2 + COW_VW + 20
+    H = COW_P7 + COW_RH + 18 + 4
+    save_frames("cow", W, H, [cow_frame(step) for step in (1, 2, 3, 4)])
 
 
 def fork_cow():
@@ -839,12 +1293,16 @@ if __name__ == "__main__":
     page_fault_flow()
     fault_return()
     demand()
+    fault_steps()
+    demand_request()
+    valid_bit_cases()
     vm_rss()
     areas()
     fault_cases()
     memory_mapping()
     process_areas()
     mmap_file()
+    model_load()
     shared_mapping()
     mapping_write()
     private_naive()

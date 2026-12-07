@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Part 3: swapping and page replacement.
 
-Writes memory-full, swap-1..3, swap-cost, policy-opt-1..4, policy-fifo-1..4, belady,
+Writes memory-full, swap-1..6, swap-cost, policy-opt-1..4, policy-fifo-1..4, belady,
 policy-lru-1..4, clock-1..4, policy-chart, reclaim-timing, watermarks, ex-replace-blank and
 ex-replace-1..13 into ../assets. reclaim-timing is no longer on a page (2026-11-29).
 
@@ -18,86 +18,164 @@ from vmkit import *
 # ---------------------------------------------------------------------------
 # swap
 
-def swap_frames():
-    W, H = 980, 241                     # H is the bottom of the drawing plus 8
-    rh, tx, ty = 30, 110, 51
-    mx, mtop, mh, mw = 420, 81, 38, 130
-    dx, dy, dw, dh = 780, 55, 170, 178
-    mapping = {0: 0, 1: 1, 2: 2, 4: 3}                  # VP -> PP in the first frame
-    widths = [76, 76, 90]
+# The swap frames, drawn as the page-fault page (fault-steps) and copy-on-write
+# (cow) draw theirs (2026-12-05, the lecturer: 「68页开始的动画不太好，第一是和前面
+# 一样，把进程的地址空间画出来，第二是，还要画出重新访问被换出的页时，会有什么
+# 操作把它换回来」). Left to right: the process's virtual address space (VP 0 to
+# VP 4 between ⋮ runs), the page table (有效位 | PPN, one PTE level with each
+# page, tied to it by the grey dashed line), physical memory (four pages, PP 0 to
+# PP 3, as many as the memory has) and the swap space on the disk (a drum as in
+# model-load, with three blocks, 第 0 块 to 第 2 块, level with PP 1 to PP 3). A
+# PTE points to its physical page by a dark dashed arrow (the rule of the
+# fault-return page). The PTE of a page swapped out holds valid bit 0 and, in the
+# PPN cell, the block that keeps its contents (交换空间第 N 块): Linux keeps the
+# swap entry in the PTE that is not present (Gorman, Understanding the Linux
+# Virtual Memory Manager, chapter 11, 「When a page is swapped out, Linux uses the
+# corresponding PTE to store enough information to locate the page on disk
+# again.」, https://www.kernel.org/doc/gorman/html/understand/understand014.html).
+# The tags of a step sit in the rows, as on the page-fault page: 页错误 right of
+# the PTE that faults, 分配物理页 right of the PTE just set, 已满 under PP 3. The
+# canvas then ends at the ⋮ runs, and the question page before (memory-full, the
+# same canvas) keeps 20 px above its text. The first page that faults is the last
+# one, VP 4, so that every arrow from the PTEs to the memory is level in the first
+# frame, and the gap between the page table and the memory is wide enough for the
+# arrow from VP 4 to PP 1 to pass under the tag 页错误 of VP 1 in frames 4 and 5.
+SWAP_VX, SWAP_VW = 20, 140                       # the address space
+SWAP_TX, SWAP_COLS = 230, (80, 128)              # the page table: 有效位, PPN
+SWAP_PX, SWAP_PW = 588, 110                      # physical memory
+SWAP_DX, SWAP_DW = 830, 180                      # the swap space on the disk
+SWAP_HEAD, SWAP_RH, SWAP_DOTS = 28, 28, 16
+SWAP_R0 = SWAP_HEAD + SWAP_RH + SWAP_DOTS        # the row of VP 0, its PTE and PP 0
+SWAP_PAGE = SWAP_R0 + 5 * SWAP_RH                # under VP 4 and its PTE
+SWAP_W = SWAP_DX + SWAP_DW + 16
 
-    def build(step, question=False):
-        """One frame. The step is told by what the frame draws: the tags of
-        the first frame, the arrow to the disk, the rows and cells that
-        changed. question leaves out the disk: the state the part starts
-        from, with nothing of the answer."""
-        table_map = dict(mapping)
-        resident = {pp: f"VP {vp}" for vp, pp in mapping.items()}
-        swapped = set()
-        if step >= 2:
-            del table_map[1]
-            del resident[1]
-            swapped.add(1)
-        if step >= 3:
-            table_map[3] = 1
-            resident[1] = "VP 3"
-        out = []
-        # the page table
-        rows, styles = [], {}
-        for vp in range(5):
-            if vp in table_map:
-                rows.append([f"VP {vp}", "1", f"PP {table_map[vp]}"])
-            elif vp in swapped:
-                rows.append([f"VP {vp}", "0", "磁盘"])
-                styles[vp] = KERN
-            else:
-                rows.append([f"VP {vp}", "0", "–"])
-        styles[3] = PHYS if step == 3 else BAD         # the fault lasts until it is served
-        shapes, _ = grid(tx, ty, widths, rows, rh=rh, header=["虚拟页", "有效位", "位置"],
-                         styles=styles, size=16)
-        out += shapes
-        out.append(title(tx + sum(widths) / 2, 39, "页表"))
-        row_y = lambda vp: ty + rh * (vp + 1.5)
-        out.append(arrow(24, row_y(3), tx - 3, row_y(3), INK))
-        out.append(label(62, row_y(3) - 14, "访问", 15, INK))
-        # physical memory
-        out.append(title(mx + mw / 2, 39, "物理内存"))
-        for pp in range(4):
-            top = mtop + pp * mh
-            text_in = resident.get(pp, "")
-            fresh = step == 3 and pp == 1              # the page just brought in
-            out += cell(mx, top, mw, mh, text_in, PHYS if pp in resident else FREE,
-                        weight="bold" if fresh else "normal")
-            if fresh:
-                changed = rect(mx, top, mw, mh, "none", INK, rx=0, width=HOT)
-            out.append(label(mx + mw + 10, top + mh / 2, f"PP {pp}", 14, MUTED,
-                             anchor="start", font=MONO))
-        for vp, pp in table_map.items():
-            out.append(arrow(tx + sum(widths) + 2, row_y(vp), mx - 3,
-                             mtop + pp * mh + mh / 2, ORANGE))
-        if step == 3:
-            out.append(changed)
-        if step == 1:
-            out += tag(mx + mw + 52, 39, "已满", BAD)
-        if step < 3:
-            out += tag(62, row_y(3) + 24, "页错误", BAD)
-        if question:
-            return out
-        # the disk
-        out.append(title(dx + dw / 2, 39, "磁盘"))
-        out += disk(dx, dy, dw, dh, "交换空间", KERN)
-        if step >= 2:
-            out += cell(dx + 40, dy + dh - 52, dw - 80, 32, "VP 1", PHYS)
-        if step == 2:
-            out.append(arrow(mx + mw + 56, mtop + mh * 1.5, dx - 2, dy + dh - 36, INK, 2))
-            out.append(label((mx + mw + 56 + dx) / 2, mtop + mh * 1.5 - 8, "写出", 15, INK))
+
+def swap_state(step):
+    """What the page table, the memory and the swap space hold after a step.
+
+    1: the memory is full (VP 0 to VP 3), the access to VP 4 faults; 2: VP 1 is
+    written out to block 0 and PP 1 is freed; 3: PP 1 goes to VP 4, accessed for
+    the first time; 4: the access to VP 1 faults, the memory is full again; 5: VP 2
+    is written out to block 1 and PP 2 is freed; 6: VP 1 is read back from block 0
+    into PP 2."""
+    table = {0: ("pp", 0), 1: ("pp", 1), 2: ("pp", 2), 3: ("pp", 3), 4: None}
+    memory = {0: 0, 1: 1, 2: 2, 3: 3}
+    blocks = {}
+    if step >= 2:
+        table[1], memory[1], blocks[0] = ("swap", 0), None, 1
+    if step >= 3:
+        table[4], memory[1] = ("pp", 1), 4
+    if step >= 5:
+        table[2], memory[2], blocks[1] = ("swap", 1), None, 2
+    if step >= 6:
+        table[1], memory[2] = ("pp", 2), 1
+    return table, memory, blocks
+
+
+def swap_frame(step, with_disk=True):
+    """One frame of the swapping page. The step is told by the tags in the rows
+    (the cross and 页错误 while the fault is served, 分配物理页, 已满), the arrows
+    写出 and 读回, and the cells that changed, with dark edges.
+    with_disk=False leaves out the swap space: the first frame as the question
+    page shows it, on the same canvas, with nothing of the answer."""
+    vx, vw, tx, (vcol, pcol), px, pw = (SWAP_VX, SWAP_VW, SWAP_TX, SWAP_COLS, SWAP_PX,
+                                        SWAP_PW)
+    dx, dw, rh = SWAP_DX, SWAP_DW, SWAP_RH
+    sx = tx + vcol + pcol                        # right edge of the page table
+    table, memory, blocks = swap_state(step)
+    access = 4 if step <= 3 else 1               # the page whose access faults
+    served = step in (3, 6)                      # the fault has been served
+    centre = lambda row: SWAP_R0 + row * rh + rh / 2
+    changed = {2: {("pte", 1), ("block", 0)}, 3: {("pte", 4), ("pp", 1)},
+               5: {("pte", 2), ("block", 1)}, 6: {("pte", 1), ("pp", 2)}}.get(step, set())
+    out = [title(vx + vw / 2, 14, "进程的虚拟地址空间"), title(tx + sum(SWAP_COLS) / 2, 14, "页表"),
+           title(px + pw / 2, 14, "物理内存")]
+    # the address space
+    out += cell(vx, SWAP_HEAD + rh, vw, SWAP_DOTS, "⋮", FREE, size=15)
+    for vp in range(5):
+        out += cell(vx, SWAP_R0 + vp * rh, vw, rh, f"VP {vp}", VIRT, size=15)
+    out += cell(vx, SWAP_PAGE, vw, SWAP_DOTS, "⋮", FREE, size=15)
+    # the page table
+    header, _ = grid(tx, SWAP_HEAD, list(SWAP_COLS), [], rh=rh, header=["有效位", "PPN"])
+    out += header
+    for top, high in ((SWAP_HEAD + rh, SWAP_DOTS), (SWAP_PAGE, SWAP_DOTS)):
+        out += cell(tx, top, vcol, high, "⋮", FREE, size=15)
+        out += cell(tx + vcol, top, pcol, high, "⋮", FREE, size=15)
+    for vp in range(5):
+        top, entry = SWAP_R0 + vp * rh, table[vp]
+        if entry is None:
+            valid, where, style, font, size = "0", "–", KERN, MONO, 16
+        elif entry[0] == "swap":
+            valid, where, style, font, size = "0", f"交换空间第 {entry[1]} 块", KERN, FONT, 14
+        else:
+            valid, where, style, font, size = "1", str(entry[1]), PHYS, MONO, 16
+        vstyle = SECOND if valid == "1" else KERN
+        if vp == access and not served:
+            vstyle = BAD
+        out += cell(tx, top, vcol, rh, valid, vstyle, size=16)
+        out += cell(tx + vcol, top, pcol, rh, where, style, size=size, font=font)
+        if ("pte", vp) in changed:
+            out.append(rect(tx, top, vcol + pcol, rh, "none", INK, rx=0, width=HOT))
+    # a page and its PTE: the grey dashed line, or the access
+    for vp in range(5):
+        if vp == access:
+            out += flow(vx + vw + 2, centre(vp), tx - 2, "访问", BLUE)
+        else:
+            out.append(line(vx + vw, centre(vp), tx, centre(vp), MUTED, 1.6, dash=DASH))
+    # physical memory
+    for pp in range(4):
+        top, vp = SWAP_R0 + pp * rh, memory[pp]
+        if vp is None:
+            out += cell(px, top, pw, rh, "空闲", FREE, size=15, font=FONT, color=MUTED)
+        else:
+            out += cell(px, top, pw, rh, f"VP {vp}", PHYS, size=15)
+        if ("pp", pp) in changed:
+            out.append(rect(px, top, pw, rh, "none", INK, rx=0, width=HOT))
+        out.append(label(px + pw + 10, top + rh / 2, f"PP {pp}", 14, MUTED, anchor="start",
+                         font=MONO))
+    for vp in range(5):
+        entry = table[vp]
+        if entry and entry[0] == "pp":
+            out.append(arrow(sx + 2, centre(vp), px - 2, centre(entry[1]), INK, dash=DASH))
+    # the step, in the rows
+    if not served:
+        out += cross(sx + 16, centre(access), 8)
+        out += tag(sx + 70, centre(access), "页错误", BAD)
+    elif step == 3:
+        out += tag(sx + 90, centre(4), "分配物理页", SECOND)
+    if step in (1, 4):
+        out += tag(px + pw / 2, centre(4), "已满", BAD)
+    if not with_disk:
         return out
+    # the swap space: three blocks inside the drum, level with PP 1 to PP 3
+    out.append(title(dx + dw / 2, 14, "交换空间（磁盘）"))
+    out += disk(dx, SWAP_HEAD, dw, SWAP_PAGE + SWAP_DOTS - SWAP_HEAD, "", KERN)
+    bx, bw = dx + 18, 96
+    for block in range(3):
+        top = SWAP_R0 + (block + 1) * rh
+        vp = blocks.get(block)
+        out += cell(bx, top, bw, rh, f"VP {vp}" if vp is not None else "", PHYS if vp is not None
+                    else FREE, size=15)
+        if ("block", block) in changed:
+            out.append(rect(bx, top, bw, rh, "none", INK, rx=0, width=HOT))
+        out.append(label(bx + bw + 8, top + rh / 2, f"第 {block} 块", 14, MUTED, anchor="start"))
+    start = px + pw + 50                         # past the labels PP 0 to PP 3
+    if step in (2, 5):
+        pp, block = (1, 0) if step == 2 else (2, 1)
+        out += flow(start, centre(pp), bx - 2, "写出", INK)
+    elif step == 6:
+        out.append(arrow(bx - 2, centre(1), start, centre(2), INK))
+        out.append(label((bx + start) / 2 + 8, centre(1) - 2, "读回", NOTE, INK))
+    return out
 
-    # no line over the frames: the canvas starts at the names of the columns,
-    # and keeps 16 px under the disk for the text below the figure
-    save_frames("swap", W, H - 22 + 8, [build(step) for step in (1, 2, 3)], top=22)
-    # the first frame without the disk, cut to the page table and the memory
-    save("memory-full", 650, H - 22, build(1, question=True), top=22)
+
+def swap_frames():
+    """The six frames of the swapping page, and the first without the disk for
+    the page before it (memory-full), on the same canvas with the cells at the
+    same places, so that the next page adds only the swap space."""
+    H = SWAP_PAGE + SWAP_DOTS + 4
+    save_frames("swap", SWAP_W, H, [swap_frame(step) for step in range(1, 7)])
+    save("memory-full", SWAP_W, H, swap_frame(1, with_disk=False))
 
 
 # ---------------------------------------------------------------------------
@@ -105,47 +183,57 @@ def swap_frames():
 
 # The numbers of the page: one memory access, one page read from a solid-state
 # drive and from a hard disk drive, in ns, and the share of accesses that read
-# the disk.
+# each disk in the chart (2026-12-05, the lecturer: 1% for the solid-state
+# drive, 0.1% for the hard disk drive, one in a thousand for both before).
 MEMORY_NS, SSD_NS, HDD_NS = 100, 100_000, 10_000_000
-DISK_SHARE = 1 / 1000
+SSD_SHARE, HDD_SHARE = 1 / 100, 1 / 1000
 
 
 def swap_cost():
-    """The average memory access time on a linear axis, one bar per case: no
-    access reads the disk, one access in a thousand reads a solid-state drive,
-    one in a thousand reads a hard disk drive. A bar is the time of the memory
-    access, in the orange of memory, followed by the share of the disk read,
-    in the grey of the disk, so the first bar is drawn about 1/100 as long as
-    the last. The value at the end of a bar is the whole average."""
-    cases = (("没有访存读磁盘", 0), ("千分之一的访存读固态硬盘", SSD_NS),
-             ("千分之一的访存读机械硬盘", HDD_NS))
-    names_right, left, scale = 206, 222, 56          # x of the names, of 0 µs, px per µs
+    """The average memory access time on a linear axis, one bar per case: every
+    access goes to memory only, 1% of them read a solid-state drive, 0.1% of
+    them read a hard disk drive. A bar is the time of the memory access, in the
+    orange of memory, followed by the share of the disk read, in the grey of the
+    disk, so the first bar is drawn about 1/100 as long as the last. The value at
+    the end of a bar is the whole average. The names of the rows are the
+    lecturer's (2026-12-05: 「第一行："baseline：所有访存仅访问物理内存"，第二行
+    "其中1%的访存访问固态硬盘"，第三行"其中0.1%的xxx"」), and the column of the
+    names is as wide as the longest."""
+    cases = (("baseline：所有访存仅访问物理内存", 0, 0),
+             ("其中 1% 的访存访问固态硬盘", SSD_NS, SSD_SHARE),
+             ("其中 0.1% 的访存访问机械硬盘", HDD_NS, HDD_SHARE))
+    memory_us = MEMORY_NS / 1000
+    totals = [memory_us + share * disk_ns / 1000 for _, disk_ns, share in cases]
+    last = max(totals)
+    names_left = 26                                  # 16 px inside the window
+    names_right = names_left + max(tw(name, NOTE) for name, _, _ in cases)
+    left, scale = names_right + 16, 56               # x of 0 µs, px per µs
     top, pitch, bh = 26, 33, 23                      # the plot, one row, one bar
     bottom = top + pitch * len(cases)
     px = lambda us: left + scale * us
-    memory_us = MEMORY_NS / 1000
-    out = [title(left, 10, "平均访存时间（µs）", anchor="start")]
-    first, x = swatch(px(10.1) - 196, 1, PHYS, "访问内存")
+    out = [title(left, 10, "平均访存时延（µs）", anchor="start")]
+    first, x = swatch(px(last) - 196, 1, PHYS, "访问内存")
     second, _ = swatch(x, 1, KERN, "读磁盘")
     out += first + second
-    for tick in range(0, 11, 2):
+    for tick in range(0, math.floor(last) + 1, 2):
         out.append(line(px(tick), top, px(tick), bottom, GRID, 1))
         out.append(label(px(tick), bottom + 15, str(tick), SMALL, MUTED, font=MONO))
-    out.append(line(left, bottom, px(10.1) + 8, bottom, MUTED, 1.6))
+    out.append(line(left, bottom, px(last) + 8, bottom, MUTED, 1.6))
     out.append(line(left, top, left, bottom, MUTED, 1.6))
-    for index, (name, disk_ns) in enumerate(cases):
+    for index, ((name, _, _), total) in enumerate(zip(cases, totals)):
         middle = top + pitch * index + pitch / 2
-        disk_us = DISK_SHARE * disk_ns / 1000
         out.append(label(names_right, middle, name, NOTE, INK, anchor="end"))
         out += cell(px(0), middle - bh / 2, scale * memory_us, bh, "", PHYS)
-        if disk_us:
-            out += cell(px(memory_us), middle - bh / 2, scale * disk_us, bh, "", KERN)
-        total = memory_us + disk_us
+        if total > memory_us:
+            out += cell(px(memory_us), middle - bh / 2, scale * (total - memory_us), bh, "",
+                        KERN)
         out.append(label(px(total) + 10, middle, f"约 {round(total, 1):g} µs", NOTE, INK,
                          anchor="start"))
-    # the window keeps 4 px over the title and the same margin left and right, wide enough
-    # for check_bounds.py's estimate of the last value
-    save("swap-cost", 871, bottom + 30, out, left=10, top=-4)
+    # the window keeps 4 px over the title and 16 px left of the names; on the right it
+    # ends 10 px past the last value as check_bounds.py estimates its width, which
+    # leaves about the left margin past the value as drawn
+    right = px(last) + 10 + tw(f"约 {round(last, 1):g} µs", NOTE) + 10
+    save("swap-cost", round(right - 10), bottom + 30, out, left=10, top=-4)
 
 
 # ---------------------------------------------------------------------------
