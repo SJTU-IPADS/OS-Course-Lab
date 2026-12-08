@@ -3104,39 +3104,37 @@ text = 'Exercise: page faults on one instruction'
 # src: 练习：一条指令上的页错误
 
 ['ex-fault.slide.1']
-src_hash = 'add56527'
+src_hash = '0853a299'
 text = '''
 
 - The page size is 4 KB. The PC is `0x400000`, aligned to the start of a page. Every access below falls in a virtual memory area that allows it.
-1. The first instruction, `mov (%rax), %rbx`, reads 8 bytes from memory into a register. Can the instruction fetch raise a page fault? When these 8 bytes are aligned to 8 bytes, does the read touch two pages?
+1. The first instruction, `mov (%rax), %rbx`, reads 8 bytes into a register. Can the instruction fetch raise a page fault? Can the instruction itself cross a page? When the read is aligned to 8 bytes, does it touch two pages?
 2. Take a `char *` that points at the last byte of a page, cast it to `long *`, and read. Does this read touch two pages?
 3. The second instruction, `movsq`, reads 8 bytes from `(%rsi)` and writes them to `(%rdi)`. Aside from fetching the instruction, when does the read touch two pages, and when does the write?
 4. After the first instruction, the processor fetches the second. Does this fetch still raise a page fault? Consider: whether the two instructions are on the same page; a TLB flush in between; this page being swapped out.
-
 '''
 # src:
 # 
 # - 页的大小是 4 KB。PC 是 `0x400000`，与页的起始地址对齐。下面的访问都落在允许这次访问的虚拟内存区域里。
-# 1. 第一条 `mov (%rax), %rbx` 从内存读 8 字节到寄存器。取指可能发生页错误吗？这 8 个字节按 8 字节对齐时，读取会碰到两页吗？
+# 1. 第一条 `mov (%rax), %rbx` 读入 8 字节。取指可能发生页错误吗？指令本身可以跨页吗？按 8 字节对齐时，读取会碰到两页吗？
 # 2. 把指向一页末尾的 `char *` 强转成 `long *` 再读。这次读取会碰到两页吗？
 # 3. 第二条 `movsq` 从 `(%rsi)` 读 8 个字节，再写到 `(%rdi)`。除了取指令，读和写各自什么时候会碰到两页？
 # 4. 第一条执行完，再取第二条。这次取指还会发生页错误吗？考虑：两条是否在同一页；其间 TLB 被清空；这一页被换出。
 
 ['ex-fault.notes.1']
-src_hash = 'ad134b79'
+src_hash = 'f1952dbe'
 text = '''
 
-Walk through the four questions. Look only at the first instruction. Whether the fetch faults depends on how long the instruction is and where on the page it starts: it is 3 bytes, placed from the start of the page, and all three bytes are on this page.
+Walk through the four questions. Look only at the first instruction, and separate three things. The fetch depends on the valid bit: it is 3 bytes, placed from the start of the page, all three bytes are on this page, and a valid bit of 0 raises a page fault. The instruction itself is a sequence of bytes and can cross a page: when it starts at the last two bytes of a page, the remaining bytes are on the next page. In this problem the PC is at the start of the page, so it does not cross. The 8 bytes of data, aligned to 8 bytes, do not cross either.
 Question 2 is a corner case. 4 KB is a multiple of 8, so an 8-byte-aligned read lies entirely on one page, and that is how an ordinary program's `long` is placed. Point a `char *` at the last byte of a page and cast it to `long *` before reading: only then do these 8 bytes cross onto the next page.
-The `movsq` of question 3 both reads and writes. The `%ds` and `%es` that objdump prints are the default segments of a string instruction; the virtual addresses accessed are still `(%rsi)` and `(%rdi)`. When the addresses are aligned, each access stays on one page. The same cast can make the read or the write cross a page.
+The `movsq` of question 3 both reads and writes. The page writes `(%rsi)` and `(%rdi)`. The bytes `48 a5` contain no segment-override prefix. `%ds` and `%es` are the default segments; objdump prints them, and they are left off the slide. This instruction starts at `0x400003`, and its 2 bytes are still on the same page. A 2-byte instruction crosses a page only when it starts at the last byte of a page. When the addresses are aligned, the read and the write each stay on one page. The same cast can make the read or the write cross a page.
 Question 4 takes the fetch of the next instruction on its own. Judge the three cases separately: both instructions are on the page at `0x400000`; after the TLB is flushed the page table is walked again, and a valid bit that is still 1 is not a page fault; after this page is swapped out its valid bit is 0, and fetching again raises a page fault.
-
 '''
 # src:
 # 
-# 按四问往下走。先只看第一条。取指要看指令有多长、从页的哪里开始：它是 3 个字节，从页首排起，三个字节都在这一页。
+# 按四问往下走。先只看第一条，把三件事分开。取指看有效位：它是 3 个字节，从页首排起，三个字节都在这一页，有效位为 0 就发生页错误。指令本身是一串字节，可以跨页：从一页的最后两个字节开始时，其余字节在下一页。这一题的 PC 在页首，所以没有跨页。数据那 8 个字节按 8 字节对齐时也不跨页。
 # 第 2 问是边界情况。4 KB 是 8 的倍数，按 8 字节对齐的读取整段落在一页里，普通程序里的 long 就是这样。把 char * 指到一页的最后一个字节，再强转成 long * 来读，这 8 个字节才跨到下一页。
-# 第 3 问的 movsq 同时有读和写。objdump 写的 %ds 与 %es 是串指令的默认段，访问的虚拟地址仍是 (%rsi) 与 (%rdi)。对齐时各在一页内，强转可以让读或写跨页。
+# 第 3 问的 movsq 同时有读和写。页面写成 (%rsi) 与 (%rdi)。48 a5 没有段覆盖前缀，%ds 与 %es 是默认段，objdump 会印出来，课堂上不写。这条指令从 0x400003 开始，2 个字节仍在同一页；2 字节的指令要从一页的最后一个字节开始才会跨页。地址对齐时，读和写各在一页内，强转可以让读或写跨页。
 # 第 4 问把取下一条指令单独拿出来。三条分别判断：两条指令都在 0x400000 这一页；TLB 被清空后要再查页表，有效位仍为 1 就不是页错误；这一页被换出后有效位为 0，再取指发生页错误。
 
 ['ex-fault-answer.title']
@@ -3145,35 +3143,33 @@ text = 'Answer: page faults on one instruction'
 # src: 答案：一条指令上的页错误
 
 ['ex-fault-answer.slide.1']
-src_hash = 'a92e0564'
+src_hash = 'f6e608fa'
 text = '''
 
-1. The fetch: `mov (%rax), %rbx` is 3 bytes, placed from the start of the page, all on this page. When the valid bit is 0, the fetch raises a page fault. An 8-byte-aligned read does not cross a page: 4 KB is a multiple of 8, so the 8 bytes lie entirely on the same page.
+1. The fetch: the 3 bytes are placed from the start of the page, all on this page. A valid bit of 0 raises a page fault. An instruction can cross a page: starting at the last two bytes of a page, the remaining bytes are on the next page. In this problem the PC is at the start of the page, so it does not cross. An 8-byte-aligned read does not cross either: 4 KB is a multiple of 8.
 2. This is a corner case. A `char *` points at the last byte of a page; cast to `long *` and read, and the read continues for 7 more bytes, which are on the next page. When the valid bit of each page is 0, each page raises one page fault.
 3. The read and the write of `movsq` are also 8 bytes, and fetching this instruction is still on the same page. When the addresses are aligned, the read and the write each occupy one page. The same cast can make the read or the write cross a page, at most two pages each, and those pages can differ from the instruction's page.
 4. The two instructions are 5 bytes together, both on the page at `0x400000`. While the page is still valid, fetching again does not raise a page fault. After the TLB is flushed the page table is walked again; the valid bit is still 1, and this is not a page fault. After the page is swapped out the valid bit is 0, and a page fault is raised.
-
 '''
 # src:
 # 
-# 1. 取指：`mov (%rax), %rbx` 是 3 个字节，从页首排起，都在这一页里。有效位为 0 时，取指发生页错误。按 8 字节对齐的读取不跨页：4 KB 是 8 的倍数，8 个字节整段都在同一页。
+# 1. 取指：3 个字节从页首排起，都在这一页。有效位为 0 时发生页错误。指令可以跨页：从一页的最后两个字节开始，其余字节在下一页。本题 PC 在页首，没有跨页。8 字节对齐的读取也不跨页：4 KB 是 8 的倍数。
 # 2. 这是边界情况。`char *` 指向一页的最后一个字节，强转成 `long *` 再读，会从这一字节再读出 7 个字节，后 7 个字节在下一页。两页的有效位为 0 时，各发生一次页错误。
 # 3. `movsq` 的读和写同样是 8 个字节，取指仍在同一页。地址对齐时，读和写各占一页。同样的强转可以让读或写跨页，各最多两页，也可以与指令页不同。
 # 4. 两条指令共 5 个字节，都在 `0x400000` 这一页。页仍有效时，再取指不发生页错误。TLB 被清空后要再查页表，有效位仍为 1，这不是页错误。页被换出后有效位为 0，发生页错误。
 
 ['ex-fault-answer.notes.1']
-src_hash = '4fa4e82d'
+src_hash = '6ec7d4f8'
 text = '''
 
-After the handler sets a page's valid bit to 1, the CPU re-executes the instruction, and a page already handled does not raise another page fault for the same access. Crossing a page boundary is one fault per page.
+After the handler sets a page's valid bit to 1, the CPU re-executes the instruction, and a page already handled does not raise another page fault for the same access. Crossing a page boundary is one fault per page. In question 1, the 3-byte instruction crosses a page when it starts at offset 4094 or 4095, that is, at the last two bytes of the page.
 Question 2 can be written as a `char *p` pointing at the last byte of some page, with `*(long *)p` reading 8 bytes from there. The address a compiler chooses for a `long` is aligned, so an ordinary `long` read does not do this.
 In question 3, the two pages of the read and the two pages of the write can all differ from each other, and from the page that holds the instruction. The question asks students to judge each memory access on its own. It does not ask them to add the counts into one total.
 Question 4 separates a TLB miss from a page fault. Flushing the TLB only means the entry is not in the TLB. When the valid bit in the page table is still 1, the fetch continues once the page table has been walked. After the page is swapped out the valid bit is 0, and that same fetch raises a page fault.
-
 '''
 # src:
 # 
-# 处理程序把一页的有效位设为 1 之后，CPU 重新执行这条指令，已经处理过的页不再因为同一次访问发生页错误。跨页是两页各一次。
+# 处理程序把一页的有效位设为 1 之后，CPU 重新执行这条指令，已经处理过的页不再因为同一次访问发生页错误。跨页是两页各一次。第 1 问里，3 字节指令从偏移 4094 或 4095 开始时跨页，也就是从这一页的最后两个字节开始。
 # 第 2 问可以写成 `char *p` 指向某页的最后一个字节，`*(long *)p` 从那里读 8 个字节。编译器为 `long` 安排的地址是对齐的，所以普通的 `long` 读取不会这样。
 # 第 3 问里，读的两页与写的两页可以互不相同，也可以与指令所在的页不同。题目要学生分别判断每一次访存，不要求把次数加成一个总数。
 # 第 4 问要把 TLB 未命中和页错误分开。TLB 被清空只是这一项不在 TLB 里，页表里的有效位仍为 1 时，查完页表就继续取指。换出之后有效位为 0，同一次取指才发生页错误。
