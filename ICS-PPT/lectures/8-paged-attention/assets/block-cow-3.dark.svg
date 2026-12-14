@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 0 1060 296" width="1060" height="296">
+<defs><marker id="ah-156082" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#68b4d4"/></marker><marker id="ah-e97132" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ee8a52"/></marker><marker id="ah-0e2841" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c6d8ea"/></marker><marker id="ah-2e7d4f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#78c07c"/></marker><marker id="ah-c0392b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f37b84"/></marker><marker id="ah-5a6b78" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#99a6b3"/></marker><marker id="ah-9fb5c3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#556067"/></marker><marker id="ah-6c5a9c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b3a2e0"/></marker></defs>
+<text x="208.0" y="22.1" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="17" font-weight="bold" fill="#c6d8ea" text-anchor="middle">逻辑块</text>
+<text x="446.0" y="22.1" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="17" font-weight="bold" fill="#c6d8ea" text-anchor="middle">块表</text>
+<text x="820.0" y="22.1" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="17" font-weight="bold" fill="#c6d8ea" text-anchor="middle">物理块</text>
+<rect x="696.0" y="34.0" width="62.0" height="24.0" rx="2" fill="#1b1d1f" stroke="#556067" stroke-width="1.4"/>
+<rect x="758.0" y="34.0" width="62.0" height="24.0" rx="2" fill="#1b1d1f" stroke="#556067" stroke-width="1.4"/>
+<rect x="820.0" y="34.0" width="62.0" height="24.0" rx="2" fill="#1b1d1f" stroke="#556067" stroke-width="1.4"/>
+<rect x="882.0" y="34.0" width="62.0" height="24.0" rx="2" fill="#1b1d1f" stroke="#556067" stroke-width="1.4"/>
+<rect x="696.0" y="34.0" width="248.0" height="24.0" rx="2" fill="none" stroke="#c6d8ea" stroke-width="1.8"/>
+<text x="686.0" y="51.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#99a6b3" text-anchor="end">块 0</text>
+<rect x="696.0" y="62.0" width="62.0" height="24.0" rx="2" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="727.0" y="79.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">years</text>
+<rect x="758.0" y="62.0" width="62.0" height="24.0" rx="2" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="789.0" y="79.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">ago</text>
+<rect x="820.0" y="62.0" width="62.0" height="24.0" rx="2" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="851.0" y="79.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">our</text>
+<rect x="882.0" y="62.0" width="62.0" height="24.0" rx="2" fill="#46301f" stroke="#ee8a52" stroke-width="1.4"/>
+<text x="913.0" y="79.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">mothers</text>
+<rect x="696.0" y="62.0" width="248.0" height="24.0" rx="2" fill="none" stroke="#c6d8ea" stroke-width="1.8"/>
+<text x="686.0" y="79.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#99a6b3" text-anchor="end">块 1</text>
+<rect x="696.0" y="90.0" width="62.0" height="24.0" rx="2" fill="#1b1d1f" stroke="#556067" stroke-width="1.4"/>
+<rect x="758.0" y="90.0" width="62.0" height="24.0" rx="2" fill="#1b1d1f" stroke="#556067" stroke-width="1.4"/>
+<rect x="820.0" y="90.0" width="62.0" height="24.0" rx="2" fill="#1b1d1f" stroke="#556067" stroke-width="1.4"/>
+<rect x="882.0" y="90.0" width="62.0" height="24.0" rx="2" fill="#1b1d1f" stroke="#556067" stroke-width="1.4"/>
+<rect x="696.0" y="90.0" width="248.0" height="24.0" rx="2" fill="none" stroke="#c6d8ea" stroke-width="1.8"/>
+<text x="686.0" y="107.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#99a6b3" text-anchor="end">块 2</text>
+<rect x="696.0" y="118.0" width="62.0" height="24.0" rx="2" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="727.0" y="135.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">years</text>
+<rect x="758.0" y="118.0" width="62.0" height="24.0" rx="2" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="789.0" y="135.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">ago</text>
+<rect x="820.0" y="118.0" width="62.0" height="24.0" rx="2" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="851.0" y="135.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">our</text>
+<rect x="882.0" y="118.0" width="62.0" height="24.0" rx="2" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="913.0" y="135.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">fathers</text>
+<rect x="696.0" y="118.0" width="248.0" height="24.0" rx="2" fill="none" stroke="#c6d8ea" stroke-width="1.8"/>
+<text x="686.0" y="135.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#99a6b3" text-anchor="end">块 3</text>
+<rect x="696.0" y="146.0" width="62.0" height="24.0" rx="2" fill="#1b1d1f" stroke="#556067" stroke-width="1.4"/>
+<rect x="758.0" y="146.0" width="62.0" height="24.0" rx="2" fill="#1b1d1f" stroke="#556067" stroke-width="1.4"/>
+<rect x="820.0" y="146.0" width="62.0" height="24.0" rx="2" fill="#1b1d1f" stroke="#556067" stroke-width="1.4"/>
+<rect x="882.0" y="146.0" width="62.0" height="24.0" rx="2" fill="#1b1d1f" stroke="#556067" stroke-width="1.4"/>
+<rect x="696.0" y="146.0" width="248.0" height="24.0" rx="2" fill="none" stroke="#c6d8ea" stroke-width="1.8"/>
+<text x="686.0" y="163.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#99a6b3" text-anchor="end">块 4</text>
+<rect x="696.0" y="174.0" width="62.0" height="24.0" rx="2" fill="#1b1d1f" stroke="#556067" stroke-width="1.4"/>
+<rect x="758.0" y="174.0" width="62.0" height="24.0" rx="2" fill="#1b1d1f" stroke="#556067" stroke-width="1.4"/>
+<rect x="820.0" y="174.0" width="62.0" height="24.0" rx="2" fill="#1b1d1f" stroke="#556067" stroke-width="1.4"/>
+<rect x="882.0" y="174.0" width="62.0" height="24.0" rx="2" fill="#1b1d1f" stroke="#556067" stroke-width="1.4"/>
+<rect x="696.0" y="174.0" width="248.0" height="24.0" rx="2" fill="none" stroke="#c6d8ea" stroke-width="1.8"/>
+<text x="686.0" y="191.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#99a6b3" text-anchor="end">块 5</text>
+<rect x="696.0" y="202.0" width="62.0" height="24.0" rx="2" fill="#1b1d1f" stroke="#556067" stroke-width="1.4"/>
+<rect x="758.0" y="202.0" width="62.0" height="24.0" rx="2" fill="#1b1d1f" stroke="#556067" stroke-width="1.4"/>
+<rect x="820.0" y="202.0" width="62.0" height="24.0" rx="2" fill="#1b1d1f" stroke="#556067" stroke-width="1.4"/>
+<rect x="882.0" y="202.0" width="62.0" height="24.0" rx="2" fill="#1b1d1f" stroke="#556067" stroke-width="1.4"/>
+<rect x="696.0" y="202.0" width="248.0" height="24.0" rx="2" fill="none" stroke="#c6d8ea" stroke-width="1.8"/>
+<text x="686.0" y="219.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#99a6b3" text-anchor="end">块 6</text>
+<rect x="696.0" y="230.0" width="62.0" height="24.0" rx="2" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="727.0" y="247.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">Four</text>
+<rect x="758.0" y="230.0" width="62.0" height="24.0" rx="2" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="789.0" y="247.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">score</text>
+<rect x="820.0" y="230.0" width="62.0" height="24.0" rx="2" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="851.0" y="247.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">and</text>
+<rect x="882.0" y="230.0" width="62.0" height="24.0" rx="2" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="913.0" y="247.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">seven</text>
+<rect x="696.0" y="230.0" width="248.0" height="24.0" rx="2" fill="none" stroke="#c6d8ea" stroke-width="1.8"/>
+<text x="686.0" y="247.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#99a6b3" text-anchor="end">块 7</text>
+<text x="966.0" y="21.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="bold" fill="#c6d8ea" text-anchor="middle">引用计数</text>
+<circle cx="966.0" cy="242.0" r="12.0" fill="#1b1d1f" stroke="#c6d8ea" stroke-width="1.8"/>
+<text x="966.0" y="247.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="bold" fill="#c6d8ea" text-anchor="middle">2</text>
+<circle cx="966.0" cy="74.0" r="12.0" fill="#1b1d1f" stroke="#ee8a52" stroke-width="1.8"/>
+<text x="966.0" y="79.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="bold" fill="#ee8a52" text-anchor="middle">1</text>
+<circle cx="966.0" cy="130.0" r="12.0" fill="#1b1d1f" stroke="#ee8a52" stroke-width="1.8"/>
+<text x="966.0" y="135.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="bold" fill="#ee8a52" text-anchor="middle">1</text>
+<text x="84.0" y="57.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#68b4d4" text-anchor="start">样本 A1</text>
+<rect x="356.0" y="44.0" width="60.0" height="24.0" rx="0" fill="#2b2f33" stroke="#556067" stroke-width="1.2"/>
+<text x="386.0" y="61.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="bold" fill="#c6d8ea" text-anchor="middle">逻辑块</text>
+<rect x="416.0" y="44.0" width="60.0" height="24.0" rx="0" fill="#2b2f33" stroke="#556067" stroke-width="1.2"/>
+<text x="446.0" y="61.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="bold" fill="#c6d8ea" text-anchor="middle">物理块</text>
+<rect x="476.0" y="44.0" width="60.0" height="24.0" rx="0" fill="#2b2f33" stroke="#556067" stroke-width="1.2"/>
+<text x="506.0" y="61.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="bold" fill="#c6d8ea" text-anchor="middle">填入数</text>
+<rect x="356.0" y="68.0" width="60.0" height="24.0" rx="0" fill="#1b1d1f" stroke="#556067" stroke-width="1.2"/>
+<text x="386.0" y="85.4" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">0</text>
+<rect x="416.0" y="68.0" width="60.0" height="24.0" rx="0" fill="#1b1d1f" stroke="#556067" stroke-width="1.2"/>
+<text x="446.0" y="85.4" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">7</text>
+<rect x="476.0" y="68.0" width="60.0" height="24.0" rx="0" fill="#1b1d1f" stroke="#556067" stroke-width="1.2"/>
+<text x="506.0" y="85.4" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">4</text>
+<rect x="356.0" y="92.0" width="60.0" height="24.0" rx="0" fill="#1b1d1f" stroke="#556067" stroke-width="1.2"/>
+<text x="386.0" y="109.4" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">1</text>
+<rect x="416.0" y="92.0" width="60.0" height="24.0" rx="0" fill="#1b1d1f" stroke="#556067" stroke-width="1.2"/>
+<text x="446.0" y="109.4" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">3</text>
+<rect x="476.0" y="92.0" width="60.0" height="24.0" rx="0" fill="#1b1d1f" stroke="#556067" stroke-width="1.2"/>
+<text x="506.0" y="109.4" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">4</text>
+<rect x="84.0" y="68.0" width="62.0" height="24.0" rx="2" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="115.0" y="85.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">Four</text>
+<rect x="146.0" y="68.0" width="62.0" height="24.0" rx="2" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="177.0" y="85.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">score</text>
+<rect x="208.0" y="68.0" width="62.0" height="24.0" rx="2" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="239.0" y="85.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">and</text>
+<rect x="270.0" y="68.0" width="62.0" height="24.0" rx="2" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="301.0" y="85.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">seven</text>
+<rect x="84.0" y="68.0" width="248.0" height="24.0" rx="2" fill="none" stroke="#c6d8ea" stroke-width="1.8"/>
+<text x="74.0" y="85.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#99a6b3" text-anchor="end">逻辑块 0</text>
+<line x1="338.0" y1="80.0" x2="350.0" y2="80.0" stroke="#556067" stroke-width="1.4" stroke-dasharray="4 3"/>
+<line x1="540.0" y1="80.0" x2="650.0" y2="238.0" stroke="#68b4d4" stroke-width="1.8" marker-end="url(#ah-156082)"/>
+<rect x="84.0" y="92.0" width="62.0" height="24.0" rx="2" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="115.0" y="109.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">years</text>
+<rect x="146.0" y="92.0" width="62.0" height="24.0" rx="2" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="177.0" y="109.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">ago</text>
+<rect x="208.0" y="92.0" width="62.0" height="24.0" rx="2" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="239.0" y="109.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">our</text>
+<rect x="270.0" y="92.0" width="62.0" height="24.0" rx="2" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="301.0" y="109.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">fathers</text>
+<rect x="84.0" y="92.0" width="248.0" height="24.0" rx="2" fill="none" stroke="#c6d8ea" stroke-width="1.8"/>
+<text x="74.0" y="109.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#99a6b3" text-anchor="end">逻辑块 1</text>
+<line x1="338.0" y1="104.0" x2="350.0" y2="104.0" stroke="#556067" stroke-width="1.4" stroke-dasharray="4 3"/>
+<line x1="540.0" y1="104.0" x2="650.0" y2="126.0" stroke="#68b4d4" stroke-width="1.8" marker-end="url(#ah-156082)"/>
+<text x="84.0" y="163.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#68b4d4" text-anchor="start">样本 A2</text>
+<rect x="356.0" y="150.0" width="60.0" height="24.0" rx="0" fill="#2b2f33" stroke="#556067" stroke-width="1.2"/>
+<text x="386.0" y="167.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="bold" fill="#c6d8ea" text-anchor="middle">逻辑块</text>
+<rect x="416.0" y="150.0" width="60.0" height="24.0" rx="0" fill="#2b2f33" stroke="#556067" stroke-width="1.2"/>
+<text x="446.0" y="167.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="bold" fill="#c6d8ea" text-anchor="middle">物理块</text>
+<rect x="476.0" y="150.0" width="60.0" height="24.0" rx="0" fill="#2b2f33" stroke="#556067" stroke-width="1.2"/>
+<text x="506.0" y="167.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="bold" fill="#c6d8ea" text-anchor="middle">填入数</text>
+<rect x="356.0" y="174.0" width="60.0" height="24.0" rx="0" fill="#1b1d1f" stroke="#556067" stroke-width="1.2"/>
+<text x="386.0" y="191.4" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">0</text>
+<rect x="416.0" y="174.0" width="60.0" height="24.0" rx="0" fill="#1b1d1f" stroke="#556067" stroke-width="1.2"/>
+<text x="446.0" y="191.4" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">7</text>
+<rect x="476.0" y="174.0" width="60.0" height="24.0" rx="0" fill="#1b1d1f" stroke="#556067" stroke-width="1.2"/>
+<text x="506.0" y="191.4" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">4</text>
+<rect x="356.0" y="198.0" width="60.0" height="24.0" rx="0" fill="#46301f" stroke="#556067" stroke-width="1.2"/>
+<rect x="357.5" y="199.5" width="57.0" height="21.0" rx="0" fill="none" stroke="#ee8a52" stroke-width="1.6"/>
+<text x="386.0" y="215.4" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="15" font-weight="bold" fill="#c6d8ea" text-anchor="middle">1</text>
+<rect x="416.0" y="198.0" width="60.0" height="24.0" rx="0" fill="#46301f" stroke="#556067" stroke-width="1.2"/>
+<rect x="417.5" y="199.5" width="57.0" height="21.0" rx="0" fill="none" stroke="#ee8a52" stroke-width="1.6"/>
+<text x="446.0" y="215.4" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="15" font-weight="bold" fill="#c6d8ea" text-anchor="middle">1</text>
+<rect x="476.0" y="198.0" width="60.0" height="24.0" rx="0" fill="#46301f" stroke="#556067" stroke-width="1.2"/>
+<rect x="477.5" y="199.5" width="57.0" height="21.0" rx="0" fill="none" stroke="#ee8a52" stroke-width="1.6"/>
+<text x="506.0" y="215.4" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="15" font-weight="bold" fill="#c6d8ea" text-anchor="middle">4</text>
+<rect x="84.0" y="174.0" width="62.0" height="24.0" rx="2" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="115.0" y="191.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">Four</text>
+<rect x="146.0" y="174.0" width="62.0" height="24.0" rx="2" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="177.0" y="191.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">score</text>
+<rect x="208.0" y="174.0" width="62.0" height="24.0" rx="2" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="239.0" y="191.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">and</text>
+<rect x="270.0" y="174.0" width="62.0" height="24.0" rx="2" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="301.0" y="191.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">seven</text>
+<rect x="84.0" y="174.0" width="248.0" height="24.0" rx="2" fill="none" stroke="#c6d8ea" stroke-width="1.8"/>
+<text x="74.0" y="191.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#99a6b3" text-anchor="end">逻辑块 0</text>
+<line x1="338.0" y1="186.0" x2="350.0" y2="186.0" stroke="#556067" stroke-width="1.4" stroke-dasharray="4 3"/>
+<line x1="540.0" y1="186.0" x2="650.0" y2="246.0" stroke="#68b4d4" stroke-width="1.8" marker-end="url(#ah-156082)"/>
+<rect x="84.0" y="198.0" width="62.0" height="24.0" rx="2" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="115.0" y="215.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">years</text>
+<rect x="146.0" y="198.0" width="62.0" height="24.0" rx="2" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="177.0" y="215.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">ago</text>
+<rect x="208.0" y="198.0" width="62.0" height="24.0" rx="2" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="239.0" y="215.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">our</text>
+<rect x="270.0" y="198.0" width="62.0" height="24.0" rx="2" fill="#46301f" stroke="#ee8a52" stroke-width="1.4"/>
+<text x="301.0" y="215.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#c6d8ea" text-anchor="middle">mothers</text>
+<rect x="84.0" y="198.0" width="248.0" height="24.0" rx="2" fill="none" stroke="#c6d8ea" stroke-width="1.8"/>
+<text x="74.0" y="215.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="normal" fill="#99a6b3" text-anchor="end">逻辑块 1</text>
+<line x1="338.0" y1="210.0" x2="350.0" y2="210.0" stroke="#556067" stroke-width="1.4" stroke-dasharray="4 3"/>
+<line x1="540.0" y1="210.0" x2="650.0" y2="78.0" stroke="#ee8a52" stroke-width="2.4" marker-end="url(#ah-e97132)"/>
+<text x="530.0" y="286.5" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="18" font-weight="bold" fill="#c6d8ea" text-anchor="middle" xml:space="preserve">3 / 3    块 1 只剩一个引用，A2 直接写入 mothers</text>
+</svg>

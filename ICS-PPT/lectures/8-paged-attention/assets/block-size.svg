@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 225" width="1060" height="225">
+<defs><marker id="ah-156082" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#156082"/></marker><marker id="ah-e97132" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e97132"/></marker><marker id="ah-0e2841" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0e2841"/></marker><marker id="ah-2e7d4f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d4f"/></marker><marker id="ah-c0392b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker><marker id="ah-5a6b78" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a6b78"/></marker><marker id="ah-9fb5c3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9fb5c3"/></marker><marker id="ah-6c5a9c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6c5a9c"/></marker></defs>
+<rect x="393.0" y="12.0" width="18.0" height="18.0" rx="2" fill="#eaf3f7" stroke="#156082" stroke-width="1.6"/>
+<text x="417.0" y="26.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="normal" fill="#0e2841" text-anchor="start">21 个 token 的键和值</text>
+<rect x="611.0" y="12.0" width="18.0" height="18.0" rx="2" fill="#fbe7e5" stroke="#c0392b" stroke-width="1.6"/>
+<text x="635.0" y="26.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="normal" fill="#0e2841" text-anchor="start">空位</text>
+<text x="153.0" y="94.1" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="17" font-weight="bold" fill="#0e2841" text-anchor="end">每块 4 个 token</text>
+<rect x="174.0" y="66.0" width="21.0" height="44.0" rx="2" fill="#eaf3f7" stroke="#156082" stroke-width="1.4"/>
+<rect x="195.0" y="66.0" width="21.0" height="44.0" rx="2" fill="#eaf3f7" stroke="#156082" stroke-width="1.4"/>
+<rect x="216.0" y="66.0" width="21.0" height="44.0" rx="2" fill="#eaf3f7" stroke="#156082" stroke-width="1.4"/>
+<rect x="237.0" y="66.0" width="21.0" height="44.0" rx="2" fill="#eaf3f7" stroke="#156082" stroke-width="1.4"/>
+<rect x="174.0" y="66.0" width="84.0" height="44.0" rx="2" fill="none" stroke="#0e2841" stroke-width="1.8"/>
+<rect x="268.0" y="66.0" width="21.0" height="44.0" rx="2" fill="#eaf3f7" stroke="#156082" stroke-width="1.4"/>
+<rect x="289.0" y="66.0" width="21.0" height="44.0" rx="2" fill="#eaf3f7" stroke="#156082" stroke-width="1.4"/>
+<rect x="310.0" y="66.0" width="21.0" height="44.0" rx="2" fill="#eaf3f7" stroke="#156082" stroke-width="1.4"/>
+<rect x="331.0" y="66.0" width="21.0" height="44.0" rx="2" fill="#eaf3f7" stroke="#156082" stroke-width="1.4"/>
+<rect x="268.0" y="66.0" width="84.0" height="44.0" rx="2" fill="none" stroke="#0e2841" stroke-width="1.8"/>
+<rect x="362.0" y="66.0" width="21.0" height="44.0" rx="2" fill="#eaf3f7" stroke="#156082" stroke-width="1.4"/>
+<rect x="383.0" y="66.0" width="21.0" height="44.0" rx="2" fill="#eaf3f7" stroke="#156082" stroke-width="1.4"/>
+<rect x="404.0" y="66.0" width="21.0" height="44.0" rx="2" fill="#eaf3f7" stroke="#156082" stroke-width="1.4"/>
+<rect x="425.0" y="66.0" width="21.0" height="44.0" rx="2" fill="#eaf3f7" stroke="#156082" stroke-width="1.4"/>
+<rect x="362.0" y="66.0" width="84.0" height="44.0" rx="2" fill="none" stroke="#0e2841" stroke-width="1.8"/>
+<rect x="456.0" y="66.0" width="21.0" height="44.0" rx="2" fill="#eaf3f7" stroke="#156082" stroke-width="1.4"/>
+<rect x="477.0" y="66.0" width="21.0" height="44.0" rx="2" fill="#eaf3f7" stroke="#156082" stroke-width="1.4"/>
+<rect x="498.0" y="66.0" width="21.0" height="44.0" rx="2" fill="#eaf3f7" stroke="#156082" stroke-width="1.4"/>
+<rect x="519.0" y="66.0" width="21.0" height="44.0" rx="2" fill="#eaf3f7" stroke="#156082" stroke-width="1.4"/>
+<rect x="456.0" y="66.0" width="84.0" height="44.0" rx="2" fill="none" stroke="#0e2841" stroke-width="1.8"/>
+<rect x="550.0" y="66.0" width="21.0" height="44.0" rx="2" fill="#eaf3f7" stroke="#156082" stroke-width="1.4"/>
+<rect x="571.0" y="66.0" width="21.0" height="44.0" rx="2" fill="#eaf3f7" stroke="#156082" stroke-width="1.4"/>
+<rect x="592.0" y="66.0" width="21.0" height="44.0" rx="2" fill="#eaf3f7" stroke="#156082" stroke-width="1.4"/>
+<rect x="613.0" y="66.0" width="21.0" height="44.0" rx="2" fill="#eaf3f7" stroke="#156082" stroke-width="1.4"/>
+<rect x="550.0" y="66.0" width="84.0" height="44.0" rx="2" fill="none" stroke="#0e2841" stroke-width="1.8"/>
+<rect x="644.0" y="66.0" width="21.0" height="44.0" rx="2" fill="#eaf3f7" stroke="#156082" stroke-width="1.4"/>
+<rect x="665.0" y="66.0" width="21.0" height="44.0" rx="2" fill="#fbe7e5" stroke="#c0392b" stroke-width="1.4"/>
+<rect x="686.0" y="66.0" width="21.0" height="44.0" rx="2" fill="#fbe7e5" stroke="#c0392b" stroke-width="1.4"/>
+<rect x="707.0" y="66.0" width="21.0" height="44.0" rx="2" fill="#fbe7e5" stroke="#c0392b" stroke-width="1.4"/>
+<rect x="644.0" y="66.0" width="84.0" height="44.0" rx="2" fill="none" stroke="#0e2841" stroke-width="1.8"/>
+<text x="886.0" y="94.1" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="17" font-weight="bold" fill="#0e2841" text-anchor="start">6 块，空 3 格</text>
+<text x="153.0" y="184.1" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="17" font-weight="bold" fill="#0e2841" text-anchor="end">每块 16 个 token</text>
+<rect x="174.0" y="156.0" width="21.0" height="44.0" rx="2" fill="#eaf3f7" stroke="#156082" stroke-width="1.4"/>
+<rect x="195.0" y="156.0" width="21.0" height="44.0" rx="2" fill="#eaf3f7" stroke="#156082" stroke-width="1.4"/>
+<rect x="216.0" y="156.0" width="21.0" height="44.0" rx="2" fill="#eaf3f7" stroke="#156082" stroke-width="1.4"/>
+<rect x="237.0" y="156.0" width="21.0" height="44.0" rx="2" fill="#eaf3f7" stroke="#156082" stroke-width="1.4"/>
+<rect x="258.0" y="156.0" width="21.0" height="44.0" rx="2" fill="#eaf3f7" stroke="#156082" stroke-width="1.4"/>
+<rect x="279.0" y="156.0" width="21.0" height="44.0" rx="2" fill="#eaf3f7" stroke="#156082" stroke-width="1.4"/>
+<rect x="300.0" y="156.0" width="21.0" height="44.0" rx="2" fill="#eaf3f7" stroke="#156082" stroke-width="1.4"/>
+<rect x="321.0" y="156.0" width="21.0" height="44.0" rx="2" fill="#eaf3f7" stroke="#156082" stroke-width="1.4"/>
+<rect x="342.0" y="156.0" width="21.0" height="44.0" rx="2" fill="#eaf3f7" stroke="#156082" stroke-width="1.4"/>
+<rect x="363.0" y="156.0" width="21.0" height="44.0" rx="2" fill="#eaf3f7" stroke="#156082" stroke-width="1.4"/>
+<rect x="384.0" y="156.0" width="21.0" height="44.0" rx="2" fill="#eaf3f7" stroke="#156082" stroke-width="1.4"/>
+<rect x="405.0" y="156.0" width="21.0" height="44.0" rx="2" fill="#eaf3f7" stroke="#156082" stroke-width="1.4"/>
+<rect x="426.0" y="156.0" width="21.0" height="44.0" rx="2" fill="#eaf3f7" stroke="#156082" stroke-width="1.4"/>
+<rect x="447.0" y="156.0" width="21.0" height="44.0" rx="2" fill="#eaf3f7" stroke="#156082" stroke-width="1.4"/>
+<rect x="468.0" y="156.0" width="21.0" height="44.0" rx="2" fill="#eaf3f7" stroke="#156082" stroke-width="1.4"/>
+<rect x="489.0" y="156.0" width="21.0" height="44.0" rx="2" fill="#eaf3f7" stroke="#156082" stroke-width="1.4"/>
+<rect x="174.0" y="156.0" width="336.0" height="44.0" rx="2" fill="none" stroke="#0e2841" stroke-width="1.8"/>
+<rect x="520.0" y="156.0" width="21.0" height="44.0" rx="2" fill="#eaf3f7" stroke="#156082" stroke-width="1.4"/>
+<rect x="541.0" y="156.0" width="21.0" height="44.0" rx="2" fill="#eaf3f7" stroke="#156082" stroke-width="1.4"/>
+<rect x="562.0" y="156.0" width="21.0" height="44.0" rx="2" fill="#eaf3f7" stroke="#156082" stroke-width="1.4"/>
+<rect x="583.0" y="156.0" width="21.0" height="44.0" rx="2" fill="#eaf3f7" stroke="#156082" stroke-width="1.4"/>
+<rect x="604.0" y="156.0" width="21.0" height="44.0" rx="2" fill="#eaf3f7" stroke="#156082" stroke-width="1.4"/>
+<rect x="625.0" y="156.0" width="21.0" height="44.0" rx="2" fill="#fbe7e5" stroke="#c0392b" stroke-width="1.4"/>
+<rect x="646.0" y="156.0" width="21.0" height="44.0" rx="2" fill="#fbe7e5" stroke="#c0392b" stroke-width="1.4"/>
+<rect x="667.0" y="156.0" width="21.0" height="44.0" rx="2" fill="#fbe7e5" stroke="#c0392b" stroke-width="1.4"/>
+<rect x="688.0" y="156.0" width="21.0" height="44.0" rx="2" fill="#fbe7e5" stroke="#c0392b" stroke-width="1.4"/>
+<rect x="709.0" y="156.0" width="21.0" height="44.0" rx="2" fill="#fbe7e5" stroke="#c0392b" stroke-width="1.4"/>
+<rect x="730.0" y="156.0" width="21.0" height="44.0" rx="2" fill="#fbe7e5" stroke="#c0392b" stroke-width="1.4"/>
+<rect x="751.0" y="156.0" width="21.0" height="44.0" rx="2" fill="#fbe7e5" stroke="#c0392b" stroke-width="1.4"/>
+<rect x="772.0" y="156.0" width="21.0" height="44.0" rx="2" fill="#fbe7e5" stroke="#c0392b" stroke-width="1.4"/>
+<rect x="793.0" y="156.0" width="21.0" height="44.0" rx="2" fill="#fbe7e5" stroke="#c0392b" stroke-width="1.4"/>
+<rect x="814.0" y="156.0" width="21.0" height="44.0" rx="2" fill="#fbe7e5" stroke="#c0392b" stroke-width="1.4"/>
+<rect x="835.0" y="156.0" width="21.0" height="44.0" rx="2" fill="#fbe7e5" stroke="#c0392b" stroke-width="1.4"/>
+<rect x="520.0" y="156.0" width="336.0" height="44.0" rx="2" fill="none" stroke="#0e2841" stroke-width="1.8"/>
+<text x="886.0" y="184.1" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="17" font-weight="bold" fill="#0e2841" text-anchor="start">2 块，空 11 格</text>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 240" width="1060" height="240">
+<defs><marker id="ah-156082" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#68b4d4"/></marker><marker id="ah-e97132" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ee8a52"/></marker><marker id="ah-0e2841" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c6d8ea"/></marker><marker id="ah-2e7d4f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#78c07c"/></marker><marker id="ah-c0392b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f37b84"/></marker><marker id="ah-5a6b78" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#99a6b3"/></marker><marker id="ah-9fb5c3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#556067"/></marker><marker id="ah-6c5a9c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b3a2e0"/></marker></defs>
+<path d="M 53.0 43.0 L 53.0 35.0 L 527.0 35.0 L 527.0 43.0" fill="none" stroke="#68b4d4" stroke-width="1.6"/>
+<text x="290.0" y="29.0" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="18" font-weight="bold" fill="#68b4d4" text-anchor="middle">请求 A · 预留 8 GiB</text>
+<rect x="50.0" y="53.0" width="120.0" height="55.0" rx="2" fill="#223842" stroke="#68b4d4" stroke-width="1.4"/>
+<text x="110.0" y="86.6" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="17" font-weight="bold" fill="#c6d8ea" text-anchor="middle">已写入 2 GiB</text>
+<rect x="170.0" y="53.0" width="360.0" height="55.0" rx="2" fill="#1b1d1f" stroke="#68b4d4" stroke-width="1.6" stroke-dasharray="5 3"/>
+<text x="350.0" y="86.6" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="17" font-weight="normal" fill="#68b4d4" text-anchor="middle">尚未写入 6 GiB</text>
+<path d="M 533.0 43.0 L 533.0 35.0 L 1007.0 35.0 L 1007.0 43.0" fill="none" stroke="#78c07c" stroke-width="1.6"/>
+<text x="770.0" y="29.0" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="18" font-weight="bold" fill="#78c07c" text-anchor="middle">请求 B · 预留 8 GiB</text>
+<rect x="530.0" y="53.0" width="120.0" height="55.0" rx="2" fill="#24382a" stroke="#78c07c" stroke-width="1.4"/>
+<text x="590.0" y="86.6" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="17" font-weight="bold" fill="#c6d8ea" text-anchor="middle">已写入 2 GiB</text>
+<rect x="650.0" y="53.0" width="360.0" height="55.0" rx="2" fill="#1b1d1f" stroke="#78c07c" stroke-width="1.6" stroke-dasharray="5 3"/>
+<text x="830.0" y="86.6" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="17" font-weight="normal" fill="#78c07c" text-anchor="middle">尚未写入 6 GiB</text>
+<rect x="290.0" y="173.0" width="120.0" height="55.0" rx="2" fill="#332f42" stroke="#b3a2e0" stroke-width="1.4"/>
+<text x="350.0" y="206.6" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="17" font-weight="bold" fill="#c6d8ea" text-anchor="middle">2 GiB</text>
+<text x="272.0" y="205.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#b3a2e0" text-anchor="end">请求 C 的输入</text>
+<line x1="350.0" y1="169.0" x2="350.0" y2="113.0" stroke="#b3a2e0" stroke-width="2.4" marker-end="url(#ah-6c5a9c)"/>
+<text x="378.0" y="146.8" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" font-weight="bold" fill="#f37b84" text-anchor="start">已留给 A</text>
+<line x1="338.0" y1="128.0" x2="362.0" y2="152.0" stroke="#f37b84" stroke-width="3"/>
+<line x1="338.0" y1="152.0" x2="362.0" y2="128.0" stroke="#f37b84" stroke-width="3"/>
+</svg>
