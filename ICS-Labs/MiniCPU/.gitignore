@@ -4,6 +4,7 @@ mini-unit
 .lab
 dram.img
 disk.img
+unit-disk.img
 model/*.o
 guest/hello
 guest/sum
@@ -12,6 +13,7 @@ guest/heap
 guest/deep
 guest/pattern
 guest/rowcol
+guest/stride
 guest/block
 guest/cat
 guest/tee

@@ -37,7 +37,7 @@ LABDIRS  = $(foreach lab,$(call upto,1 2 3 4 5),$(1)/lab$(lab))
 # stand-in is linked until the lab that replaces it.
 CORE    := frame/cpu/x86.c frame/cpu/x86rest.c frame/cpu/arith.c frame/cpu/simd.c \
            frame/cpu/commit.c frame/cpu/mem.c frame/cpu/cr3.c frame/cpu/dram.c \
-           frame/os/loader.c frame/os/sysbase.c frame/os/trap.c frame/os/frames.c \
+           frame/os/loader.c frame/os/sysbase.c frame/os/trap.c frame/os/physpage.c \
            frame/os/copy.c frame/memtrace.c frame/translate.c frame/disasm.c
 ifeq ($(filter 2 3 4 5,$(LAB)),)
 CORE    += frame/cpu/nocache.c
@@ -55,6 +55,14 @@ endif
 # Files of labs 1 .. LAB.
 STU     := $(foreach lab,$(call upto,1 2 3 4 5),$(wildcard $(SRCDIR)/lab$(lab)/*.c))
 HDR     := include/mcpu.h $(BINDIR)/.lab
+
+# From lab 3 on, the page tables have the format of src/lab3/pagetable.h,
+# a header of the lab that tests/unit.c includes as well. A build of an
+# earlier lab neither needs nor reads src/lab3.
+ifneq ($(filter 3 4 5,$(LAB)),)
+CFLAGS  += -I$(SRCDIR)/lab3
+HDR     += $(SRCDIR)/lab3/pagetable.h
+endif
 
 BIN     := $(BINDIR)/mini-cpu $(BINDIR)/mini-unit
 ifneq ($(filter 4 5,$(LAB)),)
@@ -76,6 +84,9 @@ GUESTS  := guest/hello guest/sum guest/matmul guest/heap guest/deep guest/patter
            guest/simd guest/block guest/tinytf guest/readonly
 ifneq ($(filter 2 3 4 5,$(LAB)),)
 GUESTS  += guest/rowcol
+endif
+ifneq ($(filter 3 4 5,$(LAB)),)
+GUESTS  += guest/stride
 endif
 ifneq ($(filter 5,$(LAB)),)
 GUESTS  += guest/cat guest/tee guest/readn
@@ -123,9 +134,11 @@ $(BINDIR)/mini-cpu: $(CORE) frame/main.c $(STU) $(HDR)
 $(BINDIR)/mini-jit: $(CORE) frame/jit.c $(STU) $(HDR)
 	$(CC) $(CFLAGS) -o $@ $(filter %.c,$^) $(LDFLAGS)
 
-# mini-unit calls single functions of the labs directly (tests/unit.c).
+# mini-unit calls single functions of the labs directly (tests/unit.c). It
+# sees mmu_tlb_flush first, so that its groups vm and vm-huge run without
+# mmu.c.
 $(BINDIR)/mini-unit: $(CORE) tests/unit.c $(STU) $(HDR)
-	$(CC) $(CFLAGS) -o $@ $(filter %.c,$^) $(LDFLAGS)
+	$(CC) $(CFLAGS) -o $@ $(filter %.c,$^) $(LDFLAGS) -Wl,--wrap=mmu_tlb_flush
 
 # .lab holds the lab number of the last build, so changing LAB rebuilds.
 $(BINDIR)/.lab: FORCE
@@ -184,7 +197,7 @@ check: all
 
 clean:
 	rm -f $(BINDIR)/mini-cpu $(BINDIR)/mini-jit $(BINDIR)/mini-unit $(BINDIR)/.lab $(GUESTS) \
-	      guest/cat guest/tee guest/readn guest/rowcol $(LAYERS) disk.img dram.img \
+	      guest/cat guest/tee guest/readn guest/rowcol guest/stride $(LAYERS) disk.img dram.img \
 	      $(OLLAMA) guest/tiny.gguf
 
 .PHONY: all guests check handin clean FORCE

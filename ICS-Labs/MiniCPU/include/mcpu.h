@@ -5,7 +5,10 @@
  * heading of its lab, with a comment that starts "Lab N:". The files under
  * src/labN/ define exactly these functions, the framework calls nothing
  * else in them, and they need nothing from the framework beyond what this
- * header declares. Leave this file unchanged.
+ * header declares. One file is the exception: src/lab3/pagetable.h defines
+ * four static inline functions, the format of the page tables, and the
+ * framework includes it as well (see the heading of lab 3). Leave this
+ * file unchanged.
  *
  *   lab  functions to write                         stand-in before the lab
  *   1    src/lab1/modrm.c    modrm_decode           -
@@ -16,9 +19,14 @@
  *                            x86_mul, x86_div
  *        src/lab1/interp.c   cond, interp_run
  *   2    src/lab2/cache.c    cache_init .. flush    frame/cpu/nocache.c (no cache)
- *   3    src/lab3/mmu.c      mmu_translate,         frame/cpu/pagemap.c and
- *                            mmu_map, mmu_tlb_flush   frame/os/pagemap.c
- *                                                     (a table on the host)
+ *   3    src/lab3/pagetable.h
+ *                            pt_index, pte_addr,    -
+ *                            pte_read, pte_write
+ *        src/lab3/mmu.c      mmu_translate,         frame/cpu/pagemap.c
+ *                            mmu_tlb_flush,           (a table on the host)
+ *                            mmu_tlb_invalidate
+ *        src/lab3/vm.c       vm_map, vm_map_huge    frame/os/pagemap.c
+ *                                                     (vm_map)
  *   4    src/lab4/objload.c  obj_sections,          -
  *                            obj_symbols, obj_relocs
  *   5    src/lab5/syscall.c  sys_read, sys_open,    frame/os/sysbase.c answers
@@ -46,8 +54,8 @@
  * hardware: the instructions, the memory access unit, the stand-ins of
  * the cache and the MMU, DRAM, the block device and the commit log.
  * frame/os/ is the software that runs on it: the loader, the system
- * calls, the allocator of page frames, the copies into and out of guest
- * memory, and the runtime of lab 4. frame/ itself holds the programs of
+ * calls, the allocator of physical pages, the copies into and out of
+ * guest memory, and the runtime of lab 4. frame/ itself holds the programs of
  * the host: mini-cpu (main.c), mini-jit (jit.c), the probe of --memtrace
  * and --cache 0 (memtrace.c) and the disassembler (translate.c, disasm.c).
  *
@@ -555,10 +563,40 @@ void uncached_write(uint64_t pa, const void *src, unsigned nbytes);
    Without a cache every line access is a transfer. */
 void memory_stats(FILE *out);
 
-/* -------------------------------------------------------- lab 3: mmu.c */
+/* -------------------------------------------------- lab 3: mmu.c, vm.c */
 
+/* Lab 3 is split as the machine is: mmu.c is hardware, the MMU, which
+   translates with mmu_translate and its TLB, empties the TLB with
+   mmu_tlb_flush and removes one page from it with mmu_tlb_invalidate.
+   vm.c is software, the operating system, which fills the page tables
+   with vm_map, one page of PAGE_SIZE bytes, and vm_map_huge, one huge
+   page of HUGE_PAGE_SIZE bytes. Both sides reach the page tables through
+   the four functions of src/lab3/pagetable.h. The lab has three parts:
+   1 the four functions of pagetable.h, 2 the page tables and the TLB with
+   pages of PAGE_SIZE bytes, 3 huge pages, in mmu_translate,
+   mmu_tlb_invalidate and vm_map_huge.
+
+   The TLB keeps what walks found, and a walk succeeds only through
+   entries with PTE_P, so the TLB never holds a translation through an
+   entry without PTE_P, as on x86. vm_map and vm_map_huge only write
+   entries. Software that changes an entry that had PTE_P then removes
+   the old translation from the TLB: with mmu_tlb_invalidate for one
+   page, with mmu_tlb_flush for several. Mapping a page whose entry had
+   no PTE_P needs neither.
+
+   The comments below state what each function receives, returns and must
+   leave behind. How a function gets there is yours to work out from them;
+   src/lab3/README.md shows which code calls each function and what data
+   it reads and writes. */
+
+/* The flags of an entry. PTE_PS, page size, counts in an entry of level 1
+   only (part 3): such an entry maps a huge page and holds no table of
+   level 0. mini-cpu has no pages of 1 GiB, and bit 7 of an entry of
+   another level means nothing to it. */
 enum { PTE_P = 1u << 0, PTE_W = 1u << 1, PTE_U = 1u << 2,
-       PTE_A = 1u << 5, PTE_D = 1u << 6 };
+       PTE_A = 1u << 5, PTE_D = 1u << 6, PTE_PS = 1u << 7 };
+
+#define HUGE_PAGE_SIZE (2u << 20)   /* a huge page: 512 pages of PAGE_SIZE */
 
 /* The low 48 bits of a virtual address are split as on x86-64:
  *
@@ -566,59 +604,112 @@ enum { PTE_P = 1u << 0, PTE_W = 1u << 1, PTE_U = 1u << 2,
  *     20..12  PT index       11..0   page offset
  *
  * Each level is a 4 KiB table of 512 eight-byte entries: the low 12 bits
- * of an entry are flags (PTE_*), bit 12 and up the physical address of the
- * next table or of the page frame. mmu_cr3() is the address of the PML4. */
-
-/* Index of va in the table of level lvl, from 3 (PML4) down to 0 (PT). */
-#define PT_INDEX(va, lvl) ((unsigned)(((va) >> (12 + 9 * (lvl))) & 0x1ff))
-/* The physical address held in an entry. */
-#define PTE_ADDR(entry)   ((entry) & 0x000ffffffffff000ULL)
-
-/* Entry idx of the table at physical address table, read and written
-   through the cache, like every other access to guest memory. */
-static inline uint64_t pte_read(uint64_t table, unsigned idx)
-{
-    uint64_t entry;
-    cache_read(table + idx * 8, &entry, 8);
-    return entry;
-}
-
-static inline void pte_write(uint64_t table, unsigned idx, uint64_t entry)
-{
-    cache_write(table + idx * 8, &entry, 8);
-}
+ * of an entry are flags (PTE_*), bits 12 to 51 the physical address of
+ * the next table or of the physical page, and bits 52 to 63 are not part
+ * of the address. mmu_cr3() is the address of the PML4.
+ *
+ * A huge page (part 3) is mapped by an entry of the PD, level 1, that has
+ * PTE_PS. The translation ends at that entry, and the low 21 bits of the
+ * virtual address are the offset in the huge page:
+ *
+ *     47..39  PML4 index     38..30  PDPT index    29..21  PD index
+ *     20..0   offset in the huge page
+ *
+ * The entry holds the physical address of the huge page in the same bits
+ * 12 to 51. That address is a multiple of HUGE_PAGE_SIZE, so bits 12 to
+ * 20 of the entry are 0, and pte_addr(entry) gives the address.
+ *
+ * Lab 3: src/lab3/pagetable.h has the four functions of this format, each
+ * with its requirements:
+ *
+ *   pt_index(va, lvl)              index of va in the table of level lvl,
+ *                                  from 3 (PML4) down to 0 (PT)
+ *   pte_addr(entry)                the physical address held in an entry
+ *   pte_read(table, idx)           entry idx of the table at physical
+ *   pte_write(table, idx, entry)   address table, through the cache
+ */
 
 /* Lab 3: translate va for an access of kind acc (MEM_FETCH, MEM_READ or
  * MEM_WRITE). Returns 0 and sets *pa, or -1 on a page fault.
  *
- *   1. Look up the page of va in the TLB; count the lookup in tlb_hits or
- *      tlb_misses.
- *   2. On a miss walk the four tables from mmu_cr3() with pte_read. An
- *      entry without PTE_P at any level is a page fault. In the entry of
- *      level 0 set PTE_A, and PTE_D as well for MEM_WRITE, and write the
- *      entry back with pte_write when that changed it. Put the page into
- *      the TLB with the flags of that entry.
- *   3. MEM_WRITE to a page without PTE_W is a page fault.
- *   4. *pa = frame + offset of va in the page.
+ * The result. The page tables from mmu_cr3() map va when every entry on
+ * its way has PTE_P, down to the entry of level 0, which maps a page of
+ * PAGE_SIZE bytes, or (part 3) to an entry of level 1 with PTE_PS, which
+ * maps a huge page. *pa is then the physical address held in that entry
+ * plus the offset of va in its page (the layouts above). A va that is not
+ * mapped is a page fault, and so is a MEM_WRITE to a page whose entry has
+ * no PTE_W, whether the TLB or the tables gave the entry. PTE_U is not
+ * checked. Every page fault adds one to page_faults.
  *
- * Every page fault adds one to page_faults. The size of the TLB and its
- * replacement are yours to choose, with one requirement: a page that was
- * just translated is found in the TLB by the next lookup, and stays there
- * until mmu_tlb_flush or until other pages push it out. */
+ * The TLB. Every call looks va up in the TLB once and counts the lookup
+ * in tlb_hits or in tlb_misses. A hit gives the translation without
+ * reading the tables. A miss walks the tables in guest memory from
+ * mmu_cr3(), reading the entries through the cache with pte_read, and a
+ * walk that finds the page leaves it in the TLB with the flags of its
+ * entry as they are after the walk. The TLB holds at most one entry for
+ * a page, and one entry holds one page of either size: a huge page takes
+ * one entry for all of its 512 pages of PAGE_SIZE bytes. The size of the
+ * TLB and its replacement are yours to choose, with one requirement: a
+ * page that was just translated is found in the TLB by the next lookup of
+ * any address in it, and stays there until mmu_tlb_flush,
+ * mmu_tlb_invalidate of an address in it, or until other pages push it
+ * out.
+ *
+ * PTE_A and PTE_D. After a walk the entry that maps the page has PTE_A,
+ * and PTE_D as well after a MEM_WRITE that the entry permits, one with
+ * PTE_W in the entry. A MEM_WRITE that is a page fault leaves PTE_D as
+ * it was, as x86 normally does. An entry that already has the bits the
+ * walk sets is not written. A hit changes no entry. PTE_D is exact, as
+ * on x86: a page that was written has PTE_D in its entry, even if it
+ * entered the TLB on a read. A MEM_WRITE that finds its page in the TLB
+ * with PTE_W but without PTE_D therefore counts as a miss and walks, so
+ * that the entry and the TLB get PTE_D. The operating system reads PTE_D
+ * to know whether a page was written since it was mapped. */
 int  mmu_translate(uint64_t va, int acc, uint64_t *pa);
 
-/* Lab 3: empty the TLB. The framework calls it after it changed page
- * tables: the loader after mapping the program, brk after growing the
- * heap, arena_seal after removing write permission. */
+/* Lab 3: empty the TLB, pages of both sizes. Writing CR3 calls it
+ * (mmu_set_cr3), and so does software that changed the entries of
+ * several pages that had PTE_P, once for all of them. frame/main.c calls
+ * it after loading the program, so that the program starts with an empty
+ * TLB. */
 void mmu_tlb_flush(void);
 
-/* Lab 3: map the page of va to the frame of pa with the given flags. Walk
- * from mmu_cr3(); at levels 3 to 1 an entry without PTE_P gets a new table
- * from mmu_alloc_frame() (0 means out of memory: return -1), entered as
- * frame | PTE_P | PTE_W | PTE_U. The entry of level 0 becomes
- * (pa & ~0xfff) | flags | PTE_P, replacing whatever was there. Returns 0.
- * The caller flushes the TLB. */
-int  mmu_map(uint64_t va, uint64_t pa, uint64_t flags);
+/* Lab 3: remove the page that holds va from the TLB if it is there, a
+ * page of PAGE_SIZE bytes or (part 3) a huge page, and leave every other
+ * entry as it is; x86 has the instruction invlpg for this. Software calls
+ * it after it changed an entry that had PTE_P, since the TLB may still
+ * hold the translation of the old entry. */
+void mmu_tlb_invalidate(uint64_t va);
+
+/* Lab 3: map the page of va to the physical page at pa with the given
+ * flags. This is software, in vm.c: the operating system builds the page
+ * tables with it. Returns 0, or -1 when a new table is needed and
+ * alloc_phys_page() returns 0 (memory is exhausted).
+ *
+ * Afterwards the tables from mmu_cr3() lead to va. An entry of levels 3
+ * to 1 on the way that had no PTE_P now holds a new table, a page of
+ * alloc_phys_page(), and has PTE_P, PTE_W and PTE_U: the permissions of a
+ * page are those of the entry that maps it. An entry on the way that had
+ * PTE_P stays as it was, so a new table is taken only where none existed.
+ * The entry of level 0 holds the physical page of pa (the low 12 bits of
+ * pa do not count), the flags and PTE_P, and nothing of what it held
+ * before. No other entry changes.
+ *
+ * The callers never pass a va that a huge page holds, so no entry of
+ * level 1 on the way has PTE_PS (part 3). vm_map only writes entries: a
+ * caller that replaced an entry that had PTE_P calls
+ * mmu_tlb_invalidate(va) afterwards. */
+int  vm_map(uint64_t va, uint64_t pa, uint64_t flags);
+
+/* Lab 3, part 3: map the huge page at va to the huge physical page at pa,
+ * HUGE_PAGE_SIZE bytes, with the given flags. Returns 0, or -1 as vm_map
+ * does. The callers pass va and pa that are multiples of HUGE_PAGE_SIZE,
+ * and map a huge page only where no page of PAGE_SIZE bytes is mapped, so
+ * the entry of level 1 holds no table of level 0. The entries of levels 3
+ * and 2 on the way to va follow the rules of vm_map. The entry of level 1
+ * holds pa, the flags, PTE_P and PTE_PS, and nothing of what it held
+ * before. Like vm_map, it only writes entries. */
+int  vm_map_huge(uint64_t va, uint64_t pa, uint64_t flags);
 
 extern uint64_t tlb_hits, tlb_misses, page_faults;      /* frame/cpu/cr3.c */
 
@@ -626,12 +717,22 @@ extern uint64_t tlb_hits, tlb_misses, page_faults;      /* frame/cpu/cr3.c */
    writing it empties the TLB. */
 void     mmu_set_cr3(uint64_t pa);
 uint64_t mmu_cr3(void);
-/* frame/os/frames.c */
-uint64_t mmu_alloc_frame(void);     /* a zeroed frame, 0 when memory is exhausted */
+/* frame/os/physpage.c */
+uint64_t alloc_phys_page(void);     /* a zeroed physical page, 0 when memory is exhausted */
+/* A zeroed huge physical page: HUGE_PAGE_SIZE bytes from a multiple of
+   HUGE_PAGE_SIZE. Huge physical pages are taken from the top of physical
+   memory down, pages of alloc_phys_page from the bottom up; 0 when the
+   two meet. */
+uint64_t alloc_huge_phys_page(void);
+/* mini-cpu --huge-pages (frame/os/physpage.c): the loader, brk and mmap
+   map with vm_map_huge every range of HUGE_PAGE_SIZE bytes that starts at
+   a multiple of HUGE_PAGE_SIZE and lies wholly in what they map, and the
+   other pages with vm_map. Without it they use vm_map alone. */
+extern int opt_huge_pages;
 
 /* The stand-in before lab 3: entry pte of virtual page number vpn in the
    table on the host that frame/cpu/pagemap.c translates with, written by
-   mmu_map of frame/os/pagemap.c. Returns 0, or -1 when the table is full. */
+   vm_map of frame/os/pagemap.c. Returns 0, or -1 when the table is full. */
 int      pagemap_set(uint64_t vpn, uint64_t pte);
 
 /* ---------------------------------------------------- lab 4: objload.c */
@@ -677,11 +778,14 @@ uint64_t obj_lookup(const obj *object, const char *name);
 uint64_t obj_stub(mcpu *cpu, uint64_t target);
 
 /* Lab 4: copy the sections into guest memory. Section sec is loaded when
- * it has SHF_ALLOC and its size is not 0: reserve sh_size bytes aligned to
- * sh_addralign with arena_alloc (ARENA_CODE with SHF_EXECINSTR, else
- * ARENA_DATA), fill them with guest_write, from the file at sh_offset or
- * with zeros for SHT_NOBITS, and record the address in object->secbase[sec].
- * Returns 0, or -1 when arena_alloc returns 0 or guest_write fails. */
+ * it has SHF_ALLOC and its size is not 0; any other section keeps
+ * secbase 0. A loaded section gets its own sh_size bytes from arena_alloc,
+ * aligned to sh_addralign, in ARENA_CODE when it has SHF_EXECINSTR and in
+ * ARENA_DATA otherwise, the sections in increasing order of their index.
+ * object->secbase[sec] is that address, and the guest memory there holds
+ * the bytes of the section in the file, or zeros for SHT_NOBITS, which
+ * has no bytes in the file. Returns 0, or -1 when arena_alloc returns 0
+ * or guest_write fails. */
 int obj_sections(mcpu *cpu, obj *object);
 
 /* Lab 4: give every symbol its guest address in object->value[sym], sym from 1:
@@ -749,21 +853,27 @@ extern int opt_verbose;             /* mini-jit -v */
 int  sys_dispatch(mcpu *cpu);
 extern uint64_t syscall_count;      /* frame/os/sysbase.c */
 
-/* Lab 5: read(fd, buf, count). Descriptors 0, 1 and 2 are those of the host:
- * read at most 4096 bytes with read(2) into a buffer of the host and copy
- * what arrived to the guest at buf with guest_write. Returns the count,
- * -EIO if the host read fails, -EFAULT if the copy fails. Any other
- * descriptor is a file of the ramfs: ramfs_read, and -EBADF when it
- * returns -1. */
+/* Lab 5: read(fd, buf, count). Descriptors 0, 1 and 2 are those of the
+ * host: the bytes read are what one read(2) of that host descriptor
+ * returns, at most 4096 and at most count, and they go to the guest at
+ * buf; no byte of the guest after them changes. Returns their number,
+ * -EIO if the host read fails, -EFAULT if they cannot be written to the
+ * guest. Any other descriptor is a file of the ramfs: the result is that
+ * of ramfs_read, -EBADF where it returns -1. */
 long sys_read(mcpu *cpu, uint64_t fd, uint64_t buf, uint64_t count);
 
-/* Lab 5: open(path). path is the guest address of a NUL-terminated name:
- * read it one byte at a time with guest_read until the NUL or 63 bytes,
- * whichever comes first; -EFAULT if a byte cannot be read. Then ramfs_open; -ENOENT when
- * it returns -1, otherwise the descriptor. */
+/* Lab 5: open(path). path is the guest address of a NUL-terminated name.
+ * The name is its bytes up to the NUL, at most 63 of them: a longer name
+ * is cut at 63 bytes. No guest byte after the NUL, or after the 63rd
+ * byte, is read, since a name may end just before an unmapped page.
+ * -EFAULT if a byte of the name cannot be read. The result is the
+ * descriptor that ramfs_open returns for the name, or -ENOENT when it
+ * returns -1. */
 long sys_open(mcpu *cpu, uint64_t path);
 
-/* Lab 5: close(fd). ramfs_close; 0, or -EBADF when it returns -1. */
+/* Lab 5: close(fd). The result of ramfs_close: 0, or -EBADF when it
+ * returns -1, as it does for descriptors 0, 1 and 2, which are not files
+ * of the ramfs. */
 long sys_close(mcpu *cpu, uint64_t fd);
 
 /* The block device. Its whole interface is a ring in guest physical
@@ -779,9 +889,9 @@ enum { BLK_IN = 0, BLK_OUT = 1 };
 typedef struct {
     uint32_t type;                  /* BLK_IN reads the disk, BLK_OUT writes it */
     uint32_t reserved;
-    uint64_t sector;
+    uint64_t sector;                /* where in the image: sectors of BLK_SECTOR bytes */
     uint64_t addr;                  /* guest physical address of the data */
-    uint32_t len;
+    uint32_t len;                   /* bytes to move */
     uint32_t status;                /* 0 pending, 1 done, 2 error */
 } blk_req;
 
@@ -807,19 +917,22 @@ int  blkdev_open(const char *image, uint64_t ring_pa);
 int  blkdev_doorbell(void);
 extern uint64_t blk_reads, blk_writes;  /* frame/cpu/blkdev.c */
 
-/* Lab 5: the device side. Process every request of ring from head to
- * tail against the image open as fd, then clear ring->doorbell. For a
- * request req, in this order:
- *   - its buffer is req->len bytes of guest physical memory at req->addr:
- *     dram_ptr(req->addr, req->len). NULL means the buffer is not inside
- *     guest memory: status 2, and no byte of the host is read or written.
- *     On a real machine the IOMMU makes this check.
- *   - BLK_IN: pread req->len bytes at offset req->sector * BLK_SECTOR into
- *     the buffer; bytes beyond the end of the image read as zeros. Count
- *     it in blk_reads.
- *   - BLK_OUT: pwrite the buffer at that offset. Count it in blk_writes.
- *   - status 1, or 2 if pread or pwrite failed (and then no count);
- *     advance ring->head. */
+/* Lab 5: the device side. Serve the requests of ring from
+ * desc[head % BLK_RING] up to tail, in the order of the ring, against the
+ * image open as fd. On return head equals tail, ring->doorbell is 0, and
+ * every request served has status 1 (done) or 2 (error). A request moves
+ * len bytes between the image, starting at the sector numbered sector,
+ * and its buffer, the len bytes of guest physical memory at addr:
+ *   - a buffer that does not lie wholly inside guest memory is an error,
+ *     and no byte of the host is read or written for it; on a real
+ *     machine the IOMMU makes this check. The device reaches guest
+ *     physical memory with dram_ptr, which returns NULL for such a buffer;
+ *   - BLK_IN fills the buffer from the image; bytes beyond the end of the
+ *     image read as zeros, which is not an error;
+ *   - BLK_OUT writes the buffer into the image;
+ *   - a read or write of the image that fails is an error.
+ * blk_reads and blk_writes count the requests of each type that are done;
+ * a request in error is not counted. */
 void blk_kick(blk_ring *ring, int fd);
 
 /* The ramfs: read-only files on the block device. Layout of the image,
@@ -827,7 +940,8 @@ void blk_kick(blk_ring *ring, int fd);
  *
  *     sector 0    magic[8] "MCPUFS01", uint32 nfile, then nfile entries of
  *                 32 bytes: name[24], uint32 first sector, uint32 bytes
- *     sector 1..  file contents, each file starting on a sector boundary
+ *     sector 1..  file contents: a file lies in consecutive sectors from
+ *                 its first sector on, its bytes in order
  */
 #define RAMFS_MAGIC   "MCPUFS01"
 #define RAMFS_NAMELEN 24
@@ -843,13 +957,16 @@ typedef struct {
 extern ramfs_dirent ramfs_dir[RAMFS_MAXFILE];   /* frame/os/blkdrv.c */
 extern unsigned     ramfs_ndir;
 
-/* Lab 5: read the directory. Take one frame with mmu_alloc_frame() as the
- * bounce page, the buffer of every request this file makes, and keep its
- * address. Read sector 0 into it with blk_request, check the magic (if it
- * differs print "ramfs: bad magic in the image" to stderr), and copy the
- * file count and the entries into ramfs_ndir and ramfs_dir, at most
- * RAMFS_MAXFILE of them. The bytes of the page are at
- * dram_ptr(page, BLK_SECTOR). Returns 0, or -1 on any failure. */
+/* Lab 5: read the directory from sector 0 of the image. Afterwards
+ * ramfs_ndir is the file count of the image, at most RAMFS_MAXFILE,
+ * ramfs_dir holds that many entries, and no file is open. An image whose
+ * magic is not RAMFS_MAGIC prints "ramfs: bad magic in the image" to
+ * stderr. Returns 0, or -1 on any failure.
+ *
+ * The bounce page. blk_request takes a physical address, so every request
+ * of the ramfs has its buffer in one physical page, taken from
+ * alloc_phys_page() by ramfs_mount and kept for the later requests. The
+ * host reaches the bytes of that page with dram_ptr(page, BLK_SECTOR). */
 int  ramfs_mount(void);
 
 /* Lab 5: open the file called name. Returns a descriptor, 3 or above, at
@@ -858,16 +975,18 @@ int  ramfs_mount(void);
 int  ramfs_open(const char *name);
 
 /* Lab 5: read up to count bytes of file fd from its position into guest
- * memory at virtual address va, and advance the position. Returns the
- * number of bytes read: 0 at the end of the file, fewer than count near it.
- * Returns -1 for a descriptor that is not open.
+ * memory at virtual address va, and advance the position by the bytes
+ * read. Returns the number of bytes read: 0 at the end of the file, fewer
+ * than count near it. Returns -1 for a descriptor that is not open.
  *
- * One sector at a time: blk_request(BLK_IN, sector, bounce page,
- * BLK_SECTOR), then guest_write of the part of the sector that belongs to
- * this read. The device takes a physical address while va is virtual, and
- * a guest buffer may span frames that are not adjacent; hence the bounce
- * page. If a step fails, return the bytes copied so far, with the position
- * advanced by as many, or -1 if none. */
+ * The device takes a physical address while va is virtual, and a guest
+ * buffer may span physical pages that are not adjacent; hence the data
+ * pass through the bounce page. Each sector that holds bytes of the read
+ * comes from the device in one request of BLK_SECTOR bytes, so a read
+ * adds to blk_reads the number of sectors it touches. If a request or a
+ * copy to the guest fails, the read returns the bytes copied to the guest
+ * before the failure, with the position advanced by as many, or -1, with
+ * the position unchanged, if there are none. */
 long ramfs_read(int fd, uint64_t va, long count, mcpu *cpu);
 
 /* Lab 5: close descriptor fd. Returns 0, or -1 if it is not open. */
@@ -882,8 +1001,9 @@ void ramfs_list(FILE *out);
    instruction at a virtual address, nbytes at most LINE_SIZE (a longer
    one ends the program with status 4), translated page by page with
    mmu_translate and made line by line with cache_read or cache_write.
-   Returns -1 and sets cpu->fault_va if a page is absent; never sets
-   cpu->fault. */
+   Every page is translated before any line is accessed. Returns -1 and
+   sets cpu->fault_va if a page does not translate; nothing has been read
+   or written then. Never sets cpu->fault. */
 int mem_read(mcpu *cpu, uint64_t va, void *dst, unsigned nbytes, int acc);
 int mem_write(mcpu *cpu, uint64_t va, const void *src, unsigned nbytes);
 

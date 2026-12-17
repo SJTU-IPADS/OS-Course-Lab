@@ -15,6 +15,10 @@
  *     --cache S,W       sets and ways of the cache (default 64,4); S = 0:
  *                       no cache, every cache access is one DRAM
  *                       transfer (frame/cpu/dram.c)
+ *   lab 3
+ *     --huge-pages      the loader, brk and mmap map every range of 2 MiB
+ *                       at a multiple of 2 MiB that lies wholly in what
+ *                       they map with one huge page (vm_map_huge)
  *   lab 5
  *     --disk FILE       block device image (default disk.img, if present)
  *     --ls              list the files in the image and exit
@@ -32,6 +36,9 @@ static void usage(void)
     fputs("usage: mini-cpu [--ram F] [--max N] [--commit F] [-v] [--stats] [--memtrace F] [--disasm]"
 #if LAB >= 2
           " [--cache S,W]"
+#endif
+#if LAB >= 3
+          " [--huge-pages]"
 #endif
 #if LAB >= 5
           " [--disk F] [--ls]"
@@ -87,6 +94,9 @@ int main(int argc, char **argv)
 #if LAB >= 2
         else if (!strcmp(option, "--cache") && value)      sscanf(argv[++arg], "%u,%u", &sets, &ways);
 #endif
+#if LAB >= 3
+        else if (!strcmp(option, "--huge-pages"))          opt_huge_pages = 1;
+#endif
 #if LAB >= 5
         else if (!strcmp(option, "--disk") && value)       disk = argv[++arg];
         else if (!strcmp(option, "--ls"))                  ls = 1;
@@ -96,7 +106,6 @@ int main(int argc, char **argv)
     if (arg >= argc && !ls) { usage(); return 2; }
     if (dis)
         return disasm(argv[arg], stdout) < 0;
-
     if (dram_open(ram, GUEST_RAM) < 0)
         return 1;
 
@@ -132,7 +141,10 @@ int main(int argc, char **argv)
 #endif
 
     /* Loading and mounting are part of power-on and are not counted:
-       write dirty lines back, then start over with an empty cache. */
+       write dirty lines back, then start over with an empty cache and an
+       empty TLB. The loader looked its pages up with mmu_translate, which
+       fills the TLB, where a kernel walks its page tables in software;
+       emptying the TLB removes what those lookups left. */
     cache_flush();
 #if LAB >= 2
     start_cache(sets, ways);

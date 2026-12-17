@@ -23,6 +23,14 @@
  * memory at ROM_BASE (frame/cpu/dram.c), mapped here into the address
  * space of the guest. No other form of mmap is implemented.
  *
+ * With mini-cpu --huge-pages (lab 3) brk and mmap map every range of
+ * HUGE_PAGE_SIZE bytes that starts at a multiple of HUGE_PAGE_SIZE and
+ * lies wholly in the pages they add with one huge page (vm_map_huge): brk
+ * with a huge physical page from alloc_huge_phys_page, mmap with the part
+ * of the file at a multiple of HUGE_PAGE_SIZE from ROM_BASE. Each call
+ * looks only at the pages it adds, so a heap that grows by less than
+ * HUGE_PAGE_SIZE at a time gets no huge page.
+ *
  * A buffer of the guest is copied with guest_read and guest_write
  * (frame/os/copy.c), one access of the CPU per line.
  */
@@ -47,13 +55,26 @@ static long sys_brk(mcpu *cpu, uint64_t want)
     if (want == 0 || want < cpu->brk)
         return (long)cpu->brk;
     uint64_t page = cpu->brk;
+#if LAB >= 3
+    uint64_t top = (want + PAGE_SIZE - 1) & ~(uint64_t)(PAGE_SIZE - 1);
+#endif
     while (page < want) {
-        uint64_t frame = mmu_alloc_frame();
-        if (!frame || mmu_map(page, frame, PTE_P | PTE_W | PTE_U) < 0)
+#if LAB >= 3
+        uint64_t huge_page = 0;
+        if (opt_huge_pages && page % HUGE_PAGE_SIZE == 0 && page + HUGE_PAGE_SIZE <= top)
+            huge_page = alloc_huge_phys_page();
+        if (huge_page) {
+            if (vm_map_huge(page, huge_page, PTE_P | PTE_W | PTE_U) < 0)
+                return (long)cpu->brk;
+            page += HUGE_PAGE_SIZE;
+            continue;
+        }
+#endif
+        uint64_t phys_page = alloc_phys_page();
+        if (!phys_page || vm_map(page, phys_page, PTE_P | PTE_W | PTE_U) < 0)
             return (long)cpu->brk;
         page += PAGE_SIZE;
     }
-    mmu_tlb_flush();
     cpu->brk = page;
     return (long)cpu->brk;
 }
@@ -95,10 +116,22 @@ static long sys_mmap(uint64_t addr, uint64_t len, uint64_t prot, uint64_t flags,
     if (len > size)
         len = size;
     uint64_t va = next;
-    for (uint64_t page_off = 0; page_off < len; page_off += PAGE_SIZE)
-        if (mmu_map(va + page_off, ROM_BASE + page_off, PTE_P | PTE_U) < 0)
+#if LAB >= 3
+    uint64_t top = (len + PAGE_SIZE - 1) & ~(uint64_t)(PAGE_SIZE - 1);
+#endif
+    for (uint64_t page_off = 0; page_off < len; page_off += PAGE_SIZE) {
+#if LAB >= 3
+        if (opt_huge_pages && (va + page_off) % HUGE_PAGE_SIZE == 0 &&
+            (ROM_BASE + page_off) % HUGE_PAGE_SIZE == 0 && page_off + HUGE_PAGE_SIZE <= top) {
+            if (vm_map_huge(va + page_off, ROM_BASE + page_off, PTE_P | PTE_U) < 0)
+                return -ENOMEM;
+            page_off += HUGE_PAGE_SIZE - PAGE_SIZE;
+            continue;
+        }
+#endif
+        if (vm_map(va + page_off, ROM_BASE + page_off, PTE_P | PTE_U) < 0)
             return -ENOMEM;
-    mmu_tlb_flush();
+    }
     next += (len + PAGE_SIZE - 1) & ~(uint64_t)(PAGE_SIZE - 1);
     return (long)va;
 }

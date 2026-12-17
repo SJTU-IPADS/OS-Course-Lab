@@ -20,10 +20,10 @@
  *
  * dram_ptr gives the same mapping, read and written without flush_line
  * and without the cache. It serves the stand-ins, the devices, the
- * software that clears a new frame (mmu_alloc_frame) or sets up memory
- * before the machine runs (the loader, mini-jit) and the software that
- * shares buffers with a device (the driver of the block device and its
- * file system). The stand-in of the cache before lab 2,
+ * software that clears a new physical page (alloc_phys_page) or sets up
+ * memory before the machine runs (the loader, mini-jit) and the software
+ * that shares buffers with a device (the driver of the block device and
+ * its file system). The stand-in of the cache before lab 2,
  * frame/cpu/nocache.c, reads and writes there, so before lab 2 the caches
  * of the host serve every access.
  *

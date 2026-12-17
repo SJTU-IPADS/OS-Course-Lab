@@ -3,10 +3,10 @@
  *
  * The table plays the part of the page tables: no page tables in guest
  * memory, no TLB, and a translation costs no guest memory access. The
- * software that fills it, mmu_map, is frame/os/pagemap.c; it writes one
- * entry with pagemap_set, as mmu_map of lab 3 writes an entry of a page
+ * software that fills it, vm_map, is frame/os/pagemap.c; it writes one
+ * entry with pagemap_set, as vm_map of lab 3 writes an entry of a page
  * table with pte_write. The interface is the one lab 3 implements, so the
- * loader and brk already call mmu_map and mmu_translate.
+ * loader and brk already call vm_map and mmu_translate.
  */
 #include <stdio.h>
 #include <stdlib.h>

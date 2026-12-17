@@ -4,11 +4,19 @@
  * The loader runs without a kernel, so the page tables are filled in one
  * page at a time:
  *
- *   1. every PT_LOAD segment gets physical frames mapped at its address;
+ *   1. every PT_LOAD segment gets physical pages mapped at its address;
  *   2. the part of a segment beyond p_filesz (.bss) is cleared;
  *   3. argc / argv / envp / auxv are laid out at the top of the stack as
  *      the System V ABI specifies;
  *   4. rip is set to e_entry and rsp to the top of the stack.
+ *
+ * From lab 3 on, with mini-cpu --huge-pages, step 1 maps every range of
+ * HUGE_PAGE_SIZE bytes that starts at a multiple of HUGE_PAGE_SIZE and
+ * lies wholly in the pages of a segment with one huge page: a huge
+ * physical page from alloc_huge_phys_page, mapped with vm_map_huge. The
+ * other pages, and the stack, which is smaller than a huge page, are
+ * mapped one page at a time with vm_map. The set of mapped pages and
+ * their flags are the same with and without --huge-pages.
  */
 #include <elf.h>
 #include <fcntl.h>
@@ -27,21 +35,39 @@
 static uint64_t page_down(uint64_t addr) { return addr & ~(uint64_t)(PAGE_SIZE - 1); }
 static uint64_t page_up(uint64_t addr)   { return page_down(addr + PAGE_SIZE - 1); }
 
-/* Make sure [va, va+nbytes) is backed by frames; mapped pages are kept. */
+/* Make sure [va, va+nbytes) is backed by physical pages; mapped pages are
+   kept. With --huge-pages (lab 3), a huge page for a range of
+   HUGE_PAGE_SIZE bytes at a multiple of HUGE_PAGE_SIZE that lies wholly
+   in these pages and whose first page is not mapped yet; pages of
+   PAGE_SIZE bytes when no huge physical page is left. */
 static int ensure(uint64_t va, uint64_t nbytes, uint64_t flags)
 {
     for (uint64_t page = page_down(va); page < page_up(va + nbytes); page += PAGE_SIZE) {
         uint64_t pa;
         if (mmu_translate(page, MEM_READ, &pa) == 0)
             continue;
-        uint64_t frame = mmu_alloc_frame();
-        if (!frame || mmu_map(page, frame, flags) < 0) {
+#if LAB >= 3
+        uint64_t huge_page = 0;
+        if (opt_huge_pages && page % HUGE_PAGE_SIZE == 0 &&
+            page + HUGE_PAGE_SIZE <= page_up(va + nbytes))
+            huge_page = alloc_huge_phys_page();
+        if (huge_page) {
+            if (vm_map_huge(page, huge_page, flags) < 0) {
+                fprintf(stderr, "load: mapping the huge page at virtual address %#lx failed\n",
+                        (unsigned long)page);
+                return -1;
+            }
+            page += HUGE_PAGE_SIZE - PAGE_SIZE;
+            continue;
+        }
+#endif
+        uint64_t phys_page = alloc_phys_page();
+        if (!phys_page || vm_map(page, phys_page, flags) < 0) {
             fprintf(stderr, "load: mapping virtual page %#lx failed\n",
                     (unsigned long)page);
             return -1;
         }
     }
-    mmu_tlb_flush();
     return 0;
 }
 
@@ -150,6 +176,5 @@ int loader_exec(mcpu *cpu, const char *path, char **argv, int argc)
     cpu->r[RSP] = sp;
     cpu->rip = entry;
     cpu->rflags = 0x2;
-    mmu_tlb_flush();
     return 0;
 }

@@ -240,9 +240,6 @@ conds()   { condops_make && condops_run; }
 randoms() { for k in 1 2; do randops_make && randops_run || return 1; done; }
 vectors() { for k in 1 2; do vecops_make && vecops_run || return 1; done; }
 
-# part N TEXT: the heading of a part
-part() { echo "-- part $1: $2"; }
-
 part 1 "modrm.c, 30 points"
 item 10 "unit: modrm_decode, every form and every truncated length"  unit modrm
 item 10 "disasm: the guests"                           disasm_guests

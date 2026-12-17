@@ -22,13 +22,13 @@ lab1: vset vex_known opt_max opt_steps reg_name cpu_dump
 lab2: dram_line_read dram_line_write
 lab2: cache_hits cache_misses cache_writebacks
 
-lab3: cache_read cache_write mmu_alloc_frame mmu_cr3
+lab3: cache_read cache_write alloc_phys_page mmu_cr3
 lab3: tlb_hits tlb_misses page_faults
 
 lab4: arena_alloc host_lookup guest_write obj_stub obj_secname obj_symname
 lab4: obj_relname
 
-lab5: guest_read guest_write mmu_alloc_frame dram_ptr blk_request
+lab5: guest_read guest_write alloc_phys_page dram_ptr blk_request
 lab5: blk_reads blk_writes ramfs_dir ramfs_ndir
 
 libc-io: open close read write pread pwrite pread64 pwrite64 perror

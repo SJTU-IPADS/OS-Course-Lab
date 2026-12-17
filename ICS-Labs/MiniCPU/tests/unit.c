@@ -4,14 +4,14 @@
  *
  * A group calls the functions of one file of src/labN/ with fixed
  * arguments, without a guest program, and compares what they return and
- * what they leave in memory with the contract in include/mcpu.h. The
- * tests of each lab (tests/labN/run.sh) run its groups before the guest
- * programs, so a function can be checked before the ones built on it
- * exist.
+ * what they leave in memory with the contract in include/mcpu.h (for the
+ * group pagetable, in src/lab3/pagetable.h). The tests of each lab
+ * (tests/labN/run.sh) run its groups before the guest programs, so a
+ * function can be checked before the ones built on it exist.
  *
  *   lab 1   modrm  alu  shift  muldiv  cond
  *   lab 2   cache
- *   lab 3   mmu
+ *   lab 3   pagetable  mmu  vm  mmu-huge  vm-huge
  *   lab 5   blk  ramfs  sys
  *
  * One line is printed per failed check, at most 12 per group, then
@@ -29,6 +29,9 @@
 #include <unistd.h>
 
 #include "mcpu.h"
+#if LAB >= 3
+#include "pagetable.h"         /* src/lab3/pagetable.h, for the group pagetable */
+#endif
 
 static const char *group = "?";
 static const char *ram_path = "dram.img";
@@ -578,7 +581,7 @@ static void t_cond(void)
 
 #if LAB >= 2
 
-#define MEMBASE 0x00800000ULL       /* physical memory no frame of the tests uses */
+#define MEMBASE 0x00800000ULL       /* physical memory no physical page of the tests uses */
 
 static uint8_t pattern(uint64_t pa)
 {
@@ -774,43 +777,65 @@ static void t_cache(void)
 
 /* --------------------------------------------------------------- a machine */
 
-#if LAB >= 3
-
-#define CODE 0x00400000ULL          /* one page of code */
-#define DATA 0x00500000ULL          /* two pages of data on frames that are not adjacent */
-#define HOLE 0x00600000ULL          /* never mapped */
-
-static mcpu machine_cpu;
-
-static uint64_t map_page(uint64_t va, uint64_t flags)
+/* mini-unit is linked with --wrap=mmu_tlb_flush (Makefile), so every call
+   of mmu_tlb_flush, the one in mmu_set_cr3 included, comes here first.
+   The groups vm and vm-huge check vm_map and vm_map_huge without mmu.c
+   and set no_tlb: the flushes are then skipped. */
+static int no_tlb;
+void __real_mmu_tlb_flush(void);
+void __wrap_mmu_tlb_flush(void)
 {
-    uint64_t frame = mmu_alloc_frame();
-    if (!frame || mmu_map(va, frame, flags) < 0) {
-        printf("%s: cannot map %#llx\n", group, (unsigned long long)va);
-        exit(2);
-    }
-    mmu_tlb_flush();
-    return frame;
+    if (!no_tlb)
+        __real_mmu_tlb_flush();
 }
 
-static void machine(void)
+#if LAB >= 3
+
+/* Physical memory, a cache and an empty PML4 at 0x1000, where mmu_cr3()
+   points. */
+static void memory(void)
 {
     if (dram_open(ram_path, GUEST_RAM) < 0)
         exit(2);
     cache_init(64, 4);
     memset(dram_ptr(0x1000, PAGE_SIZE), 0, PAGE_SIZE);
     mmu_set_cr3(0x1000);
+}
+
+#endif /* LAB >= 3 */
+
+#if LAB >= 5
+
+#define CODE 0x00400000ULL          /* one page of code */
+#define DATA 0x00500000ULL          /* two pages of data, physical pages not adjacent */
+#define HOLE 0x00600000ULL          /* never mapped */
+
+static mcpu machine_cpu;
+
+static uint64_t map_page(uint64_t va, uint64_t flags)
+{
+    uint64_t phys_page = alloc_phys_page();
+    if (!phys_page || vm_map(va, phys_page, flags) < 0) {
+        printf("%s: cannot map %#llx\n", group, (unsigned long long)va);
+        exit(2);
+    }
+    return phys_page;
+}
+
+/* The memory of a guest program for the groups of lab 5: a page of code
+   and two pages of data, mapped with vm_map. */
+static void machine(void)
+{
+    memory();
     memset(&machine_cpu, 0, sizeof machine_cpu);
     machine_cpu.rflags = 0x2;
     map_page(CODE, PTE_P | PTE_W | PTE_U);
     map_page(DATA, PTE_P | PTE_W | PTE_U);
-    mmu_alloc_frame();                                  /* a gap between the two frames */
+    alloc_phys_page();                      /* a gap between the two physical pages */
     map_page(DATA + PAGE_SIZE, PTE_P | PTE_W | PTE_U);
 }
 
-#if LAB >= 5
-/* Guest memory of the machine at virtual address va, for the groups of
-   lab 5. */
+/* Guest memory of the machine at virtual address va. */
 static void poke(uint64_t va, const void *src, unsigned nbytes)
 {
     if (guest_write(&machine_cpu, va, src, nbytes) < 0) {
@@ -828,39 +853,213 @@ static uint64_t peek(uint64_t va, unsigned nbytes)
     }
     return value;
 }
-#endif
 
-#endif /* LAB >= 3 */
+#endif /* LAB >= 5 */
 
-/* -------------------------------------------------------------- lab 3: mmu */
+/* -------------------------------------------------------- lab 3: pagetable */
 
 #if LAB >= 3
 
-/* The entry of the last level for va, 0 if a table on the way is absent. */
-static uint64_t leaf(uint64_t va, uint64_t *last_table)
+/* The groups mmu, vm, mmu-huge and vm-huge write and read the page tables
+   with the functions of src/lab3/pagetable.h, the ones this group checks,
+   so an error in pagetable.h fails them as well. tests/lab3/run.sh runs
+   them only after this group has passed. */
+
+#define TABLE_ENTRIES (PAGE_SIZE / 8)
+
+/* Entry idx of a table of the group pagetable: every byte differs from
+   the entry before and after, and salt sets the high bits. */
+static uint64_t table_entry(unsigned idx, uint64_t salt)
 {
-    uint64_t table = mmu_cr3();
-    for (int lvl = 3; lvl >= 1; --lvl) {
-        uint64_t entry = pte_read(table, PT_INDEX(va, lvl));
-        if (!(entry & PTE_P))
-            return 0;
-        check((entry & (PTE_P | PTE_W | PTE_U)) == (PTE_P | PTE_W | PTE_U),
-              "mmu_map: the entry of level %d for %#llx is %#llx; a table entry has "
-              "PTE_P | PTE_W | PTE_U", lvl, (unsigned long long)va, (unsigned long long)entry);
-        table = PTE_ADDR(entry);
-    }
-    if (last_table)
-        *last_table = table;
-    return pte_read(table, PT_INDEX(va, 0));
+    return (uint64_t)(idx + 1) * 0x0101010101010101ULL ^ salt;
 }
 
+/* The group reaches a single entry only through the functions it checks.
+   Otherwise it writes and reads a table as a whole page, an array of
+   TABLE_ENTRIES entries: through the cache, one call per line, or from
+   DRAM without the cache. */
+static void table_store(uint64_t table, const uint64_t *entries)
+{
+    write_lines(table, entries, PAGE_SIZE);
+}
+
+static void table_load(uint64_t table, uint64_t *entries)
+{
+    read_lines(table, entries, PAGE_SIZE);
+}
+
+static void table_in_dram(uint64_t table, uint64_t *entries)
+{
+    memcpy(entries, dram_ptr(table, PAGE_SIZE), PAGE_SIZE);
+}
+
+/* pt_index, pte_addr, pte_read and pte_write of src/lab3/pagetable.h,
+   in that order. Two tables in physical memory, written through the
+   cache: their lines are dirty in the cache, and DRAM holds zeros until
+   cache_flush. No translation is made, so the group runs without mmu.c
+   and vm.c. */
+static void t_pagetable(void)
+{
+    static const struct {
+        uint64_t va;
+        unsigned idx[4];            /* levels 3 (PML4), 2, 1, 0 (PT) */
+    } indexes[] = {
+        { 0x0000000000000000ULL, { 0x000, 0x000, 0x000, 0x000 } },
+        { 0x0000000000000fffULL, { 0x000, 0x000, 0x000, 0x000 } },   /* offset only */
+        { 0x0000000000001000ULL, { 0x000, 0x000, 0x000, 0x001 } },
+        { 0x00000000001ff000ULL, { 0x000, 0x000, 0x000, 0x1ff } },
+        { 0x0000000000200000ULL, { 0x000, 0x000, 0x001, 0x000 } },
+        { 0x000000003fe00000ULL, { 0x000, 0x000, 0x1ff, 0x000 } },
+        { 0x0000000040000000ULL, { 0x000, 0x001, 0x000, 0x000 } },
+        { 0x0000007fc0000000ULL, { 0x000, 0x1ff, 0x000, 0x000 } },
+        { 0x0000008000000000ULL, { 0x001, 0x000, 0x000, 0x000 } },
+        { 0x0000ff8000000000ULL, { 0x1ff, 0x000, 0x000, 0x000 } },
+        { 0x0000ffffffffffffULL, { 0x1ff, 0x1ff, 0x1ff, 0x1ff } },
+        { 0xffff000000000000ULL, { 0x000, 0x000, 0x000, 0x000 } },   /* bits 63..48 only */
+        { 0xffff800000000000ULL, { 0x100, 0x000, 0x000, 0x000 } },
+        { 0xffffffffffffffffULL, { 0x1ff, 0x1ff, 0x1ff, 0x1ff } },
+        { 0x00007f1234567abcULL, { 0x0fe, 0x048, 0x1a2, 0x167 } },
+        { 0x0000555555554321ULL, { 0x0aa, 0x155, 0x0aa, 0x154 } },
+        { 0xffff9abcdef01234ULL, { 0x135, 0x0f3, 0x0f7, 0x101 } },
+    };
+    static const struct {
+        uint64_t entry, addr;
+        const char *what;
+    } addrs[] = {
+        { 0x0000000012345000ULL | PTE_P | PTE_W | PTE_U | PTE_A | PTE_D, 0x0000000012345000ULL,
+          "an entry with PTE_P, PTE_W, PTE_U, PTE_A and PTE_D" },
+        { 0x0000000012345fffULL, 0x0000000012345000ULL, "all of bits 11..0 set" },
+        { 0x8000000012345007ULL, 0x0000000012345000ULL, "bit 63 set" },
+        { 0x7ff0000012345007ULL, 0x0000000012345000ULL, "bits 62..52 set" },
+        { 0x000ffffffffff000ULL, 0x000ffffffffff000ULL, "all of bits 51..12 set" },
+        { 0x0008000000001001ULL, 0x0008000000001000ULL, "bits 51 and 12 set" },
+        { 0xffffffffffffffffULL, 0x000ffffffffff000ULL, "every bit set" },
+        { 0x0000000000000000ULL, 0x0000000000000000ULL, "0" },
+    };
+    const uint64_t salt = 1ULL << 63, other_salt = 0x5a5a000000000000ULL;
+    const uint64_t value = 0x8123456789abc067ULL, last = 0x00000000fedcb027ULL;
+    uint64_t table, other, entries[TABLE_ENTRIES], other_entries[TABLE_ENTRIES];
+
+    no_tlb = 1;
+    memory();
+
+    for (unsigned item = 0; item < sizeof indexes / sizeof indexes[0]; ++item)
+        for (int lvl = 3; lvl >= 0; --lvl) {
+            unsigned got = pt_index(indexes[item].va, lvl);
+            check(got == indexes[item].idx[3 - lvl], "pt_index(%#llx, %d) is %#x, expected %#x",
+                  (unsigned long long)indexes[item].va, lvl, got, indexes[item].idx[3 - lvl]);
+        }
+
+    for (unsigned item = 0; item < sizeof addrs / sizeof addrs[0]; ++item) {
+        uint64_t got = pte_addr(addrs[item].entry);
+        check(got == addrs[item].addr, "pte_addr(%#llx), %s, is %#llx, expected %#llx",
+              (unsigned long long)addrs[item].entry, addrs[item].what, (unsigned long long)got,
+              (unsigned long long)addrs[item].addr);
+    }
+    EQ("pte_addr of the entry of a huge page, 0x1fe00000 with PTE_P, PTE_W, PTE_U, PTE_PS, "
+       "PTE_A and PTE_D", 0x1fe00000,
+       pte_addr(0x1fe00000ULL | PTE_P | PTE_W | PTE_U | PTE_PS | PTE_A | PTE_D));
+
+    /* every entry of both tables, written through the cache */
+    table = alloc_phys_page();
+    other = alloc_phys_page();
+    if (!table || !other) {
+        printf("%s: no physical page for a page table\n", group);
+        exit(2);
+    }
+    for (unsigned idx = 0; idx < TABLE_ENTRIES; ++idx) {
+        entries[idx] = table_entry(idx, salt);
+        other_entries[idx] = table_entry(idx, other_salt);
+    }
+    table_store(table, entries);
+    table_store(other, other_entries);
+    EQ("pte_read(table, 0), an entry that is in the cache and not yet in DRAM",
+       table_entry(0, salt), pte_read(table, 0));
+    EQ("pte_read(table, 1)", table_entry(1, salt), pte_read(table, 1));
+    EQ("pte_read(table, 7)", table_entry(7, salt), pte_read(table, 7));
+    EQ("pte_read(table, 255)", table_entry(255, salt), pte_read(table, 255));
+    EQ("pte_read(table, 511), the last entry", table_entry(511, salt), pte_read(table, 511));
+    EQ("pte_read(other, 7), entry 7 of another table", table_entry(7, other_salt),
+       pte_read(other, 7));
+
+    pte_write(table, 7, value);
+    table_load(table, entries);
+    table_load(other, other_entries);
+    EQ("pte_write(table, 7, 0x8123456789abc067): entry 7, read through the cache", value,
+       entries[7]);
+    EQ("pte_write(table, 7, 0x8123456789abc067): entry 6 is unchanged", table_entry(6, salt),
+       entries[6]);
+    EQ("pte_write(table, 7, 0x8123456789abc067): entry 8 is unchanged", table_entry(8, salt),
+       entries[8]);
+    EQ("pte_write(table, 7, 0x8123456789abc067): entry 7 of another table is unchanged",
+       table_entry(7, other_salt), other_entries[7]);
+    EQ("pte_read(table, 7) after the pte_write", value, pte_read(table, 7));
+
+    pte_write(table, 511, last);
+    pte_write(table, 0, 0);
+    EQ("pte_write(table, 511, 0xfedcb027), then pte_read(table, 511)", last, pte_read(table, 511));
+    EQ("pte_write(table, 0, 0), then pte_read(table, 0)", 0, pte_read(table, 0));
+    table_load(table, entries);
+    EQ("pte_write(table, 511, ...): entry 510 is unchanged", table_entry(510, salt),
+       entries[510]);
+    EQ("pte_write(table, 0, 0): entry 1 is unchanged", table_entry(1, salt), entries[1]);
+
+    /* what pte_write wrote reaches DRAM when the cache writes its lines back */
+    cache_flush();
+    table_in_dram(table, entries);
+    table_in_dram(other, other_entries);
+    EQ("after cache_flush, entry 7 in DRAM is the value of pte_write", value, entries[7]);
+    EQ("after cache_flush, entry 511 in DRAM is the value of pte_write", last, entries[511]);
+    EQ("after cache_flush, entry 0 in DRAM is the value of pte_write", 0, entries[0]);
+    EQ("after cache_flush, entry 6 in DRAM", table_entry(6, salt), entries[6]);
+    EQ("after cache_flush, entry 7 of another table in DRAM", table_entry(7, other_salt),
+       other_entries[7]);
+}
+
+#endif /* LAB >= 3 */
+
+/* ------------------------------------------------------- lab 3: mmu and vm */
+
+#if LAB >= 3
+
+/* The pages of the groups mmu and vm: va and the next page in one table
+   of level 0, ro two pages further on in the same table. Every page of
+   the two groups lies in that table, which VA reaches through the entries
+   at these indexes of the PML4, the PDPT and the PD (levels 3, 2 and 1). */
+#define VA 0x00007f1234567000ULL
+#define RO 0x00007f1234569000ULL
+static const unsigned va_path[3] = { 0x0fe, 0x048, 0x1a2 };
+
+static uint64_t new_table(void)
+{
+    uint64_t table = alloc_phys_page();
+    if (!table) {
+        printf("%s: no physical page for a page table\n", group);
+        exit(2);
+    }
+    return table;
+}
+
+/* For the group mmu: a PDPT, a PD and a PT under the empty PML4, linked
+   by the entries of va_path, so that the group needs no vm_map. The group
+   writes the entries of the PT itself. Returns the PT. */
+static uint64_t tables_of_va(void)
+{
+    uint64_t pdpt = new_table(), pd = new_table(), pt = new_table();
+    pte_write(mmu_cr3(), va_path[0], pdpt | PTE_P | PTE_W | PTE_U);
+    pte_write(pdpt, va_path[1], pd | PTE_P | PTE_W | PTE_U);
+    pte_write(pd, va_path[2], pt | PTE_P | PTE_W | PTE_U);
+    return pt;
+}
+
+/* mmu_translate, the TLB and mmu_tlb_flush on page tables written here. */
 static void t_mmu(void)
 {
-    const uint64_t va = 0x00007f1234567000ULL, ro = 0x00007f1234569000ULL;
-    uint64_t pa = 0, f1, f2, f3, f4, before, after, entry, table = 0;
+    const uint64_t va = VA, ro = RO;
+    uint64_t pa = 0, phys_page1, phys_page2, phys_page3, phys_page4, phys_page5, entry, pt;
     uint64_t hits_before, misses_before, faults_before;
 
-    machine();
+    memory();
     mmu_tlb_flush();
     tlb_hits = tlb_misses = page_faults = 0;
 
@@ -868,57 +1067,44 @@ static void t_mmu(void)
        (uint64_t)(int64_t)mmu_translate(va + 0x10, MEM_READ, &pa));
     EQ("mmu_translate of an unmapped page: page_faults", 1, page_faults);
 
-    /* a page far from every other mapping needs three new tables */
-    f1 = mmu_alloc_frame();
-    before = mmu_alloc_frame();
-    EQ("mmu_map(va, f1, P | W | U): return value", 0,
-       mmu_map(va, f1, PTE_P | PTE_W | PTE_U));
-    after = mmu_alloc_frame();
-    EQ("mmu_map of a page in an empty part of the address space: frames taken for tables "
-       "(PDPT, PD, PT)", 3, (after - before) / PAGE_SIZE - 1);
-    entry = leaf(va, &table);
-    EQ("mmu_map(va, f1, P | W | U): the entry of level 0", f1 | PTE_P | PTE_W | PTE_U, entry);
-
-    f2 = mmu_alloc_frame();
-    before = mmu_alloc_frame();
-    mmu_map(va + PAGE_SIZE, f2, PTE_P | PTE_W | PTE_U);
-    after = mmu_alloc_frame();
-    EQ("mmu_map of the next page: frames taken for tables (the tables exist)", 0,
-       (after - before) / PAGE_SIZE - 1);
+    /* the tables, and the entries of va and the next page */
+    pt = tables_of_va();
+    phys_page1 = alloc_phys_page();
+    phys_page2 = alloc_phys_page();
+    pte_write(pt, pt_index(va, 0), phys_page1 | PTE_P | PTE_W | PTE_U);
+    pte_write(pt, pt_index(va + PAGE_SIZE, 0), phys_page2 | PTE_P | PTE_W | PTE_U);
     mmu_tlb_flush();
 
     /* translation, TLB counters, accessed and dirty bits */
     hits_before = tlb_hits; misses_before = tlb_misses;
     EQ("mmu_translate(va + 0x123, MEM_READ): return value", 0,
        mmu_translate(va + 0x123, MEM_READ, &pa));
-    EQ("mmu_translate(va + 0x123, MEM_READ): pa", f1 + 0x123, pa);
+    EQ("mmu_translate(va + 0x123, MEM_READ): pa", phys_page1 + 0x123, pa);
     EQ("first translation after a flush: tlb_misses grows by", 1, tlb_misses - misses_before);
     EQ("first translation after a flush: tlb_hits grows by", 0, tlb_hits - hits_before);
-    entry = leaf(va, NULL);
     EQ("after a read: PTE_A set and PTE_D clear in the entry of level 0",
-       f1 | PTE_P | PTE_W | PTE_U | PTE_A, entry);
+       phys_page1 | PTE_P | PTE_W | PTE_U | PTE_A, pte_read(pt, pt_index(va, 0)));
     pa = 0;
     EQ("second translation of the page: return value", 0,
        mmu_translate(va + 0xfff, MEM_FETCH, &pa));
-    EQ("second translation of the page: pa", f1 + 0xfff, pa);
+    EQ("second translation of the page: pa", phys_page1 + 0xfff, pa);
     EQ("second translation of the page: tlb_hits grows by", 1, tlb_hits - hits_before);
     EQ("second translation of the page: tlb_misses grows by", 1, tlb_misses - misses_before);
 
     mmu_tlb_flush();
     EQ("mmu_translate(va, MEM_WRITE) after a flush: return value", 0,
        mmu_translate(va, MEM_WRITE, &pa));
-    entry = leaf(va, NULL);
     EQ("after a write that walked the tables: PTE_A and PTE_D set",
-       f1 | PTE_P | PTE_W | PTE_U | PTE_A | PTE_D, entry);
-    EQ("the other page of the table is untouched", f2 | PTE_P | PTE_W | PTE_U,
-       leaf(va + PAGE_SIZE, NULL));
+       phys_page1 | PTE_P | PTE_W | PTE_U | PTE_A | PTE_D, pte_read(pt, pt_index(va, 0)));
+    EQ("the other page of the table is untouched", phys_page2 | PTE_P | PTE_W | PTE_U,
+       pte_read(pt, pt_index(va + PAGE_SIZE, 0)));
 
     /* a fetch that walks the tables sets PTE_A, not PTE_D */
     mmu_tlb_flush();
     EQ("mmu_translate(va + PAGE_SIZE + 0x40, MEM_FETCH) after a flush: return value", 0,
        mmu_translate(va + PAGE_SIZE + 0x40, MEM_FETCH, &pa));
     EQ("after a fetch that walked the tables: PTE_A set, PTE_D clear",
-       f2 | PTE_P | PTE_W | PTE_U | PTE_A, leaf(va + PAGE_SIZE, NULL));
+       phys_page2 | PTE_P | PTE_W | PTE_U | PTE_A, pte_read(pt, pt_index(va + PAGE_SIZE, 0)));
 
     /* page 0 is not mapped: an empty TLB slot must not answer for it */
     mmu_tlb_flush();
@@ -928,57 +1114,465 @@ static void t_mmu(void)
     EQ("mmu_translate(0x10, MEM_READ): page_faults grows by", 1, page_faults - faults_before);
 
     /* a read-only page */
-    f3 = mmu_alloc_frame();
-    mmu_map(ro, f3, PTE_P | PTE_U);
+    phys_page3 = alloc_phys_page();
+    pte_write(pt, pt_index(ro, 0), phys_page3 | PTE_P | PTE_U);
     mmu_tlb_flush();
     faults_before = page_faults;
     EQ("read-only page, MEM_WRITE right after a flush: return value", (uint64_t)-1,
        (uint64_t)(int64_t)mmu_translate(ro, MEM_WRITE, &pa));
     EQ("read-only page, MEM_WRITE: page_faults grows by", 1, page_faults - faults_before);
     EQ("read-only page, MEM_READ: return value", 0, mmu_translate(ro + 8, MEM_READ, &pa));
-    EQ("read-only page, MEM_READ: pa", f3 + 8, pa);
+    EQ("read-only page, MEM_READ: pa", phys_page3 + 8, pa);
     EQ("read-only page, MEM_WRITE when the page is in the TLB: return value", (uint64_t)-1,
        (uint64_t)(int64_t)mmu_translate(ro, MEM_WRITE, &pa));
     EQ("read-only page, MEM_WRITE when the page is in the TLB: page_faults grows by", 2,
        page_faults - faults_before);
 
-    /* mmu_map replaces an entry */
-    f4 = mmu_alloc_frame();
-    EQ("mmu_map of a mapped page: return value", 0, mmu_map(ro, f4, PTE_P | PTE_W | PTE_U));
+    /* the entry of ro changes to phys_page4 with PTE_W; the flush makes it seen */
+    phys_page4 = alloc_phys_page();
+    pte_write(pt, pt_index(ro, 0), phys_page4 | PTE_P | PTE_W | PTE_U);
     mmu_tlb_flush();
-    EQ("after mapping the page again and a flush: MEM_WRITE", 0,
+    EQ("after the entry of ro changes to phys_page4 with PTE_W and a flush: MEM_WRITE", 0,
        mmu_translate(ro + 4, MEM_WRITE, &pa));
-    EQ("after mapping the page again and a flush: pa", f4 + 4, pa);
+    EQ("after the entry of ro changes to phys_page4 with PTE_W and a flush: pa", phys_page4 + 4, pa);
 
-    /* back to f3 without PTE_W: the old entry is replaced, not merged with */
-    EQ("mmu_map(ro, f3, P | U) over the entry for f4: return value", 0,
-       mmu_map(ro, f3, PTE_P | PTE_U));
+    /* back to phys_page3 without PTE_W */
+    pte_write(pt, pt_index(ro, 0), phys_page3 | PTE_P | PTE_U);
     mmu_tlb_flush();
-    EQ("after mapping ro back to f3: MEM_READ return value", 0, mmu_translate(ro + 8, MEM_READ, &pa));
-    EQ("after mapping ro back to f3: pa is in f3 (the entry is replaced, not ORed)", f3 + 8, pa);
-    EQ("after mapping ro back to f3 without PTE_W: MEM_WRITE is a page fault again",
+    EQ("after the entry of ro changes back to phys_page3 and a flush: MEM_READ return value", 0,
+       mmu_translate(ro + 8, MEM_READ, &pa));
+    EQ("after the entry of ro changes back to phys_page3 and a flush: pa is in phys_page3", phys_page3 + 8, pa);
+    EQ("after the entry of ro changes back to phys_page3 without PTE_W: MEM_WRITE is a page fault again",
        (uint64_t)-1, (uint64_t)(int64_t)mmu_translate(ro, MEM_WRITE, &pa));
-    uint64_t f5 = mmu_alloc_frame();
-    mmu_map(va + 2 * PAGE_SIZE, f5 + 0x123, PTE_P | PTE_U);
-    EQ("mmu_map with offset bits in pa: the entry of level 0 is (pa & ~0xfff) | flags | PTE_P",
-       f5 | PTE_P | PTE_U, leaf(va + 2 * PAGE_SIZE, NULL));
 
     /* the TLB holds a translation until it is flushed: change the entry
        behind its back */
     mmu_tlb_flush();
     mmu_translate(va, MEM_READ, &pa);
-    entry = leaf(va, &table);
-    pte_write(table, PT_INDEX(va, 0), f2 | (entry & 0xfff));
+    entry = pte_read(pt, pt_index(va, 0));
+    pte_write(pt, pt_index(va, 0), phys_page2 | (entry & 0xfff));
     hits_before = tlb_hits; misses_before = tlb_misses;
     pa = 0;
     mmu_translate(va + 1, MEM_READ, &pa);
-    EQ("a page table entry changed without a flush: the TLB still answers with the old frame",
-       f1 + 1, pa);
+    EQ("a page table entry changed without a flush: the TLB still answers with the old "
+       "physical page", phys_page1 + 1, pa);
     EQ("the same translation: a TLB hit, tlb_hits grows by", 1, tlb_hits - hits_before);
     mmu_tlb_flush();
     mmu_translate(va + 1, MEM_READ, &pa);
-    EQ("after mmu_tlb_flush the walk finds the new frame", f2 + 1, pa);
+    EQ("after mmu_tlb_flush the walk finds the new physical page", phys_page2 + 1, pa);
     EQ("after mmu_tlb_flush: tlb_misses grows by", 1, tlb_misses - misses_before);
+
+    /* the dirty bit of a page that entered the TLB on a read */
+    pte_write(pt, pt_index(va, 0), phys_page1 | PTE_P | PTE_W | PTE_U);
+    mmu_tlb_flush();
+    mmu_translate(va, MEM_READ, &pa);
+    hits_before = tlb_hits; misses_before = tlb_misses;
+    EQ("MEM_WRITE to a page the TLB holds from a read: return value", 0,
+       mmu_translate(va + 8, MEM_WRITE, &pa));
+    EQ("MEM_WRITE to a page the TLB holds from a read: pa", phys_page1 + 8, pa);
+    EQ("MEM_WRITE to a page the TLB holds from a read: PTE_D is set in the entry of level 0",
+       phys_page1 | PTE_P | PTE_W | PTE_U | PTE_A | PTE_D, pte_read(pt, pt_index(va, 0)));
+    EQ("MEM_WRITE to a page the TLB holds without PTE_D: a miss, tlb_misses grows by", 1,
+       tlb_misses - misses_before);
+    EQ("MEM_WRITE to a page the TLB holds without PTE_D: tlb_hits grows by", 0,
+       tlb_hits - hits_before);
+    EQ("the next MEM_WRITE to the page: return value", 0, mmu_translate(va + 16, MEM_WRITE, &pa));
+    EQ("the next MEM_WRITE to the page (PTE_D in the TLB now): a hit, tlb_hits grows by", 1,
+       tlb_hits - hits_before);
+    EQ("the next MEM_WRITE to the page: tlb_misses grows by", 1, tlb_misses - misses_before);
+    mmu_translate(va + 24, MEM_READ, &pa);
+    EQ("a MEM_READ after the writes: a hit, tlb_hits grows by", 2, tlb_hits - hits_before);
+    pte_write(pt, pt_index(ro, 0), phys_page3 | PTE_P | PTE_U);
+    mmu_tlb_flush();
+    mmu_translate(ro, MEM_READ, &pa);
+    hits_before = tlb_hits; misses_before = tlb_misses;
+    EQ("MEM_WRITE to a read-only page the TLB holds: return value", (uint64_t)-1,
+       (uint64_t)(int64_t)mmu_translate(ro, MEM_WRITE, &pa));
+    EQ("MEM_WRITE to a read-only page the TLB holds: a hit (the rule of PTE_D needs PTE_W), "
+       "tlb_hits grows by", 1, tlb_hits - hits_before);
+
+    /* mmu_tlb_invalidate removes one page. The next page of va maps a
+       physical page that does not follow phys_page1, so that a TLB that
+       gives it the entry of va translates it wrong. */
+    phys_page5 = alloc_phys_page();
+    pte_write(pt, pt_index(va, 0), phys_page1 | PTE_P | PTE_W | PTE_U);
+    pte_write(pt, pt_index(va + PAGE_SIZE, 0), phys_page5 | PTE_P | PTE_W | PTE_U);
+    mmu_tlb_flush();
+    mmu_translate(va, MEM_READ, &pa);
+    mmu_translate(va + PAGE_SIZE, MEM_READ, &pa);
+    mmu_translate(ro, MEM_READ, &pa);
+    mmu_tlb_invalidate(va + 0x10);
+    hits_before = tlb_hits; misses_before = tlb_misses;
+    EQ("after mmu_tlb_invalidate(va + 0x10): translation of va, return value", 0,
+       mmu_translate(va + 4, MEM_READ, &pa));
+    EQ("after mmu_tlb_invalidate(va + 0x10): the page of va is a miss, tlb_misses grows by", 1,
+       tlb_misses - misses_before);
+    mmu_translate(va + PAGE_SIZE + 4, MEM_READ, &pa);
+    EQ("va and va + PAGE_SIZE both in the TLB: pa of va + PAGE_SIZE + 4", phys_page5 + 4, pa);
+    mmu_translate(ro + 4, MEM_READ, &pa);
+    EQ("after mmu_tlb_invalidate(va + 0x10): the next page and ro are hits, tlb_hits grows by", 2,
+       tlb_hits - hits_before);
+    entry = pte_read(pt, pt_index(va, 0));
+    pte_write(pt, pt_index(va, 0), phys_page4 | (entry & 0xfff));
+    mmu_translate(va + 2, MEM_READ, &pa);
+    EQ("an entry changed behind the TLB: the old physical page until it is invalidated",
+       phys_page1 + 2, pa);
+    mmu_tlb_invalidate(va);
+    mmu_translate(va + 2, MEM_READ, &pa);
+    EQ("after mmu_tlb_invalidate(va) the walk finds the new physical page", phys_page4 + 2, pa);
+    hits_before = tlb_hits;
+    mmu_tlb_invalidate(va + 7 * PAGE_SIZE);
+    mmu_translate(va + PAGE_SIZE, MEM_READ, &pa);
+    mmu_translate(va, MEM_READ, &pa);
+    EQ("mmu_tlb_invalidate of a page the TLB does not hold changes nothing: tlb_hits grows by", 2,
+       tlb_hits - hits_before);
+}
+
+/* For the groups vm and vm-huge: the table reached from the PML4 through
+   the entries at the first steps indexes of va_path, read with pte_read:
+   the PDPT of VA for 1 step, its PD for 2, its PT for 3. 0 when an entry
+   on the way has no PTE_P, or when the entry of the PD maps a huge page. */
+static uint64_t table_on_path(unsigned steps)
+{
+    uint64_t table = mmu_cr3();
+    for (unsigned step = 0; step < steps; ++step) {
+        uint64_t entry = pte_read(table, va_path[step]);
+        if (!(entry & PTE_P) || (step == 2 && (entry & PTE_PS)))
+            return 0;
+        table = pte_addr(entry);
+    }
+    return table;
+}
+
+/* For the group vm: the entry of level 0 for va, a page in the PT of VA,
+   read with pte_read; 0 if a table on the way is absent. */
+static uint64_t leaf(uint64_t va)
+{
+    uint64_t table = table_on_path(3);
+    return table ? pte_read(table, pt_index(va, 0)) : 0;
+}
+
+/* For the group vm: the entries of va_path that vm_map wrote on the way
+   to the PT of VA have PTE_P, PTE_W and PTE_U. */
+static void path_entries(const char *what)
+{
+    uint64_t table = mmu_cr3();
+    for (unsigned step = 0; step < 3; ++step) {
+        uint64_t entry = pte_read(table, va_path[step]);
+        if (!check((entry & (PTE_P | PTE_W | PTE_U)) == (PTE_P | PTE_W | PTE_U),
+                   "%s: the entry of level %u on the way to %#llx is %#llx; a table entry has "
+                   "PTE_P | PTE_W | PTE_U", what, 3 - step, (unsigned long long)VA,
+                   (unsigned long long)entry))
+            return;
+        table = pte_addr(entry);
+    }
+}
+
+/* vm_map alone: the tables it builds, read back with pte_read. No
+   translation and no flush of the TLB, so the group runs without mmu.c. */
+static void t_vm(void)
+{
+    const uint64_t va = VA, ro = RO;
+    uint64_t phys_page1, phys_page2, phys_page3, phys_page4, phys_page5, before, after;
+
+    no_tlb = 1;
+    memory();
+
+    /* a page far from every other mapping needs three new tables */
+    phys_page1 = alloc_phys_page();
+    before = alloc_phys_page();
+    EQ("vm_map(va, phys_page1, P | W | U): return value", 0, vm_map(va, phys_page1, PTE_P | PTE_W | PTE_U));
+    after = alloc_phys_page();
+    EQ("vm_map of a page in an empty part of the address space: physical pages taken for tables "
+       "(PDPT, PD, PT)", 3, (after - before) / PAGE_SIZE - 1);
+    path_entries("vm_map(va, phys_page1, P | W | U)");
+    EQ("vm_map(va, phys_page1, P | W | U): the entry of level 0", phys_page1 | PTE_P | PTE_W | PTE_U, leaf(va));
+
+    phys_page2 = alloc_phys_page();
+    before = alloc_phys_page();
+    EQ("vm_map(va + PAGE_SIZE, phys_page2, P | W | U): return value", 0,
+       vm_map(va + PAGE_SIZE, phys_page2, PTE_P | PTE_W | PTE_U));
+    after = alloc_phys_page();
+    EQ("vm_map of the next page: physical pages taken for tables (the tables exist)", 0,
+       (after - before) / PAGE_SIZE - 1);
+    EQ("vm_map of the next page: its entry of level 0", phys_page2 | PTE_P | PTE_W | PTE_U,
+       leaf(va + PAGE_SIZE));
+    EQ("vm_map of the next page: the entry of va is unchanged", phys_page1 | PTE_P | PTE_W | PTE_U,
+       leaf(va));
+
+    /* a read-only page */
+    phys_page3 = alloc_phys_page();
+    EQ("vm_map(ro, phys_page3, P | U): return value", 0, vm_map(ro, phys_page3, PTE_P | PTE_U));
+    EQ("vm_map(ro, phys_page3, P | U): the entry of level 0", phys_page3 | PTE_P | PTE_U, leaf(ro));
+
+    /* vm_map replaces an entry */
+    phys_page4 = alloc_phys_page();
+    EQ("vm_map of a mapped page: return value", 0, vm_map(ro, phys_page4, PTE_P | PTE_W | PTE_U));
+    EQ("vm_map of a mapped page: the entry of level 0 holds the new physical page",
+       phys_page4 | PTE_P | PTE_W | PTE_U, leaf(ro));
+
+    /* back to phys_page3 without PTE_W: the old entry is replaced, not merged with */
+    EQ("vm_map(ro, phys_page3, P | U) over the entry for phys_page4: return value", 0,
+       vm_map(ro, phys_page3, PTE_P | PTE_U));
+    EQ("vm_map(ro, phys_page3, P | U) over the entry for phys_page4: the entry of level 0 is phys_page3 | P | U "
+       "(the entry is replaced, not ORed)", phys_page3 | PTE_P | PTE_U, leaf(ro));
+
+    phys_page5 = alloc_phys_page();
+    vm_map(va + 3 * PAGE_SIZE, phys_page5 + 0x123, PTE_P | PTE_U);
+    EQ("vm_map with offset bits in pa: the entry of level 0 is (pa & ~0xfff) | flags | PTE_P",
+       phys_page5 | PTE_P | PTE_U, leaf(va + 3 * PAGE_SIZE));
+    path_entries("after the last vm_map of the group");
+}
+
+/* ------------------------------------------ lab 3, part 3: huge pages */
+
+/* The huge pages of the groups mmu-huge and vm-huge, all in the PD that
+   VA reaches through va_path[0] and va_path[1]: HUGE, the huge page that
+   holds VA (PD index PD_HUGE, va_path[2]), NEXT, the 2 MiB right after it
+   (PD_NEXT), and HUGE_RO, the 2 MiB after NEXT (PD_RO). */
+#define HUGE    0x00007f1234400000ULL
+#define NEXT    (HUGE + HUGE_PAGE_SIZE)
+#define HUGE_RO (HUGE + 2 * (uint64_t)HUGE_PAGE_SIZE)
+#define PD_HUGE 0x1a2
+#define PD_NEXT 0x1a3
+#define PD_RO   0x1a4
+
+static uint64_t new_huge_page(void)
+{
+    uint64_t huge_page = alloc_huge_phys_page();
+    if (!huge_page) {
+        printf("%s: no huge physical page\n", group);
+        exit(2);
+    }
+    return huge_page;
+}
+
+/* mmu_translate, mmu_tlb_invalidate and mmu_tlb_flush with huge pages, on
+   page tables written here: a PDPT and a PD under the empty PML4, linked
+   by the entries of va_path. In the PD the entries of HUGE and HUGE_RO
+   map huge pages, the entry of NEXT holds a PT with one page of 4 KiB,
+   NEXT + 5 pages. */
+static void t_mmu_huge(void)
+{
+    const uint64_t small = NEXT + 5 * PAGE_SIZE;
+    uint64_t pa = 0, huge1, huge2, huge3, phys_page, pdpt, pd, pt, entry;
+    uint64_t hits_before, misses_before, faults_before;
+
+    memory();
+    mmu_tlb_flush();
+    tlb_hits = tlb_misses = page_faults = 0;
+
+    pdpt = new_table();
+    pd = new_table();
+    pt = new_table();
+    phys_page = alloc_phys_page();
+    huge1 = new_huge_page();
+    huge2 = new_huge_page();
+    huge3 = new_huge_page();
+    pte_write(mmu_cr3(), va_path[0], pdpt | PTE_P | PTE_W | PTE_U);
+    pte_write(pdpt, va_path[1], pd | PTE_P | PTE_W | PTE_U);
+    pte_write(pd, PD_HUGE, huge1 | PTE_P | PTE_W | PTE_U | PTE_PS);
+    pte_write(pd, PD_NEXT, pt | PTE_P | PTE_W | PTE_U);
+    pte_write(pt, 5, phys_page | PTE_P | PTE_W | PTE_U);
+    pte_write(pd, PD_RO, huge2 | PTE_P | PTE_U | PTE_PS);
+    mmu_tlb_flush();
+
+    /* a read in a huge page: the walk ends at the PD, the offset has 21 bits */
+    hits_before = tlb_hits; misses_before = tlb_misses;
+    EQ("mmu_translate(HUGE + 0x123456, MEM_READ), in a huge page: return value", 0,
+       mmu_translate(HUGE + 0x123456, MEM_READ, &pa));
+    EQ("mmu_translate(HUGE + 0x123456, MEM_READ): pa, the huge physical page + the low 21 bits "
+       "of va", huge1 + 0x123456, pa);
+    EQ("first translation in the huge page after a flush: tlb_misses grows by", 1,
+       tlb_misses - misses_before);
+    EQ("after a read in the huge page: PTE_A set and PTE_D clear in the entry of the PD",
+       huge1 | PTE_P | PTE_W | PTE_U | PTE_PS | PTE_A, pte_read(pd, PD_HUGE));
+
+    /* other pages of 4 KiB in the huge page: the same entry of the TLB */
+    pa = 0;
+    EQ("mmu_translate(HUGE + 0x1ffabc, MEM_FETCH), another page of 4 KiB in the huge page: "
+       "return value", 0, mmu_translate(HUGE + 0x1ffabc, MEM_FETCH, &pa));
+    EQ("mmu_translate(HUGE + 0x1ffabc, MEM_FETCH): pa", huge1 + 0x1ffabc, pa);
+    EQ("mmu_translate(HUGE + 0x1ffabc, MEM_FETCH): a hit, tlb_hits grows by", 1,
+       tlb_hits - hits_before);
+    mmu_translate(HUGE + 0x80000, MEM_READ, &pa);
+    EQ("mmu_translate(HUGE + 0x80000, MEM_READ), a third page of the huge page: pa",
+       huge1 + 0x80000, pa);
+    EQ("three translations in three pages of 4 KiB of the huge page: tlb_hits grows by", 2,
+       tlb_hits - hits_before);
+    EQ("three translations in three pages of 4 KiB of the huge page: tlb_misses grows by", 1,
+       tlb_misses - misses_before);
+
+    /* the dirty bit of a huge page that entered the TLB on a read */
+    EQ("MEM_WRITE to HUGE + 0x1000, the TLB holds the huge page without PTE_D: return value", 0,
+       mmu_translate(HUGE + 0x1000, MEM_WRITE, &pa));
+    EQ("MEM_WRITE to HUGE + 0x1000: pa", huge1 + 0x1000, pa);
+    EQ("MEM_WRITE to HUGE + 0x1000: a miss that walks, tlb_misses grows by", 2,
+       tlb_misses - misses_before);
+    EQ("MEM_WRITE to HUGE + 0x1000: PTE_D set in the entry of the PD",
+       huge1 | PTE_P | PTE_W | PTE_U | PTE_PS | PTE_A | PTE_D, pte_read(pd, PD_HUGE));
+    hits_before = tlb_hits;
+    EQ("MEM_WRITE to HUGE + 0x1f0008, another page of 4 KiB of the huge page with PTE_D in the "
+       "TLB: return value", 0, mmu_translate(HUGE + 0x1f0008, MEM_WRITE, &pa));
+    EQ("MEM_WRITE to HUGE + 0x1f0008: pa", huge1 + 0x1f0008, pa);
+    EQ("MEM_WRITE to HUGE + 0x1f0008: a hit, tlb_hits grows by", 1, tlb_hits - hits_before);
+
+    /* a page of 4 KiB in the 2 MiB after the huge page */
+    hits_before = tlb_hits; misses_before = tlb_misses;
+    EQ("mmu_translate(NEXT + 5 * PAGE_SIZE + 0x10, MEM_READ), a page of 4 KiB after the huge "
+       "page: return value", 0, mmu_translate(small + 0x10, MEM_READ, &pa));
+    EQ("mmu_translate(NEXT + 5 * PAGE_SIZE + 0x10, MEM_READ): pa", phys_page + 0x10, pa);
+    EQ("mmu_translate(NEXT + 5 * PAGE_SIZE + 0x10, MEM_READ): a miss, tlb_misses grows by", 1,
+       tlb_misses - misses_before);
+    EQ("after the read of NEXT + 5 * PAGE_SIZE: PTE_A in its entry of level 0",
+       phys_page | PTE_P | PTE_W | PTE_U | PTE_A, pte_read(pt, 5));
+    EQ("after the read of NEXT + 5 * PAGE_SIZE: the entry of the PD that holds the PT is "
+       "unchanged", pt | PTE_P | PTE_W | PTE_U, pte_read(pd, PD_NEXT));
+    mmu_translate(HUGE + 0x40, MEM_READ, &pa);
+    EQ("mmu_translate(HUGE + 0x40, MEM_READ) after the page of 4 KiB: pa", huge1 + 0x40, pa);
+    mmu_translate(small + 0x20, MEM_READ, &pa);
+    EQ("mmu_translate(NEXT + 5 * PAGE_SIZE + 0x20, MEM_READ): pa", phys_page + 0x20, pa);
+    EQ("the huge page and the page of 4 KiB both stay in the TLB: tlb_hits grows by", 2,
+       tlb_hits - hits_before);
+
+    /* the huge page holds HUGE .. NEXT - 1 and nothing around it */
+    faults_before = page_faults;
+    EQ("mmu_translate(NEXT, MEM_READ), the first byte after the huge page, its PT has no entry "
+       "there: return value", (uint64_t)-1, (uint64_t)(int64_t)mmu_translate(NEXT, MEM_READ, &pa));
+    EQ("mmu_translate(NEXT + 6 * PAGE_SIZE, MEM_READ), not mapped: return value", (uint64_t)-1,
+       (uint64_t)(int64_t)mmu_translate(small + PAGE_SIZE, MEM_READ, &pa));
+    EQ("mmu_translate(HUGE - 8, MEM_READ), just below the huge page, PD index 0x1a1 has no entry: "
+       "return value", (uint64_t)-1, (uint64_t)(int64_t)mmu_translate(HUGE - 8, MEM_READ, &pa));
+    EQ("three translations next to the huge page that is in the TLB: page_faults grows by", 3,
+       page_faults - faults_before);
+
+    /* write protection of a huge page, after a walk and after a hit */
+    faults_before = page_faults;
+    EQ("MEM_WRITE to HUGE_RO + 0x100, a read-only huge page, right after a walk: return value",
+       (uint64_t)-1, (uint64_t)(int64_t)mmu_translate(HUGE_RO + 0x100, MEM_WRITE, &pa));
+    EQ("MEM_WRITE to HUGE_RO + 0x100: page_faults grows by", 1, page_faults - faults_before);
+    EQ("MEM_READ of HUGE_RO + 0x1fffff, the last byte of the read-only huge page: return value", 0,
+       mmu_translate(HUGE_RO + 0x1fffff, MEM_READ, &pa));
+    EQ("MEM_READ of HUGE_RO + 0x1fffff: pa", huge2 + 0x1fffff, pa);
+    EQ("MEM_WRITE to HUGE_RO + 8, the read-only huge page in the TLB: return value", (uint64_t)-1,
+       (uint64_t)(int64_t)mmu_translate(HUGE_RO + 8, MEM_WRITE, &pa));
+    EQ("MEM_WRITE to HUGE_RO + 8: page_faults grows by", 2, page_faults - faults_before);
+
+    /* mmu_tlb_invalidate of any address in a huge page removes the huge page */
+    mmu_tlb_flush();
+    mmu_translate(HUGE, MEM_READ, &pa);
+    mmu_translate(small, MEM_READ, &pa);
+    mmu_translate(HUGE_RO, MEM_READ, &pa);
+    mmu_tlb_invalidate(HUGE + 0x150000);
+    hits_before = tlb_hits; misses_before = tlb_misses;
+    mmu_translate(HUGE + 0x10, MEM_READ, &pa);
+    EQ("after mmu_tlb_invalidate(HUGE + 0x150000), an address in the middle of the huge page: "
+       "HUGE + 0x10 is a miss, tlb_misses grows by", 1, tlb_misses - misses_before);
+    mmu_translate(small + 4, MEM_READ, &pa);
+    mmu_translate(HUGE_RO + 4, MEM_READ, &pa);
+    EQ("after mmu_tlb_invalidate(HUGE + 0x150000): the page of 4 KiB and the other huge page "
+       "are hits, tlb_hits grows by", 2, tlb_hits - hits_before);
+    hits_before = tlb_hits;
+    mmu_tlb_invalidate(small + 0x800);
+    mmu_translate(HUGE + 0x20, MEM_READ, &pa);
+    EQ("mmu_tlb_invalidate(NEXT + 5 * PAGE_SIZE + 0x800), the page of 4 KiB, leaves the huge "
+       "page: HUGE + 0x20 is a hit, tlb_hits grows by", 1, tlb_hits - hits_before);
+    misses_before = tlb_misses;
+    mmu_translate(small + 8, MEM_READ, &pa);
+    EQ("after mmu_tlb_invalidate(NEXT + 5 * PAGE_SIZE + 0x800): its page is a miss, tlb_misses "
+       "grows by", 1, tlb_misses - misses_before);
+    hits_before = tlb_hits;
+    mmu_tlb_invalidate(HUGE + 3 * (uint64_t)HUGE_PAGE_SIZE + 0x10);
+    mmu_translate(HUGE + 8, MEM_READ, &pa);
+    mmu_translate(small + 8, MEM_READ, &pa);
+    mmu_translate(HUGE_RO + 8, MEM_READ, &pa);
+    EQ("mmu_tlb_invalidate of an address in no page of the TLB changes nothing: tlb_hits grows by",
+       3, tlb_hits - hits_before);
+
+    /* the TLB keeps a huge page until it is invalidated: its entry changes behind the TLB */
+    entry = pte_read(pd, PD_HUGE);
+    pte_write(pd, PD_HUGE, huge3 | (entry & 0xfff));
+    mmu_translate(HUGE + 0x30, MEM_READ, &pa);
+    EQ("the entry of the huge page changed to huge3 without an invalidation: pa in the old huge "
+       "physical page", huge1 + 0x30, pa);
+    mmu_tlb_invalidate(HUGE + HUGE_PAGE_SIZE - 1);
+    mmu_translate(HUGE + 0x30, MEM_READ, &pa);
+    EQ("after mmu_tlb_invalidate(HUGE + 0x1fffff), the last byte of the huge page: the walk "
+       "finds huge3", huge3 + 0x30, pa);
+    pte_write(pd, PD_HUGE, huge1 | (entry & 0xfff));
+    mmu_tlb_flush();
+    misses_before = tlb_misses;
+    mmu_translate(HUGE + 0x30, MEM_READ, &pa);
+    EQ("the entry changed back to huge1, after mmu_tlb_flush: pa", huge1 + 0x30, pa);
+    EQ("after mmu_tlb_flush the huge page is a miss, tlb_misses grows by", 1,
+       tlb_misses - misses_before);
+
+    /* PTE_PS without PTE_P */
+    pte_write(pd, PD_RO, huge2 | PTE_U | PTE_PS);
+    mmu_tlb_flush();
+    faults_before = page_faults;
+    EQ("an entry of the PD with PTE_PS and without PTE_P: return value", (uint64_t)-1,
+       (uint64_t)(int64_t)mmu_translate(HUGE_RO + 0x10, MEM_READ, &pa));
+    EQ("an entry of the PD with PTE_PS and without PTE_P: page_faults grows by", 1,
+       page_faults - faults_before);
+}
+
+/* For the group vm-huge: entry idx of the PD on the path of VA, read with
+   pte_read; 0 if a table on the way is absent. */
+static uint64_t pd_entry(unsigned idx)
+{
+    uint64_t pd = table_on_path(2);
+    return pd ? pte_read(pd, idx) : 0;
+}
+
+/* vm_map_huge: the tables it builds, read back with pte_read. No
+   translation and no flush of the TLB, so the group runs without mmu.c. */
+static void t_vm_huge(void)
+{
+    uint64_t huge1, huge2, huge3, before, after, entry;
+
+    no_tlb = 1;
+    memory();
+    huge1 = new_huge_page();
+    huge2 = new_huge_page();
+    huge3 = new_huge_page();
+
+    /* a huge page far from every other mapping needs two new tables */
+    before = alloc_phys_page();
+    EQ("vm_map_huge(HUGE, huge1, P | W | U): return value", 0,
+       vm_map_huge(HUGE, huge1, PTE_P | PTE_W | PTE_U));
+    after = alloc_phys_page();
+    EQ("vm_map_huge of a huge page in an empty part of the address space: physical pages taken "
+       "for tables (PDPT, PD)", 2, (after - before) / PAGE_SIZE - 1);
+    entry = pte_read(mmu_cr3(), va_path[0]);
+    check((entry & (PTE_P | PTE_W | PTE_U)) == (PTE_P | PTE_W | PTE_U),
+          "vm_map_huge(HUGE, huge1, P | W | U): the entry of the PML4 is %#llx; a table entry "
+          "has PTE_P | PTE_W | PTE_U", (unsigned long long)entry);
+    entry = table_on_path(1) ? pte_read(table_on_path(1), va_path[1]) : 0;
+    check((entry & (PTE_P | PTE_W | PTE_U)) == (PTE_P | PTE_W | PTE_U),
+          "vm_map_huge(HUGE, huge1, P | W | U): the entry of the PDPT is %#llx; a table entry "
+          "has PTE_P | PTE_W | PTE_U", (unsigned long long)entry);
+    EQ("vm_map_huge(HUGE, huge1, P | W | U): the entry of the PD is huge1 | P | W | U | PS",
+       huge1 | PTE_P | PTE_W | PTE_U | PTE_PS, pd_entry(PD_HUGE));
+
+    /* a second huge page in the same PD, read-only */
+    before = alloc_phys_page();
+    EQ("vm_map_huge(HUGE_RO, huge2, P | U): return value", 0,
+       vm_map_huge(HUGE_RO, huge2, PTE_P | PTE_U));
+    after = alloc_phys_page();
+    EQ("vm_map_huge of a second huge page in the same PD: physical pages taken for tables", 0,
+       (after - before) / PAGE_SIZE - 1);
+    EQ("vm_map_huge(HUGE_RO, huge2, P | U): the entry of the PD", huge2 | PTE_P | PTE_U | PTE_PS,
+       pd_entry(PD_RO));
+    EQ("vm_map_huge(HUGE_RO, huge2, P | U): the entry of HUGE is unchanged",
+       huge1 | PTE_P | PTE_W | PTE_U | PTE_PS, pd_entry(PD_HUGE));
+
+    /* over a huge page mapped before */
+    EQ("vm_map_huge(HUGE_RO, huge3, P | W | U) over the huge page huge2: return value", 0,
+       vm_map_huge(HUGE_RO, huge3, PTE_P | PTE_W | PTE_U));
+    EQ("vm_map_huge(HUGE_RO, huge3, P | W | U) over huge2: the entry of the PD is "
+       "huge3 | P | W | U | PS (replaced, not ORed)", huge3 | PTE_P | PTE_W | PTE_U | PTE_PS,
+       pd_entry(PD_RO));
 }
 
 #endif /* LAB >= 3 */
@@ -1220,8 +1814,8 @@ static void t_ramfs(void)
     got = ramfs_read(fd, buf + PAGE_SIZE - 100, 700, cpu);
     EQ("ramfs_read of 700 bytes of b.bin: return value", 700, got);
     check(same_bytes(buf + PAGE_SIZE - 100, 0, 700),
-          "ramfs_read of 700 bytes into a buffer that spans two pages (frames not adjacent): "
-          "the guest memory differs from the file");
+          "ramfs_read of 700 bytes into a buffer that spans two pages (physical pages not "
+          "adjacent): the guest memory differs from the file");
     got = ramfs_read(fd, buf, 4096, cpu);
     EQ("ramfs_read of 4096 bytes with 600 bytes left: return value", 600, got);
     check(same_bytes(buf, 700, 600), "the second ramfs_read continues at byte 700 of the file");
@@ -1440,7 +2034,8 @@ static const struct {
     { "cache", t_cache },
 #endif
 #if LAB >= 3
-    { "mmu", t_mmu },
+    { "pagetable", t_pagetable }, { "mmu", t_mmu }, { "vm", t_vm },
+    { "mmu-huge", t_mmu_huge }, { "vm-huge", t_vm_huge },
 #endif
 #if LAB >= 5
     { "blk", t_blk }, { "ramfs", t_ramfs }, { "sys", t_sys },

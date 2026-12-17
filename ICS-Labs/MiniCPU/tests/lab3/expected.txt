@@ -1,0 +1,15 @@
+insns.hello insns 152  syscalls 4  exit 0
+insns.sum insns 540  syscalls 3  exit 0
+insns.matmul insns 215568  syscalls 3  exit 0
+insns.heap insns 147665  syscalls 5  exit 0
+insns.pattern insns 2752  syscalls 3  exit 0
+insns.simd insns 786  syscalls 5  exit 0
+insns.stride insns 75997  syscalls 3  exit 0
+insns.stride.heap insns 76013  syscalls 5  exit 0
+tlb.hello 192
+tlb.sum 559
+tlb.matmul 245543
+tlb.heap 172263
+tlb.simd 917
+tlb.stride 84211
+tlb.stride.heap 84229

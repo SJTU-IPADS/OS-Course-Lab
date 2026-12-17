@@ -12,15 +12,19 @@
  *
  *   1. page by page: each page is translated alone with mmu_translate,
  *      since two neighbouring virtual pages may lie far apart in physical
- *      memory;
+ *      memory; every page of the access is translated before any line is
+ *      touched;
  *   2. within a page, line by line: each line is one cache access,
  *      cache_read or cache_write, which never crosses a line.
  *
  *   load of 8 bytes at line offset 60:   t va   r pa 4   r pa+4 4
+ *   store of 8 bytes across a page:      t va   t va2   w pa 4   w pa2 4
  *
- * A page that does not translate ends the access: cpu->fault_va becomes
- * the first address of that page (va itself for the first page), and the
- * pages before it have already been read or written.
+ * A page that does not translate ends the access before any byte is read
+ * or written: cpu->fault_va becomes the first address of that page (va
+ * itself for the first page). The instruction then leaves no trace in
+ * memory: a store that runs into a page that does not translate writes no
+ * byte of the page before it either.
  *
  * Software that copies a range of any length (the system calls, the host
  * functions, the object loader of lab 4 and mini-jit) does not call this
@@ -32,34 +36,39 @@
  */
 #include "mcpu.h"
 
-/* nbytes bytes at va, for an access of kind acc: translate each page, then
-   one cache access per line of the page. */
+/* nbytes bytes at va, for an access of kind acc: translate each page, at
+   most two of them, then one cache access per line of each page. */
 static int mem_access(mcpu *cpu, uint64_t va, uint8_t *buf, unsigned nbytes, int acc)
 {
+    uint64_t pa[2];
+    unsigned len[2], npages = 0;
+
     if (nbytes > LINE_SIZE) {
         fprintf(stderr, "framework error: an access of %u bytes at virtual address %#lx"
                         " is longer than one %u-byte line\n",
                 nbytes, (unsigned long)va, LINE_SIZE);
         exit(4);
     }
-    while (nbytes) {
-        unsigned in_page = PAGE_SIZE - (unsigned)(va % PAGE_SIZE);
-        unsigned chunk = in_page < nbytes ? in_page : nbytes;
-        uint64_t pa;
-        if (mmu_translate(va, acc, &pa) < 0) {
-            cpu->fault_va = va;
+    for (uint64_t at = va, left = nbytes; left; ++npages) {
+        unsigned in_page = PAGE_SIZE - (unsigned)(at % PAGE_SIZE);
+        len[npages] = in_page < left ? in_page : (unsigned)left;
+        if (mmu_translate(at, acc, &pa[npages]) < 0) {
+            cpu->fault_va = at;
             return -1;
         }
-        for (unsigned done = 0; done < chunk;) {
-            unsigned in_line = LINE_SIZE - (unsigned)((pa + done) % LINE_SIZE);
-            unsigned count = in_line < chunk - done ? in_line : chunk - done;
+        at += len[npages]; left -= len[npages];
+    }
+    for (unsigned page = 0; page < npages; ++page) {
+        for (unsigned done = 0; done < len[page];) {
+            unsigned in_line = LINE_SIZE - (unsigned)((pa[page] + done) % LINE_SIZE);
+            unsigned count = in_line < len[page] - done ? in_line : len[page] - done;
             if (acc == MEM_WRITE)
-                cache_write(pa + done, buf + done, count);
+                cache_write(pa[page] + done, buf + done, count);
             else
-                cache_read(pa + done, buf + done, count);
+                cache_read(pa[page] + done, buf + done, count);
             done += count;
         }
-        va += chunk; buf += chunk; nbytes -= chunk;
+        buf += len[page];
     }
     return 0;
 }

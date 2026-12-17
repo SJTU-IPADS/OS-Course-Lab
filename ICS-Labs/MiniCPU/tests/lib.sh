@@ -5,13 +5,15 @@
 #
 # A run.sh sets LABNO and DIR before it sources this file.
 #
-# Every item prints one line, PASS or FAIL with its points, and on FAIL the
-# first lines of what went wrong. The last line is
+# Every item prints one line, PASS, FAIL or SKIP with its points, and on
+# FAIL the first lines of what went wrong. A lab whose items fall into
+# parts prints a heading before each part (part, below). The last line is
 #
 #   lab N score GOT/MAX
 #
 # and when the environment variable SCORES names a file, "N GOT MAX" is
-# appended to it (tests/grade.sh adds these up).
+# appended to it (tests/grade.sh adds these up). MAX counts every item,
+# the skipped ones included.
 #
 # Random arguments come from the environment variable SEED (tests/grade.sh
 # sets and prints it); with the same SEED a lab draws the same arguments.
@@ -59,19 +61,47 @@ val() {
 }
 
 # item POINTS NAME COMMAND...: PASS when COMMAND succeeds. Lines COMMAND
-# writes to the file $TMP/note are printed below the PASS line.
+# writes to the file $TMP/note are printed below the PASS line. After a
+# needs whose part has a failed item, COMMAND does not run: SKIP, 0 points.
 item() {
     _points=$1; _name=$2; shift 2
     max=$((max + _points))
+    if [ -n "$_skipping" ]; then
+        printf 'SKIP %3d/%-3d %s\n' 0 "$_points" "$_name"
+        return
+    fi
     rm -f "$TMP/note"
     if "$@" > "$TMP/why" 2>&1; then
         got=$((got + _points))
         printf 'PASS %3d/%-3d %s\n' "$_points" "$_points" "$_name"
         [ -f "$TMP/note" ] && sed 's/^/        | /' "$TMP/note"
     else
+        _failed_parts="$_failed_parts $_part"
         printf 'FAIL %3d/%-3d %s\n' 0 "$_points" "$_name"
         head -n 8 "$TMP/why" | sed 's/^/        | /'
     fi
+}
+
+# Parts. part N TEXT prints the heading of part N before its items.
+# needs N, after the items of part N, makes every later item depend on
+# part N: when an item of part N failed, the later items are skipped and
+# score 0, and the next heading is followed by a line that says so.
+_part=
+_failed_parts=
+_skipping=
+_said=
+part() {
+    _part=$1
+    echo "-- part $1: $2"
+    [ -n "$_said" ] && echo "        | $_said"
+    _said=
+}
+needs() {
+    case "$_failed_parts " in
+    *" $1 "*)
+        _skipping=1
+        _said="part $1 did not get full marks: the items after it are skipped and score 0 until it does" ;;
+    esac
 }
 
 # is WANT GOT: equal strings, otherwise print both.
