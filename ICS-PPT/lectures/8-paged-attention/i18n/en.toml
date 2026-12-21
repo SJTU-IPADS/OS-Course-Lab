@@ -222,7 +222,7 @@ A still has 6 GiB to fill and may use some of it soon. Let's see where that spac
 
 ['internal-fragmentation.title']
 src_hash = '8aa03ed3'
-text = 'Case Study: Internal Fragmentation from Reserving the Maximum'
+text = 'Case study: Internal fragmentation from reserving the maximum'
 # src: 案例：按上限预留造成的内部碎片
 
 ['internal-fragmentation.slide.1']
@@ -263,7 +263,7 @@ Reserving the maximum guarantees that A can keep writing. Can we let A grow whil
 
 ['paging-inspiration.title']
 src_hash = '2cb8dda0'
-text = 'Comparison: Memory for a Process and the KV Cache for a Request'
+text = 'Comparison: Memory for a process and the KV cache for a request'
 # src: 对比：进程的内存与请求的 KV cache
 
 ['paging-inspiration.slide.1']
@@ -560,15 +560,15 @@ text = 'Allocating and freeing physical blocks'
 # src: 物理块的分配与回收
 
 ['block-manager.slide.1']
-src_hash = '8079ea8f'
+src_hash = 'cefaec3d'
 text = '''
 
-- The scheduler tracks available physical block numbers in a **free list**. It takes a number from the list when a request needs a block and returns the number when the request releases an exclusive block.
+- The **scheduler** of the inference system decides which requests to compute in each step and tracks available physical block numbers in a **free list**. It takes a number from the list when a request needs a block and returns the number when the request releases an exclusive block.
 - A new request can use nonadjacent blocks 0, 4 and 6. Will allocating blocks on demand let C start generating too?
 '''
 # src:
 # 
-# - 调度器用**空闲块列表**记录可分配的物理块号。请求需要新块时，调度器从列表中取出一个块号。请求释放独占的物理块时，调度器把块号放回列表。
+# - 推理系统的**调度器**决定每一步计算哪些请求，并用**空闲块列表**记录可分配的物理块号。请求需要新块时，调度器取出一个块号。请求释放独占的物理块时，调度器把块号放回列表。
 # - 新请求可以使用互不相邻的物理块 0、4、6。按需分配能让等待的 C 也开始生成吗？
 
 ['block-manager.notes.1']
@@ -587,7 +587,7 @@ All physical blocks are the same size, so any free blocks will do. With 16 GiB o
 
 ['paged-waste.title']
 src_hash = '8372e5cb'
-text = 'Case Study: GPU Memory Use with On-Demand Allocation'
+text = 'Case study: GPU memory use before and after on-demand allocation'
 # src: 案例：按需分配前后的显存用量
 
 ['paged-waste.slide.1']
@@ -861,17 +861,17 @@ text = 'Swapping the KV cache out and back in'
 # src: KV cache 的换出与换入
 
 ['swapping.slide.1']
-src_hash = 'f1755725'
+src_hash = 'd5dae376'
 text = '''
 
 - We can pause C and free up GPU memory so A can continue generating. This is **preemption**.
-- To **swap out** C, copy its KV cache to RAM and then free the GPU memory it occupied.
+- To **swap out** C, copy its KV cache to RAM and then free the GPU memory it occupied. C reads all of its keys and values for every token it generates, so all of its blocks are swapped out together.
 - To **swap in** C, copy the KV cache back to GPU memory and update the block table so C can resume.
 '''
 # src:
 # 
 # - 可以暂停 C，腾出显存让 A 继续生成。这种做法称为**抢占**。
-# - **换出**时，先把 C 的 KV cache 复制到 RAM，再释放它占用的显存。
+# - **换出**时，先把 C 的 KV cache 复制到 RAM，再释放它占用的显存。C 每生成一个 token 都要读取全部的键和值，所以它的所有块一起换出。
 # - **换入**时，把 C 的 KV cache 复制回显存并更新块表，C 就能继续生成。
 
 ['swapping.slide.2']
@@ -880,10 +880,11 @@ text = "- We copy C's KV cache to RAM and then back to GPU memory. Can we avoid 
 # src: - C 的 KV cache 要先复制到 RAM，再复制回显存。能省去这两次传输吗？
 
 ['swapping.notes.1']
-src_hash = '6a13047d'
+src_hash = '8226f92f'
 text = '''
 
-A needs a physical block now. Suppose we pause C to let A use its GPU memory. C has yet to finish its answer and will need its previous keys and values when it resumes. Borrowing the idea of swapping pages to disk from operating systems, we can first save C's KV cache in RAM.
+A needs a physical block now. vLLM serves the requests that arrived earlier first, and when it has to preempt, it starts with the latest arrival. Suppose C arrived last. We pause C to let A use its GPU memory. C has yet to finish its answer and will need its previous keys and values when it resumes. Borrowing the idea of swapping pages to disk from operating systems, we can first save C's KV cache in RAM.
+A is short of only one block, so why swap out all three of C's blocks? An operating system can swap out some of a process's pages, because a process often accesses only part of its pages over a period of time. C reads all of its keys and values for every token it generates, and it cannot continue if any block is missing. Once C is paused, any block left in GPU memory is of no use to it, so it is better to swap out all of them and leave the space to other requests.
 The upper row shows GPU memory and the lower row shows RAM. Block numbers sit outside the cells. The labels C0, C1 and C2 inside the cells identify C's three logical blocks. Arrows show where the data moves. Dashed outlines mark blocks just released.
 First, C's three logical blocks reside in GPU blocks 3, 6 and 11. Copy them into blocks 0, 1 and 2 in RAM in that order, then release the GPU blocks.
 Second, A takes physical block 3 and continues. C will need its data later, but A can use block 3 now.
@@ -894,7 +895,8 @@ Swapping out and swapping in each require a full transfer of the KV cache. Can w
 '''
 # src:
 # 
-# A 现在需要一个物理块。假设我们暂停 C，让 A 先用它的显存。可 C 的回答还没写完，恢复时还要用到之前的键和值。可以借鉴操作系统把页换出到磁盘的做法，先把 C 的 KV cache 存入 RAM。
+# A 现在需要一个物理块。vLLM 优先服务先到达的请求，需要抢占时，从最晚到达的请求开始。假设 C 最晚到达，我们暂停 C，让 A 先用它的显存。可 C 的回答还没写完，恢复时还要用到之前的键和值。可以借鉴操作系统把页换出到磁盘的做法，先把 C 的 KV cache 存入 RAM。
+# A 只缺一个块，为什么要把 C 的三个块都换出？操作系统可以只换出进程的一部分页，因为进程在一段时间内往往只访问其中一些页。C 每生成一个 token，都要读取它全部的键和值，缺了任何一块都无法继续。所以 C 暂停后，留在显存中的块也用不上，不如全部换出，把空间让给其他请求。
 # 上排是显存，下排是 RAM。块号标在格子外。格子里的 C0、C1、C2 表示 C 的三个逻辑块。箭头标出数据的去向，虚线框标出刚释放的块。
 # 第一步，C 的三个逻辑块原来在显存的物理块 3、6、11 中。先按顺序把它们复制到 RAM 中的块 0、1、2，再释放显存中的原块。
 # 第二步，A 取得物理块 3，继续生成。即使 C 稍后要用，块 3 现在也可以分给 A。

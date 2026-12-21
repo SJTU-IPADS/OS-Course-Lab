@@ -19,7 +19,7 @@ PARTIAL = {8: 3, 9: 3, 11: 2}        # tokens in the last blocks of B's two samp
 # Keep each physical block in the same column from the initial pool through swap-in.
 W = 1060
 BW, BH, GAP = 76, 42, 6
-GPU_Y, RAM_Y = 66, 190
+GPU_Y, RAM_Y = 66, 166
 REQUESTS = [(STYLE[o], f"请求 {o}") for o in "ABC"]
 
 
@@ -86,9 +86,12 @@ def transfers(gpu_blocks, swapping_out):
     """Route each logical block along its own lane between GPU memory and RAM."""
     out = []
     top, bottom = GPU_Y + BH + 4, RAM_Y - 4
+    # The lanes leave the last 20 px before the tip free, so the arrow head has a shaft.
+    first = top if swapping_out else top + 20
+    step = (bottom - top - 20) / len(gpu_blocks)
     for i, block in enumerate(gpu_blocks):
         src, dest = block_x(block) + BW / 2, block_x(i) + BW / 2
-        lane = top + (bottom - top) * (i + 1) / (len(gpu_blocks) + 1)
+        lane = first + step * (i + 1 if swapping_out else i)
         points = [(src, top), (src, lane), (dest, lane), (dest, bottom)]
         out.append(elbow(points if swapping_out else points[::-1], PURPLE, FLOW_W))
     return out
@@ -113,10 +116,10 @@ def swapping():
             out.append(mark_outline(block_x(mark) - 3, GPU_Y - 3, BW + 6, BH + 6))
         if move:
             out += transfers(old if move == "out" else new, swapping_out=(move == "out"))
-        out.append(label(W / 2, 285, step, 18, INK, "bold"))
+        out.append(label(W / 2, 250, step, 18, INK, "bold"))
         return out
 
-    put_frames("swapping", W, 304, [
+    put_frames("swapping", W, 262, [
         frame("1 / 4    通过 PCIe 把 C 的 KV cache 换出到 RAM，释放显存块 3、6、11",
               released, held, move="out"),
         frame("2 / 4    A 取得块 3，显存中还剩两个空闲块", after_a, held, mark=3),
