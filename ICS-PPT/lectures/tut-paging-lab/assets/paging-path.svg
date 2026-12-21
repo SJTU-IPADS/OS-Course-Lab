@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1054 402" width="1054" height="402">
+<defs><marker id="ah-156082" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#156082"/></marker><marker id="ah-e97132" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e97132"/></marker><marker id="ah-0e2841" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0e2841"/></marker><marker id="ah-2e7d4f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d4f"/></marker><marker id="ah-c0392b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker><marker id="ah-5a6b78" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a6b78"/></marker><marker id="ah-9fb5c3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9fb5c3"/></marker><marker id="ah-6c5a9c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6c5a9c"/></marker><marker id="ah-b8437f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8437f"/></marker><marker id="ah-8a6231" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a6231"/></marker><marker id="ah-167f8c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#167f8c"/></marker></defs>
+<rect x="4.0" y="4.0" width="1046.0" height="394.0" rx="10" fill="#eef2f4" stroke="#5a6b78" stroke-width="1.4"/>
+<text x="22.0" y="386.0" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="bold" fill="#5a6b78" text-anchor="start">mini-cpu 进程</text>
+<rect x="24.0" y="30.0" width="210.0" height="74.0" rx="8" fill="#ffffff" stroke="#0e2841" stroke-width="1.8"/>
+<text x="129.0" y="54.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#0e2841" text-anchor="middle">src/lab1/interp.c</text>
+<text x="129.0" y="74.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#5a6b78" text-anchor="middle">frame/os/copy.c</text>
+<text x="129.0" y="95.3" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="12" font-weight="normal" fill="#5a6b78" text-anchor="middle">取指、读写数据、复制缓冲区</text>
+<line x1="74.0" y1="104.0" x2="74.0" y2="138.0" stroke="#0e2841" stroke-width="1.8" marker-end="url(#ah-0e2841)"/>
+<text x="86.0" y="128.0" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="bold" fill="#0e2841" text-anchor="start">虚拟地址 va</text>
+<rect x="24.0" y="150.0" width="210.0" height="214.0" rx="8" fill="#ffffff" stroke="#5a6b78" stroke-width="1.6"/>
+<text x="129.0" y="177.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#5a6b78" text-anchor="middle">frame/cpu/mem.c</text>
+<text x="129.0" y="202.0" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="17" font-weight="bold" fill="#0e2841" text-anchor="middle">CPU 的访存单元</text>
+<rect x="109.0" y="140.0" width="40.0" height="20.0" rx="10" fill="#eef2f4" stroke="#5a6b78" stroke-width="1.1"/>
+<text x="129.0" y="154.7" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="13" font-weight="bold" fill="#5a6b78" text-anchor="middle">框架</text>
+<rect x="74.8" y="227.5" width="108.4" height="25.0" rx="4" fill="#ffffff" stroke="#5a6b78" stroke-width="1.3"/>
+<text x="129.0" y="244.9" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#0e2841" text-anchor="middle">fetch_bytes</text>
+<rect x="87.4" y="261.5" width="83.2" height="25.0" rx="4" fill="#ffffff" stroke="#5a6b78" stroke-width="1.3"/>
+<text x="129.0" y="278.9" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#0e2841" text-anchor="middle">mem_read</text>
+<rect x="83.2" y="295.5" width="91.6" height="25.0" rx="4" fill="#ffffff" stroke="#5a6b78" stroke-width="1.3"/>
+<text x="129.0" y="312.9" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#0e2841" text-anchor="middle">mem_write</text>
+<rect x="364.0" y="256.0" width="290.0" height="108.0" rx="8" fill="#ffffff" stroke="#0e2841" stroke-width="1.8"/>
+<text x="509.0" y="283.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#5a6b78" text-anchor="middle">src/lab2/cache.c</text>
+<text x="509.0" y="308.0" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="17" font-weight="bold" fill="#0e2841" text-anchor="middle">缓存</text>
+<rect x="482.5" y="246.0" width="53.0" height="20.0" rx="10" fill="#ffffff" stroke="#0e2841" stroke-width="1.1"/>
+<text x="509.0" y="260.7" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="13" font-weight="bold" fill="#0e2841" text-anchor="middle">实验二</text>
+<rect x="397.0" y="321.5" width="102.0" height="25.0" rx="12.5" fill="#ffffff" stroke="#0e2841" stroke-width="1.3"/>
+<text x="448.0" y="338.9" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="bold" fill="#0e2841" text-anchor="middle">cache_read</text>
+<rect x="516.8" y="321.5" width="110.4" height="25.0" rx="12.5" fill="#ffffff" stroke="#0e2841" stroke-width="1.3"/>
+<text x="572.0" y="338.9" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="bold" fill="#0e2841" text-anchor="middle">cache_write</text>
+<line x1="236.0" y1="334.0" x2="361.0" y2="334.0" stroke="#0e2841" stroke-width="1.8" marker-end="url(#ah-0e2841)"/>
+<text x="299.0" y="325.7" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="13" font-weight="bold" fill="#0e2841" text-anchor="middle">pa，每行一次</text>
+<rect x="780.0" y="150.0" width="250.0" height="214.0" rx="8" fill="#ffffff" stroke="#2e7d4f" stroke-width="2.0"/>
+<text x="905.0" y="177.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#2e7d4f" text-anchor="middle">dram.img 的映射</text>
+<text x="905.0" y="202.0" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="17" font-weight="bold" fill="#2e7d4f" text-anchor="middle">物理内存 64 MiB</text>
+<rect x="803.0" y="222.0" width="17.0" height="15.0" rx="0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="0.8"/>
+<rect x="820.0" y="222.0" width="17.0" height="15.0" rx="0" fill="#eef2f4" stroke="#5a6b78" stroke-width="1.2"/>
+<rect x="837.0" y="222.0" width="17.0" height="15.0" rx="0" fill="#eef2f4" stroke="#5a6b78" stroke-width="1.2"/>
+<rect x="854.0" y="222.0" width="17.0" height="15.0" rx="0" fill="#eef2f4" stroke="#5a6b78" stroke-width="1.2"/>
+<rect x="871.0" y="222.0" width="17.0" height="15.0" rx="0" fill="#eef2f4" stroke="#5a6b78" stroke-width="1.2"/>
+<rect x="888.0" y="222.0" width="17.0" height="15.0" rx="0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="0.8"/>
+<rect x="905.0" y="222.0" width="17.0" height="15.0" rx="0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="0.8"/>
+<rect x="922.0" y="222.0" width="17.0" height="15.0" rx="0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="0.8"/>
+<rect x="939.0" y="222.0" width="17.0" height="15.0" rx="0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="0.8"/>
+<rect x="956.0" y="222.0" width="17.0" height="15.0" rx="0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="0.8"/>
+<rect x="973.0" y="222.0" width="17.0" height="15.0" rx="0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="0.8"/>
+<rect x="990.0" y="222.0" width="17.0" height="15.0" rx="0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="0.8"/>
+<rect x="803.0" y="240.0" width="17.0" height="15.0" rx="0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="0.8"/>
+<rect x="820.0" y="240.0" width="17.0" height="15.0" rx="0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="0.8"/>
+<rect x="837.0" y="240.0" width="17.0" height="15.0" rx="0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="0.8"/>
+<rect x="854.0" y="240.0" width="17.0" height="15.0" rx="0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="0.8"/>
+<rect x="871.0" y="240.0" width="17.0" height="15.0" rx="0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="0.8"/>
+<rect x="888.0" y="240.0" width="17.0" height="15.0" rx="0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="0.8"/>
+<rect x="905.0" y="240.0" width="17.0" height="15.0" rx="0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="0.8"/>
+<rect x="922.0" y="240.0" width="17.0" height="15.0" rx="0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="0.8"/>
+<rect x="939.0" y="240.0" width="17.0" height="15.0" rx="0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="0.8"/>
+<rect x="956.0" y="240.0" width="17.0" height="15.0" rx="0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="0.8"/>
+<rect x="973.0" y="240.0" width="17.0" height="15.0" rx="0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="0.8"/>
+<rect x="990.0" y="240.0" width="17.0" height="15.0" rx="0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="0.8"/>
+<rect x="803.0" y="258.0" width="17.0" height="15.0" rx="0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="0.8"/>
+<rect x="820.0" y="258.0" width="17.0" height="15.0" rx="0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="0.8"/>
+<rect x="837.0" y="258.0" width="17.0" height="15.0" rx="0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="0.8"/>
+<rect x="854.0" y="258.0" width="17.0" height="15.0" rx="0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="0.8"/>
+<rect x="871.0" y="258.0" width="17.0" height="15.0" rx="0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="0.8"/>
+<rect x="888.0" y="258.0" width="17.0" height="15.0" rx="0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="0.8"/>
+<rect x="905.0" y="258.0" width="17.0" height="15.0" rx="0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="0.8"/>
+<rect x="922.0" y="258.0" width="17.0" height="15.0" rx="0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="0.8"/>
+<rect x="939.0" y="258.0" width="17.0" height="15.0" rx="0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="0.8"/>
+<rect x="956.0" y="258.0" width="17.0" height="15.0" rx="0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="0.8"/>
+<rect x="973.0" y="258.0" width="17.0" height="15.0" rx="0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="0.8"/>
+<rect x="990.0" y="258.0" width="17.0" height="15.0" rx="0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="0.8"/>
+<rect x="803.0" y="276.0" width="17.0" height="15.0" rx="0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="0.8"/>
+<rect x="820.0" y="276.0" width="17.0" height="15.0" rx="0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="0.8"/>
+<rect x="837.0" y="276.0" width="17.0" height="15.0" rx="0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="0.8"/>
+<rect x="854.0" y="276.0" width="17.0" height="15.0" rx="0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="0.8"/>
+<rect x="871.0" y="276.0" width="17.0" height="15.0" rx="0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="0.8"/>
+<rect x="888.0" y="276.0" width="17.0" height="15.0" rx="0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="0.8"/>
+<rect x="905.0" y="276.0" width="17.0" height="15.0" rx="0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="0.8"/>
+<rect x="922.0" y="276.0" width="17.0" height="15.0" rx="0" fill="#eef2f4" stroke="#5a6b78" stroke-width="1.2"/>
+<rect x="939.0" y="276.0" width="17.0" height="15.0" rx="0" fill="#eef2f4" stroke="#5a6b78" stroke-width="1.2"/>
+<rect x="956.0" y="276.0" width="17.0" height="15.0" rx="0" fill="#eef2f4" stroke="#5a6b78" stroke-width="1.2"/>
+<rect x="973.0" y="276.0" width="17.0" height="15.0" rx="0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="0.8"/>
+<rect x="990.0" y="276.0" width="17.0" height="15.0" rx="0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="0.8"/>
+<rect x="803.0" y="294.0" width="17.0" height="15.0" rx="0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="0.8"/>
+<rect x="820.0" y="294.0" width="17.0" height="15.0" rx="0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="0.8"/>
+<rect x="837.0" y="294.0" width="17.0" height="15.0" rx="0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="0.8"/>
+<rect x="854.0" y="294.0" width="17.0" height="15.0" rx="0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="0.8"/>
+<rect x="871.0" y="294.0" width="17.0" height="15.0" rx="0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="0.8"/>
+<rect x="888.0" y="294.0" width="17.0" height="15.0" rx="0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="0.8"/>
+<rect x="905.0" y="294.0" width="17.0" height="15.0" rx="0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="0.8"/>
+<rect x="922.0" y="294.0" width="17.0" height="15.0" rx="0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="0.8"/>
+<rect x="939.0" y="294.0" width="17.0" height="15.0" rx="0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="0.8"/>
+<rect x="956.0" y="294.0" width="17.0" height="15.0" rx="0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="0.8"/>
+<rect x="973.0" y="294.0" width="17.0" height="15.0" rx="0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="0.8"/>
+<rect x="990.0" y="294.0" width="17.0" height="15.0" rx="0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="0.8"/>
+<rect x="803.0" y="312.0" width="17.0" height="15.0" rx="0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="0.8"/>
+<rect x="820.0" y="312.0" width="17.0" height="15.0" rx="0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="0.8"/>
+<rect x="837.0" y="312.0" width="17.0" height="15.0" rx="0" fill="#eef2f4" stroke="#5a6b78" stroke-width="1.2"/>
+<rect x="854.0" y="312.0" width="17.0" height="15.0" rx="0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="0.8"/>
+<rect x="871.0" y="312.0" width="17.0" height="15.0" rx="0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="0.8"/>
+<rect x="888.0" y="312.0" width="17.0" height="15.0" rx="0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="0.8"/>
+<rect x="905.0" y="312.0" width="17.0" height="15.0" rx="0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="0.8"/>
+<rect x="922.0" y="312.0" width="17.0" height="15.0" rx="0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="0.8"/>
+<rect x="939.0" y="312.0" width="17.0" height="15.0" rx="0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="0.8"/>
+<rect x="956.0" y="312.0" width="17.0" height="15.0" rx="0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="0.8"/>
+<rect x="973.0" y="312.0" width="17.0" height="15.0" rx="0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="0.8"/>
+<rect x="990.0" y="312.0" width="17.0" height="15.0" rx="0" fill="#e5f3ea" stroke="#2e7d4f" stroke-width="0.8"/>
+<rect x="803.0" y="342.0" width="17.0" height="13.0" rx="0" fill="#eef2f4" stroke="#5a6b78" stroke-width="1.2"/>
+<text x="827.0" y="353.7" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="13" font-weight="normal" fill="#5a6b78" text-anchor="start">页表所在的物理页</text>
+<line x1="656.0" y1="306.0" x2="777.0" y2="306.0" stroke="#c0392b" stroke-width="2.4" marker-start="url(#ah-c0392b)" marker-end="url(#ah-c0392b)"/>
+<text x="717.0" y="284.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="12" font-weight="normal" fill="#5a6b78" text-anchor="middle">frame/cpu/dram.c</text>
+<text x="717.0" y="328.7" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="13" font-weight="bold" fill="#c0392b" text-anchor="middle">读写一行</text>
+<rect x="800.0" y="35.5" width="26.0" height="17.0" rx="8.5" fill="#0e2841" stroke="#0e2841" stroke-width="1.2"/>
+<text x="834.0" y="49.0" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="normal" fill="#5a6b78" text-anchor="start">你实现的函数</text>
+<rect x="800.0" y="61.5" width="26.0" height="17.0" rx="8.5" fill="#ffffff" stroke="#0e2841" stroke-width="1.4"/>
+<text x="834.0" y="75.0" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="normal" fill="#5a6b78" text-anchor="start">实验二中实现的函数</text>
+<rect x="800.0" y="87.5" width="26.0" height="17.0" rx="3" fill="#ffffff" stroke="#5a6b78" stroke-width="1.2"/>
+<text x="834.0" y="101.0" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="normal" fill="#5a6b78" text-anchor="start">框架的函数</text>
+<rect x="364.0" y="30.0" width="290.0" height="184.0" rx="8" fill="#ffffff" stroke="#0e2841" stroke-width="2.6"/>
+<text x="509.0" y="57.0" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="normal" fill="#5a6b78" text-anchor="middle">src/lab3/mmu.c</text>
+<text x="509.0" y="82.0" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="17" font-weight="bold" fill="#0e2841" text-anchor="middle">MMU</text>
+<rect x="487.7" y="20.0" width="42.6" height="20.0" rx="10" fill="#0e2841" stroke="#0e2841" stroke-width="1.1"/>
+<text x="509.0" y="34.7" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">TODO</text>
+<rect x="388.0" y="94.0" width="242.0" height="60.0" rx="6" fill="#eeebf6" stroke="#6c5a9c" stroke-width="1.6"/>
+<text x="400.0" y="129.4" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="bold" fill="#6c5a9c" text-anchor="start">TLB</text>
+<rect x="442.0" y="101.0" width="178.0" height="22.0" rx="0" fill="#ffffff" stroke="#9fb5c3" stroke-width="1"/>
+<text x="531.0" y="116.3" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="12" font-weight="normal" fill="#5a6b78" text-anchor="middle">虚拟页 → 物理页、标志</text>
+<rect x="442.0" y="125.0" width="178.0" height="22.0" rx="0" fill="#ffffff" stroke="#9fb5c3" stroke-width="1"/>
+<text x="531.0" y="140.3" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="12" font-weight="normal" fill="#5a6b78" text-anchor="middle">虚拟页 → 物理页、标志</text>
+<rect x="382.0" y="163.5" width="127.2" height="25.0" rx="12.5" fill="#0e2841" stroke="#0e2841" stroke-width="1.3"/>
+<text x="445.6" y="180.9" font-family="SFMono-Regular, Menlo, DejaVu Sans Mono, Consolas, Noto Sans Mono CJK SC, monospace" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">mmu_translate</text>
+<line x1="236.0" y1="176.0" x2="379.0" y2="176.0" stroke="#0e2841" stroke-width="1.8" marker-end="url(#ah-0e2841)"/>
+<line x1="362.0" y1="200.0" x2="237.0" y2="200.0" stroke="#0e2841" stroke-width="1.8" marker-end="url(#ah-0e2841)"/>
+<text x="299.0" y="167.7" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="13" font-weight="bold" fill="#0e2841" text-anchor="middle">va，每页一次</text>
+<text x="299.0" y="219.0" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="bold" fill="#0e2841" text-anchor="middle">pa</text>
+<line x1="534.0" y1="216.0" x2="534.0" y2="253.0" stroke="#6c5a9c" stroke-width="2.4" marker-end="url(#ah-6c5a9c)"/>
+<text x="544.0" y="239.7" font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="13" fill="#6c5a9c" text-anchor="start" xml:space="preserve"><tspan font-family="PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif" fill="#6c5a9c" font-weight="bold">TLB 缺失：经缓存读页表项</tspan></text>
+</svg>
